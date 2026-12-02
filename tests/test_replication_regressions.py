@@ -31,19 +31,3 @@ def test_evaluate_split_blocks_pandas3_cow_regression() -> None:
     assert len(segments) == 2
     np.testing.assert_array_equal(segments[0], np.arange(5))
     np.testing.assert_array_equal(segments[1], np.arange(5, 10))
-
-
-def test_curve_score_creates_missing_output_dir(tmp_path: Path) -> None:
-    """Regression test: curve_score.run must create non-existent --out directory."""
-    curve_dir = REPO_ROOT / "replication" / "breadth" / "redesign_curve"
-    sys.path.insert(0, str(curve_dir))
-    try:
-        cs = _load_module("repl_curve_score", curve_dir / "curve_score.py")
-        missing_out = tmp_path / "nested" / "curve_out"
-        assert not missing_out.exists()
-        cs.run(curve_dir / "results" / "dated.csv.gz", missing_out, draws=49)
-        assert (missing_out / "aggregate.csv").is_file()
-        assert (missing_out / "cell_mse.csv").is_file()
-        assert (missing_out / "roll_scopes.csv").is_file()
-    finally:
-        sys.path.remove(str(curve_dir))
