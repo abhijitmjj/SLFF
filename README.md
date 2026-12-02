@@ -4,7 +4,7 @@ Public-data empirical, theoretical, and econometric evaluation of hindsight-supe
 
 The compiled manuscript is at **[`paper/main.pdf`](paper/main.pdf)** (35 pages, 12 vector PDF figures, 15 tables, 52 verified references; LaTeX source in [`paper/main.tex`](paper/main.tex)).
 
-> **Companion repository:** The separate 17-market contract-roll benchmark paper (*Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts*) and its self-contained code/data live in the standalone `contract-rolls-futures` repository.
+> **Companion repository:** The separate 17-market contract-roll benchmark paper (*Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts*) and its self-contained code/data live at [`abhijitmjj/contract-rolls-futures`](https://github.com/abhijitmjj/contract-rolls-futures).
 
 ---
 
@@ -72,3 +72,11 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 ### 5. Base neural fits (`replication/`)
 
 All raw hash-pinned public inputs, dated prediction ledgers, calibration controls, and scoring scripts are provided in `replication/` (see `replication/README.md`). Scoring and econometric checks run with the core environment; refitting the PyTorch neural models additionally requires `replication/requirements.txt` (`pip install -e ".[replication]"`).
+
+---
+
+## License
+
+- **Code (`slff/`, `tests/`, `main.py`, and scripts in `replication/`):** Released under the [MIT License](LICENSE).
+- **Manuscript and figures (`paper/`):** Copyright © 2026 Abhijit Gupta. All rights reserved. Preprint distributed under the arXiv.org perpetual, non-exclusive license; journal versions subject to publisher terms.
+- **Third-party public datasets (`replication/data/`, `replication/breadth/data_external/`, `replication/contract_check/`):** Frozen public snapshots retaining their upstream source terms (see Appendix D of `paper/main.pdf`).
