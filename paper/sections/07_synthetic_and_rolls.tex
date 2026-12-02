@@ -1,4 +1,4 @@
-\section{Signal-to-Noise Regime Transition and Contract-Roll Benchmark Caveats}
+\section{Signal-to-Noise Regime Transition and Contract-Roll Robustness}
 \label{sec:snr-rolls}
 
 \subsection{Where Does Hindsight Supervision Work? Controlled SNR Regime Transition}
@@ -26,41 +26,9 @@ Table~\ref{tab:snr-transition} and Figure~\ref{fig:snr-transition} isolate three
   \item \textbf{The constant oracle mirage:} Across \emph{every} SNR level and both architectures---including $R^2_{\rm true} = 0.002$, where deployed forecasts are purely noisy---supplying realized targets to the ten-step inner solver produces a massive \textbf{74.6--89.4\%} reduction in reconstruction RMSE. Hindsight reconstruction accuracy is therefore completely uninformative about whether a hindsight teacher helps at deployment.
 \end{enumerate}
 
-\subsection{Contract Rolls Change the Persistence Benchmark}
+\subsection{Contract-Roll Robustness and Companion Benchmark Study}
 \label{sec:rolls}
 
-A recurring objection to front-month Yahoo Finance futures histories is that splicing across delivery months contaminates price changes with contract-roll discontinuities \citep{ma1992rolling,maples2022discontinuity}. In our 3-market \texttt{pysystemtrade} probe \citep{carver2026pysystemtrade} (copper, gold, and December-delivery winter WTI, 2004--2024), compact teacher gains over matched direct training ranged from $-0.68\%$ to $+1.05\%$ overall (no Holm-significant gain) and from $-0.69\%$ to $+1.86\%$ when restricted to unchanged-contract windows.
+A natural objection to vendor-assembled front-month futures histories is that splicing across delivery months contaminates price changes with contract-roll discontinuities \citep{ma1992rolling,maples2022discontinuity}. To verify whether contract rolls obscure a hidden hindsight-supervision advantage on the three development commodities, we refit the compact matched pair on the contract-identified \texttt{pysystemtrade} archive \citep{carver2026pysystemtrade} for copper, gold, and December-delivery winter WTI across six historical test years through 2023 (5,136 copper, 5,092 gold, and 5,114 winter-WTI weekday closes from 2004--2024; note that winter WTI holds December maturity rather than front-month \texttt{CL=F}). Across all nine market--horizon cells, compact teacher gains over matched direct supervision range from $-0.68\%$ to $+1.05\%$, with no Holm-adjusted significant gain. Filtering test evaluation strictly to windows in which \texttt{PRICE\_CONTRACT} does not change anywhere between origin and realization (retaining 884 of 1,408 copper, 635 of 1,390 gold, and 1,266 of 1,398 winter-WTI 22-session origins) yields effects from $-0.69\%$ to $+1.86\%$, again without a consistent teacher advantage. Because this restriction alters the evaluated date set and the oil maturity differs from \texttt{CL=F}, it serves as a sensitivity check rather than a causal roll decomposition.
 
-More fundamentally, contract rolls can manufacture \emph{false positive} evidence of forecasting skill against naive quote persistence whenever a model sees term-structure spreads. To quantify this benchmark hazard precisely, we summarize a companion contract-identified study across 24 named \texttt{pysystemtrade} multiple-price futures series (2004--2019 training, 2020 validation, 2021--2023 test), retaining all 17 markets meeting pre-specified coverage minima (canola, cocoa, coffee, corn, cotton, feeder cattle, gasoline, natural gas, heating oil, lean hogs, live cattle, milk, soybeans, soybean meal, soybean oil, sugar, and wheat; Table~\ref{tab:contract-coverage}).\footnote{Full per-market details and the canola 26 February--1 March 2021 opposite-sign roll case study (quoted in Canadian dollars per metric tonne; \citealp{ice2026canola}) are documented in the companion contract-roll note included in the replication repository.}
-
-For origin contract $C_t$ with mark $P_{t,C_t}$, we compare two outcomes from the exact same origin:
-\begin{equation}
-  Y^{\rm fixed}_{t,q} = P_{t+q, C_t} - P_{t, C_t},
-  \qquad
-  Y^{\rm quote}_{t,q} = P_{t+q, C_{t+q}} - P_{t, C_t}.
-  \label{eq:roll-targets}
-\end{equation}
-Whenever the archive switches from $c$ to $c'$ across the horizon and $c'$ is already quoted at $t$, the active-quote move decomposes identically into the origin spread plus the incoming contract's subsequent move: $Y^{\rm quote}_{t,q} = (P_{t,c'} - P_{t,c}) + (P_{t+q,c'} - P_{t,c'})$. A pooled zero-intercept ridge regression predicts residuals over a validation-selected price-only benchmark $b$ using maturity-normalized carry and forward slopes, plus an ex-ante expected roll jump $J_{t,q} = \widehat{\pi}_{t,q}(F_t - P_{t,C_t})$ for the active-quote target, where $\widehat{\pi}_{t,q}$ is a training-only smoothed switch frequency binned by days to delivery.
-
-\input{tables/tab_contract_coverage}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{target_results.pdf}
-\caption{Equal-cell geometric RMSE gains of the pooled curve regression across 17 contract-identified markets (2021--2023, 153 cells, 4,999 synchronized 22-session block draws). The top two rows evaluate identical market--origin--horizon windows ($N=34{,}300$) on the fixed origin contract versus the active quote.}
-\label{fig:roll-targets}
-\end{figure}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{roll_controls.pdf}
-\caption{Post hoc roll-aware controls on all 35,579 active-quote windows. \textbf{A:} Each rule versus the price-only benchmark $b$. \textbf{B:} Full fitted curve regression versus each simpler roll-aware rule. The uncalibrated zero-parameter rule $J$ and $b+J$ both outperform the full regression.}
-\label{fig:roll-controls}
-\end{figure}
-
-The target choice completely flips the empirical verdict (Figure~\ref{fig:roll-targets}):
-\begin{itemize}
-  \item \textbf{Active quote versus fixed contract:} On all 35,579 active-quote windows, the curve regression reduces geometric mean RMSE by \textbf{+1.59\%} ($[1.10, 2.07]\%$) against $b$ (winning in 15/17 markets and all 3 years) and +1.45\% ($[0.91, 1.95]\%$) against persistence. On the 34,300 shared windows where both targets are marked, the active-quote gain is +0.96\% ($[0.45, 1.49]\%$), whereas the \emph{fixed-contract} gain collapses to \textbf{$-0.05\%$} ($[-0.16, +0.06]\%$) against $b$ and $-0.15\%$ ($[-0.43, +0.17]\%$) against persistence---a paired target difference of \textbf{1.01 percentage points} ($[0.47, 1.57]$).
-  \item \textbf{Roll attribution and zero-parameter mechanical controls (Figure~\ref{fig:roll-controls}):} Active-quote gains grow monotonically with switch share (+0.20\%, +1.03\%, +3.50\% at $q=1,5,22$) and live entirely in switched windows (+5.36\% on switch windows vs.\ $-0.52\%$ on unchanged windows). Remarkably, the uncalibrated zero-parameter rule $J$ alone beats $b$ by \textbf{+1.89\%} ($[1.16, 2.63]\%$), and $b + J$ beats $b$ by +1.82\% ($[1.22, 2.40]\%$). In direct comparison, the full fitted curve model actually has \emph{higher} RMSE than $b + J$ by 0.23\% ($[0.08, 0.38]\%$) and higher RMSE than $J$ alone by 0.31\% ($[-0.07, +0.69]\%$).
-\end{itemize}
-For commodity forecasting benchmark design, specifying whether the target tracks a fixed delivery contract or an archive's rolling active quote is therefore just as consequential as specifying the horizon or model family.
+In a standalone companion study \citep{gupta2026rolls}, we examine the reverse benchmark hazard across seventeen separate contract-identified commodity markets (excluding copper, WTI, and gold) in 2021--2023: when a model has access to term-structure spreads, splicing across delivery contracts can manufacture apparent curve-model RMSE reductions over quote persistence that vanish completely once evaluated on the fixed contract held at the forecast origin, and are outperformed by a zero-parameter expected roll-jump benchmark. Together, these results reinforce our main methodological lesson: specifying both the exact delivery-contract target and strong matched baselines is essential before claiming out-of-sample forecasting gains in commodity futures.
