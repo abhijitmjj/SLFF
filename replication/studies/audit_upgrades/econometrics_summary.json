@@ -1,0 +1,43 @@
+{
+  "bootstrap_draws": 4999,
+  "core_historical_mcs90_counts_of_9": {
+    "boosting": 9,
+    "ci_patch": 7,
+    "direct_sparse": 3,
+    "lstm_direct": 9,
+    "lstm_teacher": 9,
+    "patch_attention": 0,
+    "persistence": 9,
+    "ridge": 5,
+    "slff": 2
+  },
+  "core_historical_mcs95_counts_of_9": {
+    "boosting": 9,
+    "ci_patch": 8,
+    "direct_sparse": 5,
+    "lstm_direct": 9,
+    "lstm_teacher": 9,
+    "patch_attention": 1,
+    "persistence": 9,
+    "ridge": 7,
+    "slff": 4
+  },
+  "core_historical_cw_slff_vs_persist_sig_holm_05": 0,
+  "core_historical_hln_slff_vs_direct_sig_holm_05": 0,
+  "core_later_gold5_hln_p_two_sided_h": 0.0014829084881695955,
+  "core_later_gold5_hln_p_holm_h": 0.013346176393526359,
+  "core_later_gold5_hln_p_holm_bw20": 0.005114838999293871,
+  "protected_2026_all_mcs90_models": [
+    "drift_train",
+    "persistence",
+    "pooled",
+    "simple_selected"
+  ],
+  "protected_2026_all_mcs95_models": [
+    "drift_train",
+    "persistence",
+    "pooled",
+    "simple_selected"
+  ],
+  "seed_ensemble_flips_core_hist_slff_vs_persist": 0
+}

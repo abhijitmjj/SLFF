@@ -1,0 +1,34 @@
+For a historical training example, all three coordinates of $Y_t$ are known. The teacher asks which code would reconstruct them, given the current history forecast and decoder. It holds $h_t$, $W$ and the encoder snapshot $e_t$ fixed and minimizes over the code alone,
+\begin{equation}
+ E_t(z)=\tfrac12\|Y_t-h_t-Wz\|_2^2
+       +\lambda\|z\|_1+\tfrac{\mu}{2}\|z-e_t\|_2^2,
+ \qquad \lambda=.04,\quad\mu=.1 .
+ \label{eq:energy}
+\end{equation}
+The first term scores reconstruction across the three horizons. The second penalizes code magnitude. The last charges for moving away from a code that history alone can produce. Starting at $z_0=e_t$, the training routine takes ten steps,
+\begin{align}
+ u_k &= W^\top(h_t+Wz_k-Y_t)+\mu(z_k-e_t), \notag\\
+ z_{k+1} &= S_{\alpha\lambda}(z_k-\alpha u_k),
+ \qquad \alpha=(\|W\|_F^2+\mu)^{-1},\qquad T_t=z_{10}.
+ \label{eq:teacher-step}
+\end{align}
+Here $S_a(v)_j=\operatorname{sign}(v_j)\max(|v_j|-a,0)$. The algorithm returns the tenth iterate. Appendix~\ref{sec:solver-audit} measures its remaining optimization error.
+
+\subsection{Which loss trains each network?}
+Let $\bar T_t=\operatorname{stopgrad}(T_t)$, meaning that the outer update treats the computed value as a constant. Define per-example forecast loss $P_t(z)=\|Y_t-h_t-Wz\|_2^2/3$, matching loss $M_t=\|e_t-\bar T_t\|_2^2/16$, and encoder penalty $A_t=\|e_t\|_1/16$. The compact experiments minimize minibatch means of the following losses:
+\begin{align}
+ \mathcal L_{\rm direct} &= P_t(e_t)+\gamma A_t, \label{eq:direct}\\
+ \mathcal L_{\rm substitution} &= P_t(\bar T_t)+\beta M_t+\gamma A_t, \label{eq:substitute}\\
+ \mathcal L_{\rm auxiliary} &= P_t(e_t)+\beta M_t+\gamma A_t. \label{eq:auxiliary}
+\end{align}
+All three use $\gamma=.005$. Substitution and the main auxiliary comparison use $\beta=1$. The inner penalty $\lambda$ acts on the candidate code during refinement. The outer penalty $\gamma$ acts on the code the encoder produces from history.
+
+With direct training the forecast residual updates the history network, dictionary and encoder through $h_t+We_t$. With substitution it updates the history network and dictionary at $\bar T_t$. The encoder receives the matching and sparsity gradients. Auxiliary matching restores the forecast gradient to the encoder while retaining the teacher's target. Each teacher target is recomputed with the current parameters on its minibatch. The implementation takes one AdamW update of all parameters per minibatch. No gradient passes through the ten refinement steps. At a forecast origin all three rules use equation~\eqref{eq:issued} in a single forward pass (Figure~\ref{fig:teacher-paths}).
+
+Two auxiliary controls help interpret a matching benefit. We repeat equation~\eqref{eq:auxiliary} at weights $0$, $.1$, $1$ and $10$. In a separate unit-weight control, example $i$ keeps its encoder snapshot but receives another example's refinement displacement, $T_j-e_j$, by a one-position cyclic shift within the minibatch. This preserves the batch's collection of displacements while breaking their pairing with the individual forecast histories.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{teacher_paths.pdf}
+\caption{Fitting and issuing a compact forecast. During fitting the observed outcome enters code refinement. The resulting code is held fixed in the outer update. At issue time both branches read the same history through the forecast origin.}
+\label{fig:teacher-paths}
+\end{figure}

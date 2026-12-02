@@ -1,0 +1,57 @@
+{
+  "assets": [
+    "silver",
+    "gasoline",
+    "live_cattle",
+    "brent",
+    "cocoa",
+    "coffee",
+    "natural_gas",
+    "heating_oil",
+    "wheat",
+    "corn",
+    "soybeans",
+    "sugar"
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "year": 2026,
+  "training_years": [
+    2019,
+    2024
+  ],
+  "validation_year": 2025,
+  "first_permitted_test_origin": "2026-02-17",
+  "last_permitted_outcome": "2026-10-23",
+  "configuration": {
+    "patch": 5,
+    "width": 16,
+    "latent": 16,
+    "lr": 0.002,
+    "epochs": 12,
+    "batch": 256,
+    "lam": 0.04,
+    "mu": 0.1,
+    "steps": 10,
+    "beta": 1.0,
+    "encoder_l1": 0.005,
+    "patience": 3
+  },
+  "sha256": {
+    "incumbent": "2728d5816743639286456040130c27bbbb7afc92b6eb211bf7fa036812a28f75",
+    "historical_runner": "29946fc6a5d9862fa0188f9c8beef3622940ab23d11298feac2e8fe56854fd28",
+    "neural": "1d93b9c06fd539604113612ebb3a15513dfc8690937e7b54122ed3a23f03089c",
+    "auxiliary": "a8752cb25862ac36e5edc0b64dff07329f4afa8bbb9a33523567325f26e94121",
+    "external_prices": "1bf87ea6bb5fadd88b7ded17663507efbc7cb5c7093ac39c5cd1ccb99706e2b9",
+    "macro": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02",
+    "cross_prices": "9015e9909ad21b67beb09173b66c81b07fcb47456fa57dd60d38833d438cdf81"
+  }
+}

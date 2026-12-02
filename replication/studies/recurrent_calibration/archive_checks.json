@@ -1,0 +1,20 @@
+[
+  {
+    "panel": "development",
+    "unit": "log change",
+    "seed_horizon_test_rows": 18594,
+    "seed_horizon_validation_rows": 18594,
+    "direct_max_difference": 0.0,
+    "teacher_max_difference": 2.6469779601696886e-23,
+    "actual_max_difference": 0.0
+  },
+  {
+    "panel": "transfer",
+    "unit": "native quoted price change",
+    "seed_horizon_test_rows": 74322,
+    "seed_horizon_validation_rows": 74520,
+    "direct_max_difference": 0.0,
+    "teacher_max_difference": 0.0,
+    "actual_max_difference": 0.0
+  }
+]

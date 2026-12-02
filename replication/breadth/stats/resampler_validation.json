@@ -1,0 +1,20 @@
+{
+  "test": "Explicit draws on two real markets, three horizons and two differing calendars against vectorized block sums; same draws/checksum rules as main. Includes circular wrapping and truncated final block.",
+  "real_markets": [
+    "corn",
+    "heating_oil"
+  ],
+  "folds": [
+    2013,
+    2023
+  ],
+  "block_sizes": [
+    22,
+    44,
+    66
+  ],
+  "draws_per_check": 37,
+  "comparison": "Cell log-RMSEs, two baseline models",
+  "max_abs_discrepancy": 3.9968028886505635e-15,
+  "largest_missing_market_dates_in_tested_fold": 1
+}

@@ -1,0 +1,33 @@
+\section{How close is the compact teacher to its optimum?}\label{sec:solver-audit}
+For a fixed fit and a single historical origin, write $F(z)$ for the inner energy in equation~\eqref{eq:energy}. Its smooth part has Hessian $W^\top W+\mu I$. Since $\mu>0$, $F$ is $\mu$-strongly convex and has a unique minimizer $z^\star$. The step size used in training obeys
+\[
+    \alpha=(\|W\|_F^2+\mu)^{-1}
+       \leq (\|W\|_2^2+\mu)^{-1},
+\]
+where $\|W\|_2$ is the spectral norm. This argument applies to the compact linear decoder. The recurrent decoder has a different objective geometry.
+
+To measure the remaining optimization error without knowing $z^\star$, let $u=W^\top(h+Wz-Y)+\mu(z-e)$. Choose the minimum-norm subgradient $g\in\partial F(z)$ coordinatewise. Its $j$th entry is $u_j+\lambda\operatorname{sign}(z_j)$ for $z_j\ne0$ and $\operatorname{sign}(u_j)(|u_j|-\lambda)_+$ at zero. Strong convexity gives $F(v)\geq F(z)+g^\top(v-z)+(\mu/2)\|v-z\|^2$. Minimizing the quadratic lower bound over $v$ yields the computable certificate
+\begin{equation}
+     0\le F(z)-F(z^\star)\le \frac{\|g\|^2}{2\mu}.
+     \label{eq:solver-cert}
+\end{equation}
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{3}{c}{Mean energy / mean initial energy} &
+ \multicolumn{1}{c}{Gap bound at step 10} \\
+\cmidrule(lr){2-4}
+Market & Step 1 & Step 10 & Step 100 & (\% of mean energy at step 10)\\
+\midrule
+Copper & .518 & .296 & .294 & 1.38\\
+WTI    & .521 & .296 & .293 & 1.47\\
+Gold   & .507 & .291 & .289 & 1.22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each mean pools test origins and three seeds over seven historical test years. The last column divides the mean upper bound in equation~\eqref{eq:solver-cert} by the mean energy at step ten and rounds upward. Across the three markets, step-ten mean energy was 0.70--0.83\% above its step-100 value. Both checks use realized outcomes. They measure the numerical accuracy of the teacher on a fixed fit. Forecasting performance also depends on how accurately the encoder can predict the decoded correction from information available at the origin.
+
+\paragraph{What changes when the anchor is stronger?}
+A separate copper refit held the 2025 split and the other training settings fixed. At $\mu=.01,.1,1$, the test $R^2$ for matching the outcome-informed code was $-.053,-.042,+.210$, respectively. For each seed this score is one minus the sum of squared matching errors divided by the total squared deviations of the refined code from its coordinate-wise test mean. Across the same three settings, one-session issued RMSE was $.12502,.12488,.12480$ USD/lb, while five-session RMSE was $.28663,.28754,.28831$ USD/lb. Each entry averages the corresponding seed-level statistic over three seeds. Increasing $\mu$ changes the target of the matching problem by drawing the refined code toward the encoder. In this fold the higher matching score accompanied small forecast-error changes in opposite directions across the two horizons.

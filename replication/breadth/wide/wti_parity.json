@@ -1,0 +1,16 @@
+{
+  "original_wti_2021_seed11": {
+    "horizon_predictions_per_fitted_model": 690,
+    "training_and_validation_epoch_records": 26,
+    "max_abs_discrepancies": {
+      "origin_price_new": 0.0,
+      "actual_log": 0.0,
+      "direct_log": 0.0,
+      "slff_log": 0.0,
+      "initial_log": 0.0,
+      "training_target_rms_new": 0.0,
+      "training_mse": 0.0,
+      "validation_mse": 0.0
+    }
+  }
+}

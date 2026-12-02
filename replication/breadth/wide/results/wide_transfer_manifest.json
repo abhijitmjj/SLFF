@@ -1,0 +1,27 @@
+{
+  "files": [
+    [
+      "forecasts.csv.gz",
+      74322
+    ],
+    [
+      "curves.csv",
+      2925
+    ],
+    [
+      "fits.csv",
+      216
+    ]
+  ],
+  "pairs": 108,
+  "input_sha256": {
+    "wide_runner": "df425da4405b3e441501496c442da7c1d507aaae34b6e3af1a849933a5e7962b",
+    "wide_optimization": "a859460c2f9776bbea56c831520f93bf2e86952f1a6422df9a58816c2df92a61",
+    "wide_architecture": "64c05a63c0d35eb0d12477916e280fce5bc34bcbea27e2d9f25cd4eb05503f7f",
+    "compact_panel": "29946fc6a5d9862fa0188f9c8beef3622940ab23d11298feac2e8fe56854fd28",
+    "external_prices": "1bf87ea6bb5fadd88b7ded17663507efbc7cb5c7093ac39c5cd1ccb99706e2b9",
+    "base_inputs": "1d93b9c06fd539604113612ebb3a15513dfc8690937e7b54122ed3a23f03089c",
+    "anchor_prices": "34bdda41064ae5b4ec4eecf81b12eab7d2c9f5d553b4f953797c4a881c35e6ad",
+    "macro": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+  }
+}

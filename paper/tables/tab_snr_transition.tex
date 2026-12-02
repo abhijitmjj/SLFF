@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering
+\caption{Controlled synthetic signal-to-noise (SNR) transition across six levels of true multi-horizon predictability $R^2_{\rm true}$ (means over 5 seeds; $n_{\rm train}=1{,}600$, $n_{\rm val}=400$, $n_{\rm test}=1{,}000$, 4 sparse latent factors). \emph{Pure bott.}\ sets $f_t = W e_t$ ($h_t \equiv 0$); \emph{Full byp.}\ matches the empirical compact architecture $f_t = h_t + W e_t$. Gains (\emph{vs.\ Pers.}, \emph{vs.\ Dir.}, \emph{Code $G_0$}, and \emph{Oracle}) are percentages (\%). Recovery $|r|$ reports matched-axis correlation with the four ground-truth factors (untrained initialization floor $= 0.239$). Shrinkage $w$ is validation-optimal scalar shrinkage toward zero; RMS ratio is the forecast amplitude ratio $\operatorname{RMS}(f_{\rm teacher})/\operatorname{RMS}(f_{\rm direct})$.}
+\label{tab:snr-transition}
+\begingroup\footnotesize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Arch. & $R^2_{\rm true}$ & vs.\ Pers. & vs.\ Dir. & Code $G_0$ & Oracle & $R^2_{\rm align}$ & Rec.\ $|r|$ & Shr.\ $w$ & RMS rat. \\
+\midrule
+Pure bott. & 0.600 & $+33.25$ & $+0.14$ & $+33.25$ & 86.36 & 0.626 & 0.570 & 0.995 & 0.958 \\
+           & 0.350 & $+16.73$ & $+0.13$ & $+16.73$ & 88.03 & 0.387 & 0.544 & 0.962 & 0.976 \\
+           & 0.150 & $+5.66$  & $+0.13$ & $+5.66$  & 89.45 & 0.181 & 0.492 & 0.859 & 0.964 \\
+           & 0.050 & $+0.89$  & $+0.27$ & $+0.89$  & 86.15 & 0.068 & 0.399 & 0.721 & 1.292 \\
+           & 0.010 & $-0.42$  & $-0.14$ & $-0.42$  & 76.96 & 0.031 & 0.298 & 0.400 & 1.198 \\
+           & 0.002 & $-0.61$  & $-0.26$ & $-0.61$  & 76.97 & 0.026 & 0.273 & 0.305 & 1.296 \\
+\addlinespace[3pt]
+Full byp.  & 0.600 & $+33.09$ & $-0.39$ & $+2.18$  & 86.62 & 0.081 & 0.364 & 0.944 & 1.034 \\
+           & 0.350 & $+16.58$ & $-0.26$ & $+1.10$  & 86.71 & 0.061 & 0.389 & 0.895 & 1.032 \\
+           & 0.150 & $+5.46$  & $-0.11$ & $+0.13$  & 88.67 & 0.034 & 0.338 & 0.784 & 1.026 \\
+           & 0.050 & $+0.08$  & $-0.18$ & $-0.20$  & 83.63 & 0.026 & 0.294 & 0.583 & 1.021 \\
+           & 0.010 & $-1.59$  & $-0.27$ & $-0.04$  & 75.74 & 0.036 & 0.267 & 0.231 & 1.079 \\
+           & 0.002 & $-1.91$  & $-0.37$ & $-0.01$  & 74.63 & 0.036 & 0.261 & 0.142 & 1.109 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

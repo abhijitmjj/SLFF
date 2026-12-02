@@ -1,0 +1,77 @@
+{
+  "upstream_source": "Yahoo Finance vendor continuous futures closing prices archived by Tommaso Zeri",
+  "final_irregularity": "Excluded weekend session rows; asset-specific weekday-session time, no fill, inclusive cutoffs.",
+  "contract_convention": "Vendor front-month proxy; no daily contract identifier or roll adjustment in this source. Can include roll transitions.",
+  "instruments": [
+    {
+      "asset": "wti",
+      "symbol": "CL=F",
+      "source": "https://api.github.com/repos/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/git/blobs/6def5e20ffe002de789dad56faa8f6c8b814c119",
+      "page": "https://github.com/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/blob/main/pilota/dati/WTI.csv",
+      "git_blob_sha1": "6def5e20ffe002de789dad56faa8f6c8b814c119",
+      "sha256": "2abbfa67d2b7e90805cd7c78f3a0ec28c620ccce233d0bf6a96f5f1ad626fa66",
+      "raw_rows": 4985,
+      "discarded_weekend_rows": 0,
+      "eligible_2007_2025_rows": 4781,
+      "first": "2007-01-02",
+      "last": "2026-10-23",
+      "negative_prices": 1
+    },
+    {
+      "asset": "copper",
+      "symbol": "HG=F",
+      "source": "https://api.github.com/repos/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/git/blobs/e64b11283d7b5daa4e3e4ef9885cbd8a7ca9990c",
+      "page": "https://github.com/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/blob/main/pilota/dati/Rame.csv",
+      "git_blob_sha1": "e64b11283d7b5daa4e3e4ef9885cbd8a7ca9990c",
+      "sha256": "857e8c33a6925946aca5a580f7bcf11e1264d615810ef7e744f615eb8897653a",
+      "raw_rows": 4986,
+      "discarded_weekend_rows": 0,
+      "eligible_2007_2025_rows": 4782,
+      "first": "2007-01-01",
+      "last": "2026-10-23",
+      "negative_prices": 0
+    },
+    {
+      "asset": "gold",
+      "symbol": "GC=F",
+      "source": "https://api.github.com/repos/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/git/blobs/50650f8b1ff13d24bedc1dd7424d754940b292a2",
+      "page": "https://github.com/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/blob/main/pilota/dati/Oro.csv",
+      "git_blob_sha1": "50650f8b1ff13d24bedc1dd7424d754940b292a2",
+      "sha256": "9212edf4fde26acda8c8fc2de16df7fb2ff256f28d7702c680e8908f13a6251c",
+      "raw_rows": 4985,
+      "discarded_weekend_rows": 0,
+      "eligible_2007_2025_rows": 4781,
+      "first": "2007-01-02",
+      "last": "2026-10-23",
+      "negative_prices": 0
+    },
+    {
+      "asset": "oil_volatility",
+      "symbol": "^OVX",
+      "source": "https://api.github.com/repos/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/git/blobs/faeccdc7c820679cfd3f224146e39c4cc8c66c19",
+      "page": "https://github.com/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/blob/main/pilota/dati/OVX.csv",
+      "git_blob_sha1": "faeccdc7c820679cfd3f224146e39c4cc8c66c19",
+      "sha256": "7f65d48901467ddfbcac67568cf09066b37a1f7c6943e4ebdb1a6055bda8644c",
+      "raw_rows": 4896,
+      "discarded_weekend_rows": 0,
+      "eligible_2007_2025_rows": 4692,
+      "first": "2007-05-10",
+      "last": "2026-10-23",
+      "negative_prices": 0
+    },
+    {
+      "asset": "gold_volatility",
+      "symbol": "^GVZ",
+      "source": "https://api.github.com/repos/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/git/blobs/5d695780638fc392bd1751fbfff76f4289f4c985",
+      "page": "https://github.com/tommasozeri/Time-Series-Foundation-Models-for-Commodity-Futures/blob/main/pilota/dati/GVZ.csv",
+      "git_blob_sha1": "5d695780638fc392bd1751fbfff76f4289f4c985",
+      "sha256": "608f53c166d395c2f2c151c5737ca8580ac4a2e274370e5e24ce5213e4bb172a",
+      "raw_rows": 4628,
+      "discarded_weekend_rows": 0,
+      "eligible_2007_2025_rows": 4424,
+      "first": "2008-06-03",
+      "last": "2026-10-23",
+      "negative_prices": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Longer-trained 128-unit recurrent pair (421,075 parameters, 12--36 epochs, three seeds) in log-price units, pooled over the 2021, 2023, and 2025 development folds (689 copper/gold and 688 WTI origins per horizon). Relative gains are $100(1-\rmse_{\rm teacher}/\rmse_b)$. Note that WTI's raw +22.22\% gain over direct training still leaves the teacher 16.45\% above persistence, while gold's +4.41\% gain over persistence reduces to +0.12\% against training-period drift.}
+\label{tab:long-recurrent}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{Test log-price RMSE} & \multicolumn{2}{c}{Teacher gain (\%)} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}
+Market & $q$ & Persist. & Drift & Direct & Teacher & vs.\ Direct & vs.\ Drift \\
+\midrule
+Copper & 1  & 0.01891 & 0.01891 & 0.01898 & 0.01897 & $+0.03$ & $-0.30$ \\
+       & 5  & 0.04217 & 0.04219 & 0.04289 & 0.04272 & $+0.38$ & $-1.26$ \\
+       & 22 & 0.07272 & 0.07334 & 0.07701 & 0.07463 & $+3.09$ & $-1.75$ \\
+\addlinespace[2pt]
+WTI    & 1  & 0.02135 & 0.02137 & 0.02193 & 0.02164 & $+1.34$ & $-1.26$ \\
+       & 5  & 0.04599 & 0.04625 & 0.05179 & 0.04909 & $+5.22$ & $-6.14$ \\
+       & 22 & 0.08516 & 0.08853 & 0.12750 & 0.09917 & $+22.22$ & $-12.02$ \\
+\addlinespace[2pt]
+Gold   & 1  & 0.01055 & 0.01053 & 0.01061 & 0.01054 & $+0.68$ & $-0.04$ \\
+       & 5  & 0.02277 & 0.02255 & 0.02317 & 0.02241 & $+3.25$ & $+0.60$ \\
+       & 22 & 0.04694 & 0.04493 & 0.04608 & 0.04487 & $+2.62$ & $+0.12$ \\
+\bottomrule
+\end{tabular}
+\end{table}

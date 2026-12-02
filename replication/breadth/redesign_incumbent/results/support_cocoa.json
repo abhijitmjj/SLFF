@@ -1,0 +1,30 @@
+{
+  "asset": "cocoa",
+  "origin_counts_train_valid_test": [
+    1488,
+    230,
+    152
+  ],
+  "window_ends": [
+    "2024-12-31",
+    "2025-12-31",
+    "2026-10-23"
+  ],
+  "first_origins": [
+    "2019-01-02",
+    "2025-01-02",
+    "2026-02-17"
+  ],
+  "features": [
+    "own_shock",
+    "own_short_move",
+    "own_long_move",
+    "own_vol_ratio",
+    "lagged_copper",
+    "lagged_gold",
+    "aux_dgs2_change_7d_pp",
+    "aux_dgs10_change_7d_pp",
+    "aux_usd_per_eur_return_7d_log",
+    "aux_dgs10_minus_dgs2_pp"
+  ]
+}

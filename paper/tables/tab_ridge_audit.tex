@@ -1,0 +1,24 @@
+\begin{table}[tbp]
+\centering
+\caption{Expanded Ridge regularization sensitivity on the three development markets (2013--2025; identical forecast origins). \emph{Orig.}\ and \emph{Exp.}\ report native-unit RMSE for the narrow baseline grid $\lambda_{\rm ridge}\in\{0.01, 0.1, 1.0\}$ (saturating at $\lambda_{\rm ridge}=1.0$ in 20/21 folds) and expanded grid $\lambda_{\rm ridge}\in\{0.01, 0.1, 1, 10, 100, 1000, 10^4\}$. Relative gains (\emph{Exp.\ vs.\ Orig.}, \emph{Teach.\ vs.\ Orig.}, \emph{Teach.\ vs.\ Exp.}) are in percent (\%). Expanding the grid improves Ridge in all 9/9 cells ($+1.08\%$ to $+7.00\%$) and flips compact teacher wins against Ridge from 4/9 to \textbf{0/9}. Two-sided $p$-values use Harvey--Leybourne--Newbold finite-sample DM tests at horizon bandwidth.}
+\label{tab:ridge-audit}
+\begingroup\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Market & $q$ & Orig. & Exp. & Exp.\ vs.\ Orig. & $p_{\rm HLN}$ & Teach.\ vs.\ Orig. & Teach.\ vs.\ Exp. & $p_{\rm HLN}$ \\
+\midrule
+Copper & 1  & 0.0639 & 0.0631 & $+1.29$ & 0.0101 & $-0.55$ & $-1.86$ & $<0.0001$ \\
+       & 5  & 0.1444 & 0.1393 & $+3.52$ & 0.0452 & $+0.56$ & $-3.06$ & 0.0025 \\
+       & 22 & 0.2674 & 0.2486 & $+7.00$ & 0.0866 & $-1.28$ & $-8.90$ & 0.0009 \\
+\addlinespace[2pt]
+WTI    & 1  & 1.349  & 1.334  & $+1.08$ & 0.0055 & $-1.21$ & $-2.32$ & $<0.0001$ \\
+       & 5  & 2.943  & 2.845  & $+3.34$ & 0.0025 & $-0.62$ & $-4.09$ & 0.0002 \\
+       & 22 & 5.986  & 5.645  & $+5.68$ & 0.0103 & $+2.40$ & $-3.48$ & 0.1158 \\
+\addlinespace[2pt]
+Gold   & 1  & 22.87  & 22.38  & $+2.11$ & 0.0007 & $+0.03$ & $-2.13$ & 0.0266 \\
+       & 5  & 50.74  & 48.61  & $+4.21$ & 0.0230 & $+3.57$ & $-0.66$ & 0.4909 \\
+       & 22 & 104.14 & 101.13 & $+2.89$ & 0.1307 & $-1.29$ & $-4.31$ & 0.0129 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

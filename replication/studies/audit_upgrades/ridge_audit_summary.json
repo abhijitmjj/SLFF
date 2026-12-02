@@ -1,0 +1,39 @@
+{
+  "core_max_repro_diff": 2.842170943040401e-14,
+  "external_max_repro_diff": 1.4210854715202004e-14,
+  "core_orig_upper_hits": 20,
+  "core_orig_total": 21,
+  "core_expanded_upper_hits": 10,
+  "core_expanded_alpha_counts": {
+    "0.01": 1,
+    "1.0": 4,
+    "10.0": 4,
+    "100.0": 2,
+    "10000.0": 10
+  },
+  "external_orig_upper_hits": 125,
+  "external_orig_total": 252,
+  "external_expanded_upper_hits": 50,
+  "external_expanded_alpha_counts": {
+    "0.01": 106,
+    "0.1": 20,
+    "1.0": 47,
+    "10.0": 22,
+    "100.0": 7,
+    "10000.0": 50
+  },
+  "external_selected_orig_counts": {
+    "ar_ridge": 126,
+    "drift_252": 56,
+    "persistence": 42,
+    "drift_train": 28
+  },
+  "external_selected_expanded_counts": {
+    "ar_ridge": 136,
+    "drift_252": 55,
+    "persistence": 41,
+    "drift_train": 20
+  },
+  "core_slff_wins_vs_ridge_orig_of_9": 4,
+  "core_slff_wins_vs_ridge_expanded_of_9": 0
+}

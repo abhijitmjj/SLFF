@@ -1,0 +1,97 @@
+\section{Development-Market Results, Code Interventions, and Factor Validity}
+\label{sec:dev-results}
+
+\subsection{Hindsight Reconstruction versus Deployed Forecast Accuracy}
+Revealing the realized target vector $Y_t$ to the fitted compact teacher produces a dramatic drop in reconstruction error: across all nine historical market--horizon cells, replacing the deployed encoder code $e_t$ with the ten-step target-conditioned code $T_t$ inside the exact same frozen network reduces RMSE by 67.6--74.8\% (Figure~\ref{fig:hindsight-forecast}A and Table~\ref{tab:solver-audit} in Appendix~\ref{app:solver}). For one-session copper, RMSE falls from 0.0643 to 0.0195 USD/lb. Applying the exact optimality certificate of Proposition~\ref{prop:solver} across all 63 historical fits confirms that ten ISTA steps bring mean inner energy within 1.22--1.47\% of the exact convex optimum (and within 0.70--0.83\% of the 100-step value). The teacher therefore solves its assigned reconstruction problem accurately.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{hindsight_and_forecast.pdf}
+\caption{Hindsight reconstruction versus deployed forecast performance in the compact development-market study (seven historical test years, three seeds). \textbf{A:} Percentage reduction in reconstruction RMSE relative to step zero ($e_t$) once all three realized changes enter the proximal solver (line: median across 9 cells; band: min--max range). \textbf{B:} Deployed forecast RMSE reduction relative to matched direct training and persistence across all nine market--horizon cells.}
+\label{fig:hindsight-forecast}
+\end{figure}
+
+At forecast issue time, however, that reconstruction gain does not carry over (Table~\ref{tab:development-compact} and Figure~\ref{fig:hindsight-forecast}B). Across the seven historical test years, the matched directly trained network achieves lower pooled RMSE in eight of nine market--horizon comparisons, including all six one- and five-session cells. The lone exception is 22-session WTI, where the teacher reduces RMSE by 0.73\% (95\% interval $[-0.04, 1.48]\%$, Holm $p = 0.5724$). All nine pointwise 95\% intervals contain zero, and carrying the last close forward (persistence) outperforms both networks in all nine cells, with teacher excess RMSE ranging from 2.01\% (5-session gold) to 10.58\% (22-session copper; five cells survive Holm adjustment). Single-seed average one-session directional accuracies of the compact teacher on nonzero moves are 50.2\% (copper), 51.8\% (WTI), and 50.6\% (gold)---near chance. Annual results highlight why pooled dollar-squared errors can differ from winning-year counts (Figure~\ref{fig:forecast-years}): for 22-session gold, the teacher wins five of seven individual years (up to +4.72\% in 2019), yet its pooled RMSE is 0.03\% higher due to larger dollar-error years. Rescoring the same historical predictions in log-price units leaves all six 1- and 5-session comparisons favoring direct training.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{forecast_years.pdf}
+\caption{Year-by-year percentage RMSE gain of the compact teacher relative to matched direct training across the seven historical test folds (rows within each market correspond to 1-, 5-, and 22-session horizons).}
+\label{fig:forecast-years}
+\end{figure}
+
+In the retrospective 2026 period (152 origins per market), six of nine point estimates favor the teacher over matched direct training (Table~\ref{tab:development-compact}). For five-session gold, the teacher lowers RMSE from 187.78 to 184.81 USD/oz (+1.59\%, 95\% interval $[0.58, 2.93]\%$). The centered paired block-bootstrap test yields 286 exceedances in 999,999 draws (nine-test Holm $p = 0.0026$), whereas a delta-method test on the RMSE ratio using Newey--West HAC standard errors \citep{newey1987hac} at the same bandwidth yields Holm-adjusted $p = 0.091$ on this short 7.6-block window. Crucially, even in this cell persistence scores 175.62 USD/oz (the teacher remains 5.23\% worse than persistence, and trails persistence in all nine 2026 cells by 2.20--48.71\%).
+
+\input{tables/tab_development_compact}
+
+\subsection{Benchmark-Selection Sensitivity and Regularization Audit}
+\label{sec:benchmark-reversal}
+Comparing the compact teacher against diverse neural and statistical references reveals a stark dependence on benchmark design (Table~\ref{tab:benchmarks-reversal}; full native-unit RMSEs in Table~\ref{tab:all-errors} of Appendix~\ref{app:tables}). The compact teacher beats the 3,811-parameter \emph{joint-channel} patch attention model in all nine historical cells (+0.29\% to +7.33\%), yet \emph{loses} to the 3,091-parameter \emph{channel-independent} PatchTST-style model in all nine cells ($-8.49\%$ to $-0.04\%$; Holm $p = 0.0072$ for 22-session gold). Because the two patch benchmarks differ simultaneously in channel independence, cross-market training pooling, and input set, the reversal cannot be attributed to channel independence alone---but it proves that benchmarking only against a weak multivariate attention baseline can create an illusory advantage that vanishes under matched direct training or a channel-independent comparator.
+
+\input{tables/tab_benchmarks_reversal}
+
+\paragraph{Linear baseline regularization sensitivity.}
+A second benchmark-design pitfall arises when linear baselines are evaluated over an overly narrow regularization grid. On a standard three-point Ridge penalty grid $\{0.01, 0.1, 1.0\}$, validation selects the upper boundary $1.0$ in \textbf{20 of 21} development folds for 240-feature Ridge and in \textbf{125 of 252} external transfer cells for univariate AR-Ridge, signaling boundary saturation. Expanding the penalty grid to $\{0.01, 0.1, 1, 10, 100, 1000, 10^4\}$ on the identical purged splits resolves this under-regularization cleanly (Figure~\ref{fig:ridge-audit} and Table~\ref{tab:ridge-audit} in Appendix~\ref{app:econometrics}). On the development panel, the expanded grid improves Ridge RMSE in \textbf{all 9 of 9} cells by $+1.08\%$ to $+7.00\%$ (selecting $\lambda_{\rm ridge} \ge 10$ in 16/21 folds and $\lambda_{\rm ridge} = 10^4$ in 10/21 folds), reducing Ridge's excess error over persistence to just 0.36--1.54\% in eight of nine cells and flipping compact teacher wins against Ridge from \textbf{4/9 down to 0/9} (trailing expanded Ridge by $-0.66\%$ to $-8.90\%$, with 7/9 HLN $p < 0.05$). By contrast, on the twelve external transfer markets, expanding univariate AR-Ridge's penalty grid shifts its 252-cell aggregate RMSE by only $+0.005\%$ ($[-0.009, +0.020]\%$, $p = 0.498$) and changes the validation-selected simple menu by $+0.0003\%$ ($p = 0.854$), confirming that the low-dimensional external simple menu is robust to the penalty ceiling whereas high-dimensional development Ridge is highly sensitive to regularization range.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{ridge_penalty_audit.pdf}
+\caption{Ridge regularization boundary-saturation audit. Expanding the penalty grid from $\{0.01, 0.1, 1.0\}$ (saturated in 20/21 core folds) to $\{0.01, \dots, 10^4\}$ improves development Ridge in all 9/9 cells ($+1.08\%$ to $+7.00\%$) and eliminates all four apparent compact teacher wins against Ridge (4/9 $\to$ 0/9), while external 12-market univariate AR-Ridge changes by $+0.005\%$.}
+\label{fig:ridge-audit}
+\end{figure}
+
+\paragraph{Econometric inference suite, Model Confidence Sets, and 3-seed ensembling.}
+Formal forecasting-econometrics tests across the archived prediction ledgers reinforce every bootstrap finding (Figure~\ref{fig:econ-summary} and Table~\ref{tab:econ-dev-suite} in Appendix~\ref{app:econometrics}):
+\begin{itemize}
+  \item \textbf{Clark--West nested tests:} Comparing the compact teacher against nested persistence yields \textbf{0/9} Holm-significant historical cells ($p_{\rm CW,Holm} \ge 0.398$; unadjusted $p < 0.05$ in only 5-session gold $0.044$ and 22-session WTI $0.049$). Testing the full teacher against its own nested code-zeroed restriction ($e_t=0$) likewise produces \textbf{0/9} significant gains, with \emph{negative} CW statistics in 6/9 cells (copper 5d $-2.63$, WTI 5d $-1.99$, copper 22d $-1.84$).
+  \item \textbf{HLN finite-sample DM tests:} On historical compact teacher versus matched direct supervision, \textbf{0/9} cells pass Holm correction ($p_{\rm HLN,Holm} \ge 0.607$; WTI 22d $\text{HLN}=+1.83$, unadjusted $p=0.067$). In the 152-date 2026 sample, 5-session gold achieves $\text{HLN}=+3.24$ ($p_{\rm HLN,Holm} = 0.0133$ at horizon bandwidth, $0.0051$ at bandwidth 20), while all eight remaining cells satisfy $p_{\rm HLN,Holm} \ge 0.61$.
+  \item \textbf{Hansen Model Confidence Sets:} Across the nine historical development cells (4,999 block resamples), \texttt{persistence}, \texttt{boosting}, and both compact recurrent arms remain inside both $\widehat{\mathcal{M}}_{90\%}$ and $\widehat{\mathcal{M}}_{95\%}$ in \textbf{9/9} cells, and channel-independent patches survive in 7/9 ($\widehat{\mathcal{M}}_{90\%}$) and 8/9 ($\widehat{\mathcal{M}}_{95\%}$), whereas the compact teacher survives in only \textbf{2/9} ($\widehat{\mathcal{M}}_{90\%}$) and \textbf{4/9} ($\widehat{\mathcal{M}}_{95\%}$)---and joint-channel patch attention in 0/9 and 1/9.
+  \item \textbf{Pesaran--Timmermann directional tests:} On non-overlapping 1-session moves across 1,597--1,601 nonzero test days per market, directional accuracy and MCC of the 3-seed mean compact teacher forecast are indistinguishable from random guessing: copper 50.78\% ($\text{MCC}=0.015$, $p_{\rm PT}=0.278$), gold 50.91\% ($\text{MCC}=0.011$, $p_{\rm PT}=0.333$), and WTI 51.91\% ($\text{MCC}=0.020$, $p_{\rm PT}=0.211$), with all Holm-adjusted two-sided $p$-values equal to $1.000$.
+  \item \textbf{Seed-ensemble risk decomposition:} Averaging predictions across the three seeds before squaring reduces compact teacher RMSE by 0.98--2.69\% historically (seed variance accounts for 1.94--5.31\% of MSE), yet flips \textbf{0 of 9} historical cells and \textbf{0 of 9} later 2026 cells against persistence: the 3-seed teacher ensemble still trails persistence by 0.65--7.61\% historically and 1.40--47.16\% in 2026.
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{econometric_inference_summary.pdf}
+\caption{Summary of the econometric inference suite across development and protected 2026 panels. \textbf{A:} Core historical Hansen Model Confidence Set survival counts across the nine market--horizon cells ($\widehat{\mathcal{M}}_{90\%}$ and $\widehat{\mathcal{M}}_{95\%}$). \textbf{B:} Hansen MCS $p$-values on the 2026 protected twelve-market panel. \textbf{C:} Single-seed risk versus 3-seed ensemble RMSE gain relative to persistence across development and transfer panels.}
+\label{fig:econ-summary}
+\end{figure}
+
+\subsection{Causal Code Interventions and Auxiliary Supervision}
+\label{sec:code-interventions}
+Comparing $\mathcal{L}_{\rm substitution}$ against $\mathcal{L}_{\rm direct}$ changes both the decoder's training input and the encoder's target. To isolate what the deployed latent code $W e_t$ actually contributes at issue time, we apply Proposition~\ref{prop:mse-decomp} directly by setting $e_t = 0$ inside each frozen teacher-trained network while preserving all weights of $h_t = B(X_t)$ (Table~\ref{tab:code-zero} and Figure~\ref{fig:code-supervision}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{code_and_supervision.pdf}
+\caption{Incremental contributions on the seven historical test years (positive favors the model named first; horizontal bars show pointwise 95\% paired block intervals). \textbf{A:} Adding auxiliary teacher matching ($\beta=1$) to direct training. \textbf{B:} Issuing the teacher-trained code $h_t+We_t$ versus suppressing it to zero ($h_t$) inside the exact same fitted network. \textbf{C:} Full teacher-trained model versus an independently refitted 3,907-parameter history-only network.}
+\label{fig:code-supervision}
+\end{figure}
+
+Suppressing the teacher-trained code \emph{lowers} forecast error in \textbf{seven of nine} historical cells and \textbf{all nine} later 2026 cells (Figure~\ref{fig:code-supervision}B). Across historical cells, the issued code contribution $W e_t$ has RMS equal to 12.5--19.7\% of the realized price change RMS. In five-session copper, its cross-moment with the history residual is negative, so issuing the code raises RMSE from 0.1410 to 0.1436 USD/lb ($-1.82\%$ gain, 95\% interval $[-2.72, -1.13]\%$). Strikingly, even in the lone 2026 cell where the teacher beat matched direct training (5-session gold, 184.81 vs.\ 187.78 USD/oz), suppressing the teacher's own code reduces RMSE further to 180.63 USD/oz ($G_0 = -2.31\%$). Comparing against a separately refitted history-only network (Figure~\ref{fig:code-supervision}C) reveals an important nuance: in historical 5-session gold, the teacher's frozen history head scores 48.97 USD/oz versus 50.20 for the standalone history-only refit, showing that joint training with a hindsight branch can regularize the history head even when issuing the predicted code at deployment adds noise.
+
+Adding the teacher-matching loss as an auxiliary objective ($\mathcal{L}_{\rm auxiliary}$, $\beta=1$; Figure~\ref{fig:code-supervision}A) yields three tiny Holm-significant historical gains over direct training (largest +0.273\%). However, in the within-batch cyclic permutation negative control---which breaks the pairing between each input $X_i$ and its own teacher displacement---only one-session WTI retains a significant advantage for true pairing, and none of the historical auxiliary gains survive multiplicity adjustment in the 2026 period.
+
+\input{tables/tab_code_zero}
+
+\subsection{Latent Factor Validity Audit}
+\label{sec:factor-audit}
+We subject the deployed compact codes to four falsifiable interpretability diagnostics across the 21 historical fold--seed fits per market:
+\begin{enumerate}
+  \item \textbf{Sparsity, alignment, and cross-seed coordinate identity (Table~\ref{tab:factor-identity}).} Despite the $\ell_1$ penalty and 0.06 soft threshold, roughly 12.8 of 16 encoder coordinates remain active ($|e_{tj}|>10^{-3}$) at a typical origin. Test alignment $R^2_{\rm align} = 1 - \sum_t\lVert e_t - T_t\rVert_2^2/\sum_t\lVert T_t - \bar{T}\rVert_2^2$ is strictly negative in all three markets ($-0.097$, $-0.039$, $-0.127$), meaning encoder--teacher discrepancy exceeds the teacher's own variance around its mean. Matching axes one-to-one across seed pairs via signed permutation maximized on validation data yields average held-out test correlations of only 0.166--0.189 across 336 matched axes per market, providing little evidence that individual coordinates retain stable identities across refits.
+  \item \textbf{External physical and volatility observables.} Selecting the single coordinate with largest absolute validation correlation against an observable and freezing its index, sign, and scaling on test dates gives mixed results even for the in-sample-known trailing 20-session RMS price change ($r = -0.054$ copper, $0.223$ WTI, $0.080$ gold). Against strictly lagged external implied-volatility changes (\texttt{OVX} for WTI, \texttt{GVZ} for gold), test correlations fall to $0.046$ and $0.022$. For a forward-looking physical outcome---next week's change in U.S.\ commercial crude oil stocks excluding SPR (EIA \texttt{WCESTUS1}, 336 held-out Friday weeks with a 21-day reporting buffer)---the validation-selected WTI coordinate (mean validation $|r| = 0.300$) attains a test correlation of only $r = 0.079$ (95\% four-week-block interval $[-0.033, 0.191]$; Figure~\ref{fig:factors-inventory}). Its linearly calibrated inventory forecast has RMSE 5.39 million barrels versus 5.29 for zero change and 5.29 for a seasonal sine/cosine calendar regression (paired excess $+0.10$ million barrels, $[-0.05, 0.25]$), with opposite signs across years.
+  \item \textbf{Scheduled FOMC policy announcements.} Across 49 eligible post-FOMC sessions per market (strictly after statement release) matched against non-event dates in the same calendar year, month, and weekday, the validation-oriented coordinate moves in the \emph{opposite} direction out of sample ($-0.12$, $-0.19$, and $-0.24$ validation standard deviations for copper, WTI, and gold). One-session forecast excess MSE over persistence after FOMC statements is negative for both teacher and direct models alike (Table~\ref{tab:calendar-errors} in Appendix~\ref{app:tables}).
+  \item \textbf{Exact dictionary coordinate perturbations (Table~\ref{tab:factor-perturb}).} Exploiting the linear decoder $f_t = h_t + We_t$, perturbing the volatility-oriented coordinate $j$ by $+a_j d_j$ shifts the native price forecast by exactly $s_t^{(20)}\sqrt{q}\,W_{qj}a_j d_j$ (verified numerically to $3\times 10^{-14}$ across all 43,407 archived predictions). Yet across the 21 fits per market, \emph{no} market--horizon combination maintains a consistent directional sign (e.g., 15 positive vs.\ 6 negative for 1-session WTI; 5 positive vs.\ 16 negative for 5-session gold).
+\end{enumerate}
+
+\input{tables/tab_factor_identity}
+\input{tables/tab_factor_perturb}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\linewidth]{factors_inventory.pdf}
+\caption{Held-out WTI encoder association with next week's U.S.\ commercial crude oil inventory change (EIA \texttt{WCESTUS1}, 48 weeks per test year, 336 weeks pooled). Positive correlations preserve the validation-selected sign; positive RMSE differences indicate worse error than predicting zero change. Pooled bars are pointwise 95\% four-week circular-block bootstrap intervals.}
+\label{fig:factors-inventory}
+\end{figure}
+
+Finally, a direct empirical check of Proposition~\ref{prop:alignment} on the 2025 copper fold sweeps anchor strength $\mu \in \{0.01, 0.1, 1.0\}$ holding everything else fixed (Appendix~\ref{app:solver}): test alignment $R^2_{\rm align}$ rises sharply from $-0.053$ to $-0.042$ to $+0.210$, yet mean seed-level forecast RMSE barely moves and shifts in opposite directions across horizons ($0.12502 \to 0.12480$ USD/lb at $q=1$; $0.28663 \to 0.28831$ at $q=5$; $0.5223 \to 0.5170$ at $q=22$). Tighter encoder--teacher agreement reflects moving the teacher closer to the encoder, not discovering more forecastable signal.

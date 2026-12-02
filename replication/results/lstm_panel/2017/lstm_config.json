@@ -1,0 +1,69 @@
+{
+  "prices": "data/prices.csv",
+  "features": "data/aux_asof.csv",
+  "output": "results/lstm_panel/2017",
+  "year": 2017,
+  "seed": 11,
+  "epochs": 12,
+  "patience": 3,
+  "batch": 256,
+  "width": 16,
+  "threads": 1,
+  "lr": 0.002,
+  "lam": 0.04,
+  "mu": 0.1,
+  "encoder_l1": 0.005,
+  "assets": null,
+  "modes": [
+    "direct",
+    "teacher10"
+  ],
+  "torch": "2.10.0",
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "features_used": {
+    "copper": [
+      "own_shock",
+      "own_short_move",
+      "own_long_move",
+      "own_vol_ratio",
+      "lagged_wti",
+      "lagged_gold",
+      "aux_dgs2_change_7d_pp",
+      "aux_dgs10_change_7d_pp",
+      "aux_usd_per_eur_return_7d_log",
+      "aux_dgs10_minus_dgs2_pp"
+    ],
+    "wti": [
+      "own_shock",
+      "own_short_move",
+      "own_long_move",
+      "own_vol_ratio",
+      "lagged_copper",
+      "lagged_gold",
+      "aux_dgs2_change_7d_pp",
+      "aux_dgs10_change_7d_pp",
+      "aux_usd_per_eur_return_7d_log",
+      "aux_dgs10_minus_dgs2_pp"
+    ],
+    "gold": [
+      "own_shock",
+      "own_short_move",
+      "own_long_move",
+      "own_vol_ratio",
+      "lagged_copper",
+      "lagged_wti",
+      "aux_dgs2_change_7d_pp",
+      "aux_dgs10_change_7d_pp",
+      "aux_usd_per_eur_return_7d_log",
+      "aux_dgs10_minus_dgs2_pp"
+    ]
+  },
+  "input_sha256": {
+    "prices.csv": "34bdda41064ae5b4ec4eecf81b12eab7d2c9f5d553b4f953797c4a881c35e6ad",
+    "aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+  }
+}

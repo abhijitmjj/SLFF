@@ -1,0 +1,15 @@
+{
+  "matched_seeds": [
+    11,
+    29,
+    47
+  ],
+  "curves_and_fits": 216,
+  "cells": 108,
+  "dated_seed_forecasts": 74322,
+  "min_epochs": 12,
+  "max_epochs": 19,
+  "all_issued_log_native_conversions_match": true,
+  "training_only_target_scales_match": true,
+  "extrema_recurrent_aggregate_difference_percentage_points": 7.993605777301127e-15
+}

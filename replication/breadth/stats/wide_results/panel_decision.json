@@ -1,0 +1,46 @@
+{
+  "focal": "slff",
+  "assets": [
+    "brent",
+    "cocoa",
+    "coffee",
+    "corn",
+    "gasoline",
+    "heating_oil",
+    "live_cattle",
+    "natural_gas",
+    "silver",
+    "soybeans",
+    "sugar",
+    "wheat"
+  ],
+  "years": [
+    2021,
+    2023,
+    2025
+  ],
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "excluded": [],
+  "registered_block_length": 22,
+  "rng_base_seed": 9202601,
+  "draws_each_length": 9999,
+  "positive_lower_bounds_for_all_three": false,
+  "negative_upper_bound_against_selector": true,
+  "min_origins_per_cell": 228,
+  "max_origins_per_cell": 230,
+  "calendar_sizes": {
+    "2021": 230,
+    "2023": 229,
+    "2025": 230
+  },
+  "uncertainty": "Conditional on the specified fitted models, years and markets. Common calendar dates resampled within year. All horizons share within-market origin support. Model seeds are averaged in squared-loss space."
+}

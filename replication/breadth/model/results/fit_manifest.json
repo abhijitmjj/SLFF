@@ -1,0 +1,66 @@
+{
+  "stage": "fit",
+  "assets": [
+    "silver",
+    "gasoline",
+    "live_cattle",
+    "brent",
+    "cocoa",
+    "coffee",
+    "natural_gas",
+    "heating_oil",
+    "wheat",
+    "corn",
+    "soybeans",
+    "sugar"
+  ],
+  "years": [
+    2013,
+    2015,
+    2017,
+    2019,
+    2021,
+    2023,
+    2025
+  ],
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "min_origins_train_validation_test": [
+    250,
+    32,
+    32
+  ],
+  "torch": "2.10.0",
+  "numpy": "2.2.6",
+  "pandas": "2.3.2",
+  "sha256": {
+    "core_prices": "34bdda41064ae5b4ec4eecf81b12eab7d2c9f5d553b4f953797c4a881c35e6ad",
+    "features": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02",
+    "external_prices": "1bf87ea6bb5fadd88b7ded17663507efbc7cb5c7093ac39c5cd1ccb99706e2b9",
+    "core_model": "1d93b9c06fd539604113612ebb3a15513dfc8690937e7b54122ed3a23f03089c",
+    "auxiliary_rule": "a8752cb25862ac36e5edc0b64dff07329f4afa8bbb9a33523567325f26e94121",
+    "runner": "29946fc6a5d9862fa0188f9c8beef3622940ab23d11298feac2e8fe56854fd28"
+  },
+  "training": {
+    "patch": 5,
+    "width": 16,
+    "latent": 16,
+    "lr": 0.002,
+    "epochs": 12,
+    "batch": 256,
+    "lam": 0.04,
+    "mu": 0.1,
+    "steps": 10,
+    "beta": 1.0,
+    "encoder_l1": 0.005,
+    "patience": 3
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "architecture": "separate two layer LSTM 128/128; history dropout .2, encoder 0; 16 codes; decoder ReLU 64/32; 60 observations",
+  "learning": "Adam 1e-4 cosine decay; gradient norm clip 1 separately per block; batch 64; beta 5, mu .1, fixed lambda .0001, K10 step .01; no contrastive term",
+  "departures": "10 public predictors, PyTorch, last log-price skip and zero residual head initialization, four-epoch budget, lambda fixed to one grid value instead of selecting, one year/one seed",
+  "features": [
+    "own_shock",
+    "own_short_move",
+    "own_long_move",
+    "own_vol_ratio",
+    "lagged_copper",
+    "lagged_gold",
+    "aux_dgs2_change_7d_pp",
+    "aux_dgs10_change_7d_pp",
+    "aux_usd_per_eur_return_7d_log",
+    "aux_dgs10_minus_dgs2_pp"
+  ],
+  "all_counts": [
+    1487,
+    229,
+    228
+  ],
+  "positive_counts": [
+    1483,
+    229,
+    228
+  ],
+  "seed": 11,
+  "max_epochs": 4
+}

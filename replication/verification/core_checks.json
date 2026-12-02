@@ -1,0 +1,539 @@
+{
+  "description": "Independent clean-room numerical refit from frozen public extracts. Gzip checks target decompressed contents; elapsed-time fields are excluded where indicated.",
+  "core_checks": [
+    {
+      "path": "output/fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "96f9a4afae5348d8f3e9fd34e02159b4970917fdcd443465c628abdbaed0d591"
+    },
+    {
+      "path": "output/latents.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "af9ee841443dc541893075409e58ff5bae3da63d38405998d51d80dd923c9022"
+    },
+    {
+      "path": "output/predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "81528ec38a3eb4bed1087ea509096a1e60925a2805e9a20485e00e2c6c487e18"
+    },
+    {
+      "path": "output_2026/fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "203ba745ed24eaf58855c23c7f610a6cf504a50996831d93f6fe4c2dff65be86"
+    },
+    {
+      "path": "output_2026/latents.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "29ea871c7b981057aace8cb3ad11da1f226c6850d5495360a0398db36f4a1825"
+    },
+    {
+      "path": "output_2026/predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "544ab9979da3834579ea09c26de2249b6bee646caf20dbbb39a1857512709c2f"
+    },
+    {
+      "path": "results/ci_patch_fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "654c6d560716a6896b3203d44e5e3afb3e92cdb791bf7ff93a8ddf5903bebfd3"
+    },
+    {
+      "path": "results/ci_patch_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "2dd95bae27d3444f4fdf802fa92069feb773216fc2bb642206584c0c306e914a"
+    },
+    {
+      "path": "results/ci_patch_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "fa2ff39a3087e49d163dbcf5fcd71a8af4c04c014caacd1dd6dfaeffce296cd2"
+    },
+    {
+      "path": "results/contract_validation/fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "f9aa4fb039d3c018d45690557359bb45c50afa3d54e9b9d73c4b0db8e99705cb"
+    },
+    {
+      "path": "results/contract_validation/latent_alignment.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bc7c8028dea3b48c769be1e6df9703be3dbbba8834b5a8a135dd61868c6356aa"
+    },
+    {
+      "path": "results/contract_validation/latent_driver_daily.csv.gz",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "e18bf7b75e1e2c8bf10973b69c7ec12c522e3236f2ffb79f91188696429cd98d"
+    },
+    {
+      "path": "results/contract_validation/latent_driver_summary.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "a70599b922883a6beb900b2b815d46e7a6b37a105d8a4dd8cc71f6069f6cd063"
+    },
+    {
+      "path": "results/contract_validation/latent_drivers_by_fold_seed.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "e7e86de1f04d27fb3481ea3e1ef2690caef46cb39431bdb2e9cc938f6fec312f"
+    },
+    {
+      "path": "results/contract_validation/latent_stability.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "results/contract_validation/metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "8b26712744bc7ead7db1a7f4f899c15889d3db2dc794148d1ebad47935d74233"
+    },
+    {
+      "path": "results/contract_validation/paired_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "5d2d44b56e39a4e6de3406dcb48067b3bdb0e80d1222dbf25630a347749d95e5"
+    },
+    {
+      "path": "results/contract_validation/supplementary_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bae4534b167235aab886a18cf7269fb44fb587705c86c4db2f15952790e560b3"
+    },
+    {
+      "path": "results/contract_validation/supplementary_fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "f7ab500e68cfdbbc0e4f39acdb0e476bc5812cadb9a5618c7ed9bcbbf36b933f"
+    },
+    {
+      "path": "results/fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "6a05fe3539bd2f72ce30e7ccd9c679fd41f47351ae0bbc6c68d7c75e7c8b114c"
+    },
+    {
+      "path": "results/forward2026_ci/ci_patch_fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "84835bc5d20f409c7ed4698bb9cb73e04859406c2911ec2854ed591fb0ba47e8"
+    },
+    {
+      "path": "results/forward2026_ci/ci_patch_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "79bb3bd764c8280dac4c41d437e9bf882841422e4e878964f84163c2f61463bf"
+    },
+    {
+      "path": "results/forward2026_ci/ci_patch_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "5d71947a6a762367894cf76fddd19299122aba9b6fa222d30744a0ae94a58a3c"
+    },
+    {
+      "path": "results/inventory_folds.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "5b0103ce4b0982c36ee330c1c87a0f6975dc43e444bc860d2de03b9a9f65a3cb"
+    },
+    {
+      "path": "results/inventory_selection.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "8ce8f8a273cb50f5dab726175183ef94c948dc5c69a09bd3898dcbb504b7d54a"
+    },
+    {
+      "path": "results/inventory_summary.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bdcb67ce0afbc97dd778007e10fb3604e5b7f0644b628484a84319f79c1dd3b5"
+    },
+    {
+      "path": "results/inventory_weekly.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "ade9ed6f753f9162f09a96aa780aa6ea7f7fbf073caee725087bfc12efd26a8e"
+    },
+    {
+      "path": "results/latent_alignment.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "c5b8bc16fda4592b4a9cf2ae4bc08339ca36f7fc7520a76b67addae6a035b761"
+    },
+    {
+      "path": "results/latent_driver_daily.csv.gz",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bc7d4142cd47d82736b83c45953608c646316bad1d1e6399a564a33f02c04b59"
+    },
+    {
+      "path": "results/latent_driver_summary.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "0e028b8d3554a22e81700239a73859c84bd38b6a5c0a6561fcafc29b6eb5c7f9"
+    },
+    {
+      "path": "results/latent_drivers_by_fold_seed.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "5244a7d195f41d48665e1320ef27c05668d51f4eee305c52777159595fc4ea1d"
+    },
+    {
+      "path": "results/latent_stability.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "a2d30116ba082f775214fd73d95b130df9af906f4e87ac6cfa5da05a5db551c2"
+    },
+    {
+      "path": "results/log_price_scores.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "1dd4dac3333b9c14c8492df326b12c4a51519a456ee68fc4f585f670500d3b64"
+    },
+    {
+      "path": "results/log_price_scores_2026.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bd3e93ed5a0d33d707db043c8ef6831e8a1c52cf5165d8515aa2e03004dd9944"
+    },
+    {
+      "path": "results/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "aaa44d13de17cbde5f9d02bc921a8286da1a12e4b76a1431eaea50a91e4dff57"
+    },
+    {
+      "path": "results/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "02a7e4ae1905b1864250a65f6feadb3fe50df17b8788f731d9d991a796728c07"
+    },
+    {
+      "path": "results/lstm_panel/2013/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "6799bf88b452121777f131c872032cfef2b3bba82ee78dc632430577f5953f29"
+    },
+    {
+      "path": "results/lstm_panel/2013/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "a95d631a240e8d7accd982e9b526c94d6be4dd74cf178478f66f3b1a2002885b"
+    },
+    {
+      "path": "results/lstm_panel/2013/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "a1a6c6ba012dfe368be03252cc65c26d8be8b8e66ea8a4c0ceb6f57924d86559"
+    },
+    {
+      "path": "results/lstm_panel/2015/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "53136c8e4250ab10110a5ae9c6ae7f6a4228b6acde24aabf5c137a55865ace83"
+    },
+    {
+      "path": "results/lstm_panel/2015/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "35a975ebf68c4814559e1e0cfa42f40c9803f0df7fc97fd9a07156087198eb02"
+    },
+    {
+      "path": "results/lstm_panel/2015/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "8be415c3e819aa6367614f71286b3903d789d2db38bac398240ebeb309118bf8"
+    },
+    {
+      "path": "results/lstm_panel/2017/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "49c4643d1683d92de37f48b338bfb64b817a6285123567c20f012593aeb29746"
+    },
+    {
+      "path": "results/lstm_panel/2017/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "5dfa0c5685c79fb0a32d4376c09e42fe8a135b79e3e98be8418e334c5cd995af"
+    },
+    {
+      "path": "results/lstm_panel/2017/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "a81be69f5792b3da298ed3ecc6738b4928fa995578d3cb93277d36b59bc4c587"
+    },
+    {
+      "path": "results/lstm_panel/2019/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "43e41ed80a7902b47dba15a900d2e1dc40913ea138d2069ae32e40163d358546"
+    },
+    {
+      "path": "results/lstm_panel/2019/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "cd0a4a26150ce709f66d50f67072b0b52ed5c85e6575c69e0ada0efb7761dc6b"
+    },
+    {
+      "path": "results/lstm_panel/2019/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "6a6b3e0e916bf95c7c44f6dfcf963a138f6281e4cdf43d63e186d5063eea9065"
+    },
+    {
+      "path": "results/lstm_panel/2021/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "563114ae13bf1b4a15b8e72821655eea7f370e054f7284c36d8c00eaa4083cce"
+    },
+    {
+      "path": "results/lstm_panel/2021/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "36578d91187309e70e2df77816b1168679b43d3409dd57f3cc631c7c89f079a4"
+    },
+    {
+      "path": "results/lstm_panel/2021/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "7a36bf39f80a0155c9dfaf9b1bfae93c1df4fb1027fdb01d456b469aeb85515f"
+    },
+    {
+      "path": "results/lstm_panel/2023/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "ab432743187ae66ca0f8735ff2057256575170b1716186b0151f4cdae69f3c7b"
+    },
+    {
+      "path": "results/lstm_panel/2023/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "eea5e1994e3e79dfebcbb4fa6afa099edc5be3076f8f32aa478a287bda494f11"
+    },
+    {
+      "path": "results/lstm_panel/2023/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "03e43cb5dee71f485444e4bb5a08fdcf2303b4ab2d28b8738a5086fa599f36ce"
+    },
+    {
+      "path": "results/lstm_panel/2025/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "ce6ef63143cb57c4cebd2fc1c4c9a51901f51678ae2ee7ccf857ca378289eace"
+    },
+    {
+      "path": "results/lstm_panel/2025/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "e8441817b418740992d0c47b11c3a63788014f7066ec5614a6e15ee7db54219a"
+    },
+    {
+      "path": "results/lstm_panel/2025/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "d18c119459f7978f79eaf96adcf523ef8587a2211c3acf1323d08d9c09817cc1"
+    },
+    {
+      "path": "results/lstm_panel/paired.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "31d5d9bdda495b6ccf5eb402e322abfc69956366b101c81e3f09f9e88764fc80"
+    },
+    {
+      "path": "results/lstm_panel/predictions.csv.gz",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "bcb43cd82d5a50644a6f9ba6564c0a8b67a20e359ba065419e326fc732792917"
+    },
+    {
+      "path": "results/lstm_panel/summary.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "b1bffc18345fdf9258a62e4a493a4cc0b21cac606fe048ca510d18d66578d190"
+    },
+    {
+      "path": "results/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "69c7e3051674ad901000e83431d693caf76fb6a89568dda81af9037cbfd8f9fc"
+    },
+    {
+      "path": "results/metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "0415aadb16246e2acee570a53a2334747f334442b7a7919eb5b555cec69965ba"
+    },
+    {
+      "path": "results/mu_sweep.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "eed7c3038b0b5f5765888e2190a581c41a0c09ac1586d93322b157c2c1322c7b"
+    },
+    {
+      "path": "results/paired_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "4379d0d38732d9d7a7864a019f44030e402e546f45cd3affefe982bcab039258"
+    },
+    {
+      "path": "results/later_2026/fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "685dba911aa715d2cb0370d9183b01d9f96e660a8b0935d24a197ea3e9be36cc"
+    },
+    {
+      "path": "results/later_2026/latent_alignment.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "3ea52e6d26fc6e64c56aba7d0c6d781c6dbd60375e5de34a313606c53efee3b8"
+    },
+    {
+      "path": "results/later_2026/latent_driver_daily.csv.gz",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "9bd13817e006daf0f6e4cb0948383804117d06c3b7b055e8602d540173ebd441"
+    },
+    {
+      "path": "results/later_2026/latent_driver_summary.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "e360194fdddfb231873fe57c967d76daf3b72662f3f8f56935eb9d4a5608f91a"
+    },
+    {
+      "path": "results/later_2026/latent_drivers_by_fold_seed.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "27aa48e0b2346402b8613ea89eb3ca5aeb8200902f169c07561677759efd446f"
+    },
+    {
+      "path": "results/later_2026/latent_stability.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "c32f2f9db240c4226b8971dbf7e201f9c1bf1ac2b9547fa515423417fd621b74"
+    },
+    {
+      "path": "results/later_2026/metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "544af6de72c9b6ddb64a415ad22c133412384d243489e6c947e1ab50ce1edcb2"
+    },
+    {
+      "path": "results/later_2026/paired_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "b1241ccd394839a313cf7b429cdb5d65ca32150ab4b0f5e995a50dc5244fa64e"
+    },
+    {
+      "path": "results/later_2026/primary_block_sensitivity.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "aed1823cabbbf630e2ff9f95dc22c2845971edc3c64d43ee2617e976f37279a2"
+    },
+    {
+      "path": "results/later_2026/supplementary_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "f761e1ffbc1254e00dc273f860ac6e99bf088574ecc3a13158e9ca7c085be06a"
+    },
+    {
+      "path": "results/later_2026/supplementary_fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "0690307f462597305eefbbf36f6a17aca4a5dba94fee8d5e0d267408ad670947"
+    },
+    {
+      "path": "results/primary_block_sensitivity.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "637ea5531b03fbddb074d9502f8b5d19488783fcad267944376876ac4f0bbd7f"
+    },
+    {
+      "path": "results/roll_check.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "9afa44a471ebb1d378c36c322677c308a5f72a3f4100ae6d7a1b7c5cc7343c4d"
+    },
+    {
+      "path": "results/supplementary_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "3a53b20d6adcda0af260954015f62c410989d30530e6049e32a35cc86dc28442"
+    },
+    {
+      "path": "results/supplementary_fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "90f6bffc95a8210207a7afd3c1d148078da66ef4cac0bde72a615556c599bf75"
+    },
+    {
+      "path": "results/two_market_subset/fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "8abe0f528a48b6279966ab7eed7d62440b6bd24f2fba91361c2dc1ee0be958bd"
+    },
+    {
+      "path": "results/two_market_subset/metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "08a646a8bcfd33221919797664ccfc0e202a8e352490e375fc9e3b432605be2d"
+    },
+    {
+      "path": "results/two_market_subset/paired_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "145bf33c8f9cc2cb9050d9ceb71a33dbd5299fe3d74494548a92c3e97926e3e9"
+    },
+    {
+      "path": "results/two_market_subset/supplementary_comparisons.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "4e2d7dc062235218166c4760d4e732461462aad810f96cacf3093e3ec2d9756e"
+    },
+    {
+      "path": "results/two_market_subset/supplementary_fold_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "97194ed385912a21936d2191015377d4f6a1112656eae04f69538b6562f6a88d"
+    },
+    {
+      "path": "contract_check/COPPER.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "d244559acae55cd8810397cb85c7408c89c7b61b9474a5d7932dc0ad0a528bb7"
+    },
+    {
+      "path": "contract_check/CRUDE_W.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "0fefb0b6a70bd84c74d5f44b57e2542ba0fbfd09b1dd601b1cb8d8bda5d2a5e2"
+    },
+    {
+      "path": "contract_check/GOLD.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "b65e6bd35e2b271a6644822c472757532126e43a4ede2d09b5e0ddf2b629e67d"
+    },
+    {
+      "path": "contract_check/ci/ci_patch_fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "49b60f5a9c5c3f68858f01b6268710fbf2468f67759d9467bafca549821930e8"
+    },
+    {
+      "path": "contract_check/ci/ci_patch_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "fa6ed845fda08f77f3fe34e731af6c7169cc9169e1512d2162c0667e1a779258"
+    },
+    {
+      "path": "contract_check/ci/ci_patch_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "aca65db5bf3328582a3158b40c5ee0712883b45dfec70c7346771ada42a7e6a7"
+    },
+    {
+      "path": "contract_check/lstm/lstm_fits.csv",
+      "check": "identical_excluding_elapsed_seconds",
+      "sha256_reference_uncompressed": "db41c0425e6f4414276dfbe99a4f4499f4751f2e77ca655ad510738af9600a54"
+    },
+    {
+      "path": "contract_check/lstm/lstm_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "7f2267d2e2c1aae407d03f5ab5e6987c7ddbe94c5bf0e6686bf6c805e290705f"
+    },
+    {
+      "path": "contract_check/lstm/lstm_predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "8e529175dc1103fcaad265f3bd916cbbca3ee34dc814d2148b1b8b547655f6ea"
+    },
+    {
+      "path": "contract_check/output/fits.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "f8e1275cb2c2be1f745d5300f25b2dc7b343498d5e3e1647aaa29f543c49f5de"
+    },
+    {
+      "path": "contract_check/output/latents.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "30ef38d4721b5bcaf64c76f53cffdd9473132671795f391e6fc78ec7fbebb28c"
+    },
+    {
+      "path": "contract_check/output/predictions.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "f84744c4e135f6572c48f0ebc32fb5e00cb8bdd3b7e8fdceae69451e7476016a"
+    },
+    {
+      "path": "contract_check/prices.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "c05d19211814cdbe312fb543d9c1131a0ffe30dfa08fca546e41f5284b881343"
+    },
+    {
+      "path": "short_recurrent/copper_forecasts.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "b627d154dfd7da1999899f48bc0700c8ec90f8fa8395307605fd913076d91120"
+    },
+    {
+      "path": "short_recurrent/copper_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "2425cf6326b7560620f62ebf8a83bc599864a7e2d3fad23c760a86d3f79a0677"
+    },
+    {
+      "path": "short_recurrent/wti_forecasts.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "b65e38252e5ec829106b302060774689d0f27366146eff5b90e2eb751eba2676"
+    },
+    {
+      "path": "short_recurrent/wti_metrics.csv",
+      "check": "byte_identical",
+      "sha256_reference_uncompressed": "397026c340c15588b18640505efb4983bc2077660b1ccbbf6a7b7930296cebcd"
+    }
+  ],
+  "additional_numerical_checks": {
+    "diagnostics/scope_extension_summary.csv": "4ebb141022985c2e61a6358349a5abde3e0da31b11236410b2fed7ee8e749fa7",
+    "diagnostics/scope_extension_observations.csv.gz": "ff3eedead3bc8cd0c73c5c857549f33470f996fb778d510f72325834ea10cc2a",
+    "diagnostics/calendar_response_pairs.csv": "5b2c940f8ed4ef3c93580d1a45a5744990cb0335962335d6833f63ca952f73b8",
+    "diagnostics/factors_perturb_summary.csv": "1b4390de1e08ad624427f051c8935f4f1d47d7c6f43d70c77bc67fdad5c6b082",
+    "diagnostics/calendar_response_summary.csv": "973873fbd68164d5a4900ab9faf42ee0d77859e1f786875514e9202f6fa01ed0",
+    "diagnostics/factors_perturb_fits.csv": "857418b031e253c4d4e847bdd00d7fa6c3327dfc5aa6aab0e5040feac279ca18",
+    "diagnostics/width/wti_2021_forecasts.csv": "d0bc059f94f41e0edca899616a44864035aa8c6a3ddd54a553036f575be9b1e9",
+    "diagnostics/width/gold_2025_fits.csv": "6945e62b080f59bb5766254845873f042b3198fa6d9a9194aadb3434b3bec188",
+    "diagnostics/width/wti_2025_forecasts.csv": "3ca3ddbacd65b9842e5dd1965424e93e0f0c9da0a82ad792c541b14f9e96854b",
+    "diagnostics/width/copper_2021_fits.csv": "a6bc741bcf75dedf61209e87649ddd5fb1f9b20d234f7c717cf5b39bca49ddc5",
+    "diagnostics/width/gold_2021_forecasts.csv": "30aa5bd7e6e1da5a70838ce5b636dc0b649e4b6ebc504a2f37bdef03e7e66d5a",
+    "diagnostics/width/gold_2025_forecasts.csv": "268dc5e94610c28cc1208e10d4d9dc633f0b3be4ea24734b15545d53e79978d2",
+    "diagnostics/width/wti_2025_fits.csv": "019b69134eae29eb78f44a3e078b17bc2b6f5c392f1ca1078c808c42be238bf1",
+    "diagnostics/width/copper_2023_forecasts.csv": "c203773d66c4c751f9ce8dc328853c8c2c13388b6117dde1f1b8294dfaee9f6f",
+    "diagnostics/width/fit_metrics.csv": "4dd6e78fe40735a167a365cb28f22af530bc7a9334a296475eadad368659c0a0",
+    "diagnostics/width/wti_2023_fits.csv": "fd211fdb1c1629f1a68986a44c631a5f6e04b5ae9c2b7936ffba5a56d6dec1a5",
+    "diagnostics/width/gold_2023_fits.csv": "a888fa3ee6357f39f99286ca8d60f16a032feade7e5613210382b949d54d2170",
+    "diagnostics/width/paired_comparisons.csv": "861ce98f4eeb466dcef6c72d2a2431466d46d71e31e898f1fa10b696237b5862",
+    "diagnostics/width/copper_2023_fits.csv": "26fc8654d7247dc94fe1fc40ec223901a75b9cb169c7eeb4d7fecc8d5190f7c2",
+    "diagnostics/width/pooled_metrics.csv": "ce0c22365abf95e9ced2957dcc17335a83c4c9041c59811ab2096748be476447",
+    "diagnostics/width/gold_2021_fits.csv": "b5ee38ab93d1487aa4d47a6982c2a7975d7551fa422c34a4fe719fff23cc9dc6",
+    "diagnostics/width/wti_2023_forecasts.csv": "8aed83f2fa1974547c2e2138eeb76bda2536aca64310058cb7032c2bafe72ec2",
+    "diagnostics/width/copper_2025_fits.csv": "c413040cc8aa2632699ddc3a149876b1ee7ac839d77a6ae94360666827fa0148",
+    "diagnostics/width/copper_2021_forecasts.csv": "ee70d2e43752ffdb39d8b61b6038957098ca2ac99aa50bf8b53ced6b97079a58",
+    "diagnostics/width/wti_2021_fits.csv": "0b4fb72664080e4ee328426e8e1c077f15abc3738969b236d355b6936ab3f001",
+    "diagnostics/width/copper_2025_forecasts.csv": "7e65be502dc6b9d09296e68d8c7f4b3c5d49f416a2bbd1fe33e06d2718dc6d7d",
+    "diagnostics/width/gold_2023_forecasts.csv": "2803dd6866b3820e47299419d6085cd310154a80fd50bdbc5d4b155f4cd92c59"
+  }
+}

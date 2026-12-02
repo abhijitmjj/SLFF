@@ -1,0 +1,19 @@
+{
+  "features": "Own-market and lagged peer/macro features from the public panel, 60-session windows",
+  "assets": ["copper","wti","gold"],
+  "years": [2021,2023,2025],
+  "seeds": [11,29,47],
+  "target": "Positive-endpoint log change at 1, 5 and 22 sessions, divided by training RMS for each horizon, no centering",
+  "architecture": "Two independent two-layer LSTMs, hidden size 128, 16-code projection, 64/32 ReLU head; 421075 trainable parameters",
+  "head_init": "Xavier uniform gain 0.5, zero bias only",
+  "optimizer": "Adam, 0.001 constant learning rate, batch size 128, global gradient clipping 1.0",
+  "max_epochs": 36,
+  "minimum_epochs_completed": 12,
+  "early_stopping_patience": 8,
+  "checkpoint": "Lowest deployed validation MSE among trained epochs; initialization evaluated separately",
+  "refinement": "10 steps of size 0.01, sparsity 0.0001, anchor 0.1, encoder match weight 5",
+  "uncertainty": "Date-paired seed-averaged squared losses; 99999 circular block samples within historical fold; max(20,horizon)-session blocks, Holm correction per comparator/focal family",
+  "positive_gain": "100 times (one minus teacher RMSE over specified comparator RMSE)",
+  "drift": "Mean log change for adjacent own-market sessions whose two dates belong to the calendar training window. Pairs including nonpositive endpoints omitted. Multiply by horizon and freeze for validation/test.",
+  "drift_decomposition": "Within fold and seed, delta MSE relative to drift equals change in squared mean bias plus twice outcome-forecast covariance minus forecast variance. Average components with date weights; these are descriptive contributions, not causal tests."
+}

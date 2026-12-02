@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Hindsight reconstruction accuracy and exact convex solver optimality audit across the 63 historical compact teacher fits (three markets, seven folds, three seeds). Panel A compares native-unit RMSE using the deployed encoder code $e_t$ versus the ten-step target-conditioned code $T_t$ inside the same frozen network. Panel B reports mean inner energy normalized by initialization energy ($k=0$) and the exact strong-convexity optimality gap bound $\|g_{\min}(z_{10})\|_2^2/(2\mu)$ as a percentage of mean step-ten energy (rounded upward).}
+\label{tab:solver-audit}
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr@{\hspace{1.2em}}rrrr}
+\toprule
+ & \multicolumn{3}{c}{Panel A: Deployed / Hindsight RMSE} & \multicolumn{4}{c}{Panel B: Solver energy ratio \& gap} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}
+Market & $q=1$ & $q=5$ & $q=22$ & $k=1$ & $k=10$ & $k=100$ & Gap (\%) \\
+\midrule
+Copper (USD/lb) & 0.0643 / 0.0195 & 0.1436 / 0.0461 & 0.2708 / 0.0742 & 0.518 & 0.296 & 0.294 & 1.38 \\
+WTI (USD/bbl)   & 1.365 / 0.406   & 2.961 / 0.915   & 5.842 / 1.472   & 0.521 & 0.296 & 0.293 & 1.47 \\
+Gold (USD/oz)   & 22.86 / 7.40    & 48.93 / 15.70   & 105.49 / 27.79  & 0.507 & 0.291 & 0.289 & 1.22 \\
+\bottomrule
+\end{tabular}\endgroup
+\end{table}

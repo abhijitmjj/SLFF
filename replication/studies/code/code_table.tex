@@ -1,0 +1,17 @@
+\begin{table}[tbp]\centering\small
+\caption{Effect of the issued code in the compact teacher-trained model. Three RMSE columns show native price units in the historical folds. $G_0$ is the percentage reduction in RMSE of the full forecast relative to fixing its code at zero. $G_R$ uses the independently fitted history-only network as the reference. Each number uses seed losses averaged on the same dates. The later period has 152 origins per market.}
+\label{tab:code-zero}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+ & & \multicolumn{5}{c}{Historical folds} & \multicolumn{2}{c}{Later period} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}
+Market & $q$ & Full & Zero & Refitted & $G_0$ (\%) & $G_R$ (\%) & $G_0$ (\%) & $G_R$ (\%) \\ \midrule
+Copper & 1 & 0.0643 & 0.0641 & 0.0643 & -0.19 & +0.04 & -0.17 & -0.24 \\
+ & 5 & 0.1436 & 0.1410 & 0.1422 & -1.82 & -1.03 & -0.48 & +1.08 \\
+ & 22 & 0.2708 & 0.2618 & 0.2646 & -3.44 & -2.32 & -5.53 & -1.86 \\
+WTI & 1 & 1.37 & 1.36 & 1.36 & -0.30 & -0.34 & -0.34 & -0.10 \\
+ & 5 & 2.96 & 2.93 & 2.94 & -1.05 & -0.82 & -5.07 & -3.53 \\
+ & 22 & 5.84 & 5.78 & 5.80 & -1.10 & -0.69 & -12.99 & -11.09 \\
+Gold & 1 & 22.86 & 22.79 & 22.85 & -0.30 & -0.05 & -0.55 & +0.55 \\
+ & 5 & 48.93 & 48.97 & 50.20 & +0.08 & +2.54 & -2.31 & -2.47 \\
+ & 22 & 105.49 & 106.17 & 105.67 & +0.64 & +0.17 & -8.58 & -14.04 \\
+\bottomrule\end{tabular}\end{table}

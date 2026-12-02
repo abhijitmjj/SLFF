@@ -1,0 +1,66 @@
+\section{Signal-to-Noise Regime Transition and Contract-Roll Benchmark Caveats}
+\label{sec:snr-rolls}
+
+\subsection{Where Does Hindsight Supervision Work? Controlled SNR Regime Transition}
+\label{sec:snr-transition}
+
+If hindsight supervision fails to improve deployed commodity futures forecasts, is that because the proximal teacher algorithm is inherently flawed, or because daily commodity futures sit below the signal-to-noise threshold where privileged target information helps? To bridge our empirical findings with positive theoretical results for time-series privileged information \citep{karlsson2022privileged}, we execute a deterministic controlled synthetic experiment implementing the exact compact proximal solver \eqref{eq:energy}--\eqref{eq:ista} and matched AdamW direct-versus-substitution updates in pure NumPy with finite-difference-verified analytical gradients (\texttt{slff/snr\_experiment.py}).
+
+\paragraph{Synthetic data-generating process and architectural variants.}
+For each seed $s \in \{11, 29, 47, 73, 101\}$ and six true predictability levels $R^2_{\rm true} \in \{0.60, 0.35, 0.15, 0.05, 0.01, 0.002\}$ spanning high-SNR physical/engineering series down to daily commodity-futures SNR, we generate stationary mildly autocorrelated inputs $x_t \in \R^{24}$ ($\phi = 0.35$; $n_{\rm train}=1{,}600$, $n_{\rm val}=400$, $n_{\rm test}=1{,}000$, training-only standardization clipped at $\pm 8\sigma$). Four sparse ground-truth latent factors $z^{\rm true}_t = S_{0.35}(\tanh(x_t^\top U_{\rm true}))$ ($\approx 45\%$ active per timestamp) combine with a linear context component (65\% sparse-factor variance share, 35\% linear-context share) through horizon-specific loadings $W_{\rm true} \in \R^{3\times 4}$ to form a standardized predictable signal $s_t$. Observed targets are $y_t = \sqrt{R^2_{\rm true}}\,s_t + \sqrt{1 - R^2_{\rm true}}\,\varepsilon_t$ ($\varepsilon_t \sim \mathcal{N}(0, I_3)$), so exact persistence MSE equals $1.0$ across every regime. We compare two matched architectures sharing identical initialization, hyperparameters ($\lambda=0.04, \mu=0.1, K=10, \beta=1, \gamma=0.005$, patience 6), and validation checkpointing: (i) a \emph{pure bottleneck} ($f_t = W e_t$, disabling $h_t$) that forces all predictable signal through the sparse code, and (ii) the \emph{full bypass} architecture ($f_t = h_t + W e_t$) matching our empirical compact model.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{snr_transition.pdf}
+\caption{Controlled synthetic SNR transition across $R^2_{\rm true} \in \{0.60, 0.35, 0.15, 0.05, 0.01, 0.002\}$ (means and standard errors across 5 seeds) for the \emph{pure bottleneck} ($f_t=W e_t$) and \emph{full bypass} ($f_t=h_t+W e_t$) architectures. Hindsight supervision aids forecasting and factor recovery in a pure bottleneck at high/moderate SNR, reverses sign at commodity-like SNR ($R^2_{\rm true}\le 0.01$), and is starved by the parallel bypass $h_t$ even at high SNR---while hindsight oracle reconstruction remains a 75--89\% mirage across all regimes.}
+\label{fig:snr-transition}
+\end{figure}
+
+\input{tables/tab_snr_transition}
+
+\paragraph{Two distinct failure modes and a persistent oracle mirage.}
+Table~\ref{tab:snr-transition} and Figure~\ref{fig:snr-transition} isolate three mechanisms that directly explain our empirical commodity findings:
+\begin{enumerate}
+  \item \textbf{SNR sign reversal in a pure bottleneck:} When all signal must pass through the sparse latent code ($h_t \equiv 0$), hindsight supervision \emph{genuinely works} at high and moderate predictability ($R^2_{\rm true} \in [0.05, 0.60]$). The teacher consistently outperforms matched direct supervision ($+0.13\%$ to $+0.27\%$), achieves strong encoder--teacher alignment ($R^2_{\rm align} = 0.626$ at $R^2_{\rm true}=0.60$), recovers the four ground-truth latent factors well above the untrained initialization floor ($|r| = 0.570$ vs.\ $0.239$), and requires almost no post hoc validation shrinkage ($w = 0.995$). As predictability drops to commodity-like levels ($R^2_{\rm true} \le 0.01$), however, the irreducible conditional variance $\E\tr\Var(T\mid X)$ overwhelms the recoverable mean: the teacher \emph{reverses sign} against direct training ($-0.14\%$ at $0.01$, $-0.26\%$ at $0.002$), trails persistence ($-0.42\%$ to $-0.61\%$), inflates forecast RMS by 20--30\% over direct training, collapses alignment to $R^2_{\rm align} = 0.026$, and falls near the random factor-recovery floor ($|r|=0.273$).
+  \item \textbf{Parallel-bypass starvation:} Adding the unconstrained history bypass $h_t$ ($f_t = h_t + W e_t$, identical to the empirical compact SLFF) introduces a second structural failure mode. Because $h_t$ receives direct forecast gradients on the same inputs $X_t$, it absorbs predictable variance even at $R^2_{\rm true} = 0.60$, starving the sparse latent branch $W e_t$: encoder--teacher alignment never exceeds $0.081$, teacher training trails matched direct across \emph{every} SNR level ($-0.39\%$ to $-0.11\%$), factor recovery drops sharply ($|r|=0.364$ vs.\ $0.570$), and the code-zeroing intervention $G_0$ flips negative for $R^2_{\rm true} \le 0.05$---reproducing the exact negative code-contribution behavior observed on copper, WTI, and gold in Section~\ref{sec:code-interventions}.
+  \item \textbf{The constant oracle mirage:} Across \emph{every} SNR level and both architectures---including $R^2_{\rm true} = 0.002$, where deployed forecasts are purely noisy---supplying realized targets to the ten-step inner solver produces a massive \textbf{74.6--89.4\%} reduction in reconstruction RMSE. Hindsight reconstruction accuracy is therefore completely uninformative about whether a hindsight teacher helps at deployment.
+\end{enumerate}
+
+\subsection{Contract Rolls Change the Persistence Benchmark}
+\label{sec:rolls}
+
+A recurring objection to front-month Yahoo Finance futures histories is that splicing across delivery months contaminates price changes with contract-roll discontinuities \citep{ma1992rolling,maples2022discontinuity}. In our 3-market \texttt{pysystemtrade} probe \citep{carver2026pysystemtrade} (copper, gold, and December-delivery winter WTI, 2004--2024), compact teacher gains over matched direct training ranged from $-0.68\%$ to $+1.05\%$ overall (no Holm-significant gain) and from $-0.69\%$ to $+1.86\%$ when restricted to unchanged-contract windows.
+
+More fundamentally, contract rolls can manufacture \emph{false positive} evidence of forecasting skill against naive quote persistence whenever a model sees term-structure spreads. To quantify this benchmark hazard precisely, we summarize a companion contract-identified study across 24 named \texttt{pysystemtrade} multiple-price futures series (2004--2019 training, 2020 validation, 2021--2023 test), retaining all 17 markets meeting pre-specified coverage minima (canola, cocoa, coffee, corn, cotton, feeder cattle, gasoline, natural gas, heating oil, lean hogs, live cattle, milk, soybeans, soybean meal, soybean oil, sugar, and wheat; Table~\ref{tab:contract-coverage}).\footnote{Full per-market details and the canola 26 February--1 March 2021 opposite-sign roll case study (quoted in Canadian dollars per metric tonne; \citealp{ice2026canola}) are documented in the companion contract-roll note included in the replication repository.}
+
+For origin contract $C_t$ with mark $P_{t,C_t}$, we compare two outcomes from the exact same origin:
+\begin{equation}
+  Y^{\rm fixed}_{t,q} = P_{t+q, C_t} - P_{t, C_t},
+  \qquad
+  Y^{\rm quote}_{t,q} = P_{t+q, C_{t+q}} - P_{t, C_t}.
+  \label{eq:roll-targets}
+\end{equation}
+Whenever the archive switches from $c$ to $c'$ across the horizon and $c'$ is already quoted at $t$, the active-quote move decomposes identically into the origin spread plus the incoming contract's subsequent move: $Y^{\rm quote}_{t,q} = (P_{t,c'} - P_{t,c}) + (P_{t+q,c'} - P_{t,c'})$. A pooled zero-intercept ridge regression predicts residuals over a validation-selected price-only benchmark $b$ using maturity-normalized carry and forward slopes, plus an ex-ante expected roll jump $J_{t,q} = \widehat{\pi}_{t,q}(F_t - P_{t,C_t})$ for the active-quote target, where $\widehat{\pi}_{t,q}$ is a training-only smoothed switch frequency binned by days to delivery.
+
+\input{tables/tab_contract_coverage}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{target_results.pdf}
+\caption{Equal-cell geometric RMSE gains of the pooled curve regression across 17 contract-identified markets (2021--2023, 153 cells, 4,999 synchronized 22-session block draws). The top two rows evaluate identical market--origin--horizon windows ($N=34{,}300$) on the fixed origin contract versus the active quote.}
+\label{fig:roll-targets}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{roll_controls.pdf}
+\caption{Post hoc roll-aware controls on all 35,579 active-quote windows. \textbf{A:} Each rule versus the price-only benchmark $b$. \textbf{B:} Full fitted curve regression versus each simpler roll-aware rule. The uncalibrated zero-parameter rule $J$ and $b+J$ both outperform the full regression.}
+\label{fig:roll-controls}
+\end{figure}
+
+The target choice completely flips the empirical verdict (Figure~\ref{fig:roll-targets}):
+\begin{itemize}
+  \item \textbf{Active quote versus fixed contract:} On all 35,579 active-quote windows, the curve regression reduces geometric mean RMSE by \textbf{+1.59\%} ($[1.10, 2.07]\%$) against $b$ (winning in 15/17 markets and all 3 years) and +1.45\% ($[0.91, 1.95]\%$) against persistence. On the 34,300 shared windows where both targets are marked, the active-quote gain is +0.96\% ($[0.45, 1.49]\%$), whereas the \emph{fixed-contract} gain collapses to \textbf{$-0.05\%$} ($[-0.16, +0.06]\%$) against $b$ and $-0.15\%$ ($[-0.43, +0.17]\%$) against persistence---a paired target difference of \textbf{1.01 percentage points} ($[0.47, 1.57]$).
+  \item \textbf{Roll attribution and zero-parameter mechanical controls (Figure~\ref{fig:roll-controls}):} Active-quote gains grow monotonically with switch share (+0.20\%, +1.03\%, +3.50\% at $q=1,5,22$) and live entirely in switched windows (+5.36\% on switch windows vs.\ $-0.52\%$ on unchanged windows). Remarkably, the uncalibrated zero-parameter rule $J$ alone beats $b$ by \textbf{+1.89\%} ($[1.16, 2.63]\%$), and $b + J$ beats $b$ by +1.82\% ($[1.22, 2.40]\%$). In direct comparison, the full fitted curve model actually has \emph{higher} RMSE than $b + J$ by 0.23\% ($[0.08, 0.38]\%$) and higher RMSE than $J$ alone by 0.31\% ($[-0.07, +0.69]\%$).
+\end{itemize}
+For commodity forecasting benchmark design, specifying whether the target tracks a fixed delivery contract or an archive's rolling active quote is therefore just as consequential as specifying the horizon or model family.

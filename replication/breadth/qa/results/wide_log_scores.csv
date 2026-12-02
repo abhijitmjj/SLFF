@@ -1,0 +1,7 @@
+focal,comparator,cells,dated_seed_predictions,scoring_scale,skill_pct
+slff,persistence,108,74322,log_change,-3.6140584036102785
+slff,drift_train,108,74322,log_change,-3.2697963930607776
+slff,drift_252,108,74322,log_change,-2.7485341397124565
+slff,simple_selected,108,74322,log_change,-2.9960278295795426
+slff,ar_ridge,108,74322,log_change,-3.1958415952542403
+slff,direct,108,74322,log_change,-0.41030488510785734

@@ -1,0 +1,38 @@
+{
+  "prices": "data/prices.csv",
+  "out": "results",
+  "years": [
+    2013,
+    2015,
+    2017,
+    2019,
+    2021,
+    2023,
+    2025
+  ],
+  "assets": null,
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "window": 60,
+  "patch": 5,
+  "width": 16,
+  "seed": 11,
+  "batch": 256,
+  "epochs": 12,
+  "patience": 3,
+  "threads": 1,
+  "vol_window": 20,
+  "train_years": 6,
+  "min_train": 250,
+  "min_val": 32,
+  "min_test": 32,
+  "lr": 0.002,
+  "features": "own_shock only, independently within each commodity",
+  "training": "channel-shared weights, single direct head across assets, pooled normalized training and validation losses; ragged calendars",
+  "style": "PatchTST-style, shared patch projection, learned positions, one encoder layer GELU, 2 attention heads, width 16, zero dropout, feedforward width 32. No RevIN or author code.",
+  "torch": "2.10.0",
+  "sha256": "34bdda41064ae5b4ec4eecf81b12eab7d2c9f5d553b4f953797c4a881c35e6ad"
+}

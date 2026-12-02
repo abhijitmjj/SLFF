@@ -1,0 +1,139 @@
+\section{Problem Formulation and Mathematical Analysis}
+\label{sec:method}
+
+Let $X_t$ denote the 60-session multivariate history available immediately after the close of session $t$, and let $Y_t \in \R^H$ ($H=3$) denote the future scaled price changes over $q \in \{1, 5, 22\}$ observed sessions. A hindsight-supervised sparse latent forecaster consists of three modules: a history branch $B$, an amortized encoder $g$, and a decoder $D$. From history alone, the model produces context $h_t = B(X_t)$ and latent code $e_t = g(X_t) \in \R^m$ ($m=16$), and issues the deployable forecast
+\begin{equation}
+  \widehat{Y}_t = D(h_t, e_t).
+  \label{eq:deployed}
+\end{equation}
+During training only, an iterative teacher observes $Y_t$ and computes a refined code $T_t \in \R^m$ that reduces reconstruction error while staying anchored to $e_t$. At deployment, $Y_t$, the inner optimizer, and $T_t$ play no role (Figure~\ref{fig:teacher-paths}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\linewidth]{teacher_paths.pdf}
+\caption{Training versus deployment pathways in the compact hindsight-supervised model. During training, realized multi-horizon changes $Y_t$ enter the ten-step proximal refinement solver to form a stop-gradient teacher code $\bar{T}_t$. At forecast issue time, both branches read only the observed history $X_t$ in a single forward pass.}
+\label{fig:teacher-paths}
+\end{figure}
+
+\subsection{Compact Linear-Dictionary Model and Training Objectives}
+In our primary compact specification, $h_t \in \R^3$ is itself a multi-horizon forecast and the decoder is linear in the latent code,
+\begin{equation}
+  f_t = D(h_t, e_t) = h_t + W e_t, \qquad W \in \R^{3 \times 16}.
+  \label{eq:linear-decoder}
+\end{equation}
+Thus the latent branch $W e_t$ competes directly against an additive history branch $h_t$ built on identical inputs. Both $B$ and $g$ divide the 60-session history into 12 nonoverlapping five-session patches, summarizing each patch by the mean and final value of each of the 10 input channels (240 features), followed by independent 16-unit $\tanh$ hidden layers and linear heads of widths 3 and 16. The encoder output applies elementwise soft thresholding at $0.06$. Together with $W$, the compact network contains 8,083 trainable parameters.
+
+For a training example with frozen parameters $(h_t, e_t, W)$, the teacher minimizes the composite convex energy
+\begin{equation}
+  E_t(z) = \frac{1}{2}\lVert Y_t - h_t - W z \rVert_2^2
+         + \lambda \lVert z \rVert_1
+         + \frac{\mu}{2}\lVert z - e_t \rVert_2^2,
+  \qquad \lambda = 0.04,\quad \mu = 0.1.
+  \label{eq:energy}
+\end{equation}
+Starting from $z_0 = e_t$, the solver executes $K=10$ proximal-gradient (ISTA) iterations:
+\begin{align}
+  u_k &= W^\top(h_t + W z_k - Y_t) + \mu(z_k - e_t), \nonumber\\
+  z_{k+1} &= S_{\alpha\lambda}(z_k - \alpha u_k),
+  \qquad \alpha = (\lVert W \rVert_F^2 + \mu)^{-1},
+  \qquad T_t = z_{10},
+  \label{eq:ista}
+\end{align}
+where $S_a(v)_j = \operatorname{sign}(v_j)\max(|v_j|-a, 0)$. Every empirical calculation using a refined code uses the finite iterate $T_t = z_{10}$; we distinguish $T_t$ explicitly from the exact minimizer $z_t^\star = \arg\min_z E_t(z)$.
+
+Let $\bar{T}_t = \operatorname{stopgrad}(T_t)$. Defining per-example forecast MSE $P_t(z) = \frac{1}{3}\lVert Y_t - h_t - Wz \rVert_2^2$, encoder-matching MSE $M_t = \frac{1}{16}\lVert e_t - \bar{T}_t \rVert_2^2$, and encoder sparsity penalty $A_t = \frac{1}{16}\lVert e_t \rVert_1$, we compare three matched training losses minimized over minibatch means:
+\begin{align}
+  \mathcal{L}_{\rm direct}       &= P_t(e_t) + \gamma A_t, \label{eq:loss-direct}\\
+  \mathcal{L}_{\rm substitution} &= P_t(\bar{T}_t) + \beta M_t + \gamma A_t, \label{eq:loss-sub}\\
+  \mathcal{L}_{\rm auxiliary}    &= P_t(e_t) + \beta M_t + \gamma A_t, \label{eq:loss-aux}
+\end{align}
+with $\gamma = 0.005$ throughout and $\beta = 1$ as default (sweeping $\beta \in \{0, 0.1, 1, 10\}$ for the auxiliary control). Under $\mathcal{L}_{\rm direct}$, forecast gradients update $B$, $W$, and $g$ directly through $h_t + W e_t$. Under $\mathcal{L}_{\rm substitution}$ (the SLFF teacher rule), $B$ and $W$ follow reconstruction gradients evaluated at $\bar{T}_t$, while $g$ learns exclusively from matching $\bar{T}_t$ and the sparsity penalty. Under $\mathcal{L}_{\rm auxiliary}$, the encoder retains the direct forecast gradient while also receiving the teacher-matching target. As a negative control on $\mathcal{L}_{\rm auxiliary}$ ($\beta=1$), we replace each example's teacher displacement $T_i - e_i$ by a cyclically shifted example's displacement $T_j - e_j$ within the same minibatch, preserving the displacement distribution while breaking its pairing with $X_i$.
+
+\subsection{Nonlinear Recurrent Specifications}
+To test whether nonlinear context--code interaction alters the picture, we also evaluate a matched pair of larger recurrent models (421,075 parameters each). Two separate two-layer LSTMs with 128 hidden units process the 60-session input sequence to form context $h_t$ and encoder code $e_t \in \R^{16}$; a nonlinear ReLU MLP decoder $D(h, z)$ with hidden widths 64 and 32 outputs three standardized log-price changes (normalized by training-period RMS log change per horizon). For a single example, the recurrent inner objective is
+\begin{equation}
+  F_t^{\rm rec}(z) = \frac{1}{3}\lVert Y_t - D(h_t, z)\rVert_2^2
+                   + 10^{-4}\lVert z \rVert_1
+                   + 0.1\lVert z - e_t \rVert_2^2,
+  \label{eq:rec-inner}
+\end{equation}
+taking 10 proximal steps of fixed step size $0.01$ from $z_0 = e_t$. The outer substitution loss is $\frac{1}{3}\lVert Y_t - D(h_t, \bar{T}_t)\rVert_2^2 + 5\lVert e_t - \bar{T}_t \rVert_2^2$ (summing the 16 coordinate errors), while direct training minimizes $\frac{1}{3}\lVert Y_t - D(h_t, e_t)\rVert_2^2$. Our main recurrent study uses nonzero Xavier output initialization (gain 0.5), Adam at $10^{-3}$, batch size 128, gradient-norm clipping at 1, and 12--36 epochs (patience 8) across three seeds on 2021, 2023, and 2025, alongside an epoch-zero eligibility check. We also record two secondary recurrent sensitivities: a compact 16-unit dual-LSTM pair (9,843 parameters, backtracking line search) and a short-budget (4-epoch, zero-initialized residual head, one-seed) 128-unit pair.
+
+\subsection{Exact Analytical Results}
+We establish three exact properties that govern interpretation of solver accuracy, encoder--teacher alignment, and code interventions.
+
+\begin{proposition}[Linear Convergence and Computable Optimality Certificate]
+\label{prop:solver}
+For fixed $(h_t, e_t, W)$ and $\mu > 0$, the inner energy $E_t(z)$ in \eqref{eq:energy} is $\mu$-strongly convex with a unique minimizer $z_t^\star$, and its smooth part has gradient Lipschitz constant $L = \lVert W \rVert_{\op}^2 + \mu$. Since $\lVert W \rVert_{\op} \le \lVert W \rVert_F$, the step size $\alpha = (\lVert W \rVert_F^2 + \mu)^{-1}$ satisfies $0 < \alpha \le 1/L$, and the iterates \eqref{eq:ista} obey
+\begin{equation}
+  \lVert z_K - z_t^\star \rVert_2 \le (1 - \alpha \mu)^K \lVert e_t - z_t^\star \rVert_2.
+  \label{eq:contraction}
+\end{equation}
+Moreover, for any $z \in \R^m$, let $u(z) = W^\top(h_t + Wz - Y_t) + \mu(z - e_t)$ and let $g_{\min}(z) \in \partial E_t(z)$ be the minimum-norm subgradient with entries
+\[
+  g_{\min}(z)_j =
+  \begin{cases}
+    u(z)_j + \lambda\operatorname{sign}(z_j), & z_j \ne 0, \\
+    \operatorname{sign}(u(z)_j)\max(|u(z)_j| - \lambda,\, 0), & z_j = 0.
+  \end{cases}
+\]
+Then the suboptimality gap satisfies the computable certificate
+\begin{equation}
+  0 \le E_t(z) - E_t(z_t^\star) \le \frac{\lVert g_{\min}(z) \rVert_2^2}{2\mu}.
+  \label{eq:gap-cert}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The smooth part $\frac{1}{2}\lVert Y_t - h_t - Wz\rVert_2^2 + \frac{\mu}{2}\lVert z - e_t\rVert_2^2$ has constant Hessian $W^\top W + \mu I$, whose eigenvalues lie in $[\mu, L]$. For $0 < \alpha \le 1/L$, the gradient map $z \mapsto z - \alpha u(z)$ is $(1-\alpha\mu)$-contractive in $\ell_2$. Because proximal soft thresholding $S_{\alpha\lambda}$ is nonexpansive and $z_t^\star$ is its fixed point, composing the two maps yields \eqref{eq:contraction}. For \eqref{eq:gap-cert}, $\mu$-strong convexity implies $E_t(v) \ge E_t(z) + g^\top(v-z) + \frac{\mu}{2}\lVert v-z\rVert_2^2$ for all $v \in \R^m$ and any $g \in \partial E_t(z)$. Minimizing the quadratic right-hand side over $v$ gives $E_t(z_t^\star) \ge E_t(z) - \lVert g \rVert_2^2/(2\mu)$; choosing $g = g_{\min}(z)$ tightens the bound.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:solver} certifies numerical optimality of the compact linear-dictionary teacher alone. For the nonlinear ReLU recurrent decoder \eqref{eq:rec-inner}, the inner energy is nonconvex and neither \eqref{eq:contraction} nor \eqref{eq:gap-cert} applies.
+\end{remark}
+
+\begin{proposition}[Conditional-Variance Floor and Alignment Ambiguity]
+\label{prop:alignment}
+Fix any fitted teacher $T = T(X, Y)$ with finite second moments and any history-only encoder $a(X)$. Then:
+\begin{enumerate}
+  \item \emph{Irreducible floor:} By orthogonality of the conditional-mean residual,
+  \begin{equation}
+    \E\lVert T - a(X) \rVert_2^2
+      = \E\tr\Var(T \mid X)
+      + \E\lVert \E[T \mid X] - a(X) \rVert_2^2.
+    \label{eq:cond-var}
+  \end{equation}
+  \item \emph{Alignment without forecast change (exact orthogonal-dictionary fixed point):} Suppose $m = H$, $W^\top W = I$, $h = 0$, $\lambda = 0$, and $U = W^\top Y$, so the exact teacher is $T = (U + \mu e)/(1 + \mu)$. If $e$ minimizes squared matching error over a closed linear space of history functions with orthogonal projection $P$, then at every joint fixed point $e = PT$ (with $Pe = e$), we have
+  \begin{equation}
+    e = P U \quad\text{for every }\mu > 0,
+    \qquad\text{while}\qquad
+    T - e = \frac{U - P U}{1 + \mu}.
+    \label{eq:fixed-point}
+  \end{equation}
+  Thus increasing $\mu$ shrinks $\E\lVert T - e \rVert_2^2$ toward zero as $(1+\mu)^{-2}$ while leaving the issued forecast $We = WPU$ identically unchanged.
+  \item \emph{Decoder null-space and Lipschitz risk bound:} For any $L_D$-Lipschitz decoder $D(h,\cdot)$ and risk $R(a) = \{H^{-1}\E\lVert Y - D(h, a)\rVert_2^2\}^{1/2}$,
+  \begin{equation}
+    |R(e) - R(T)|
+      \le \left\{\frac{\E\lVert D(h,e) - D(h,T)\rVert_2^2}{H}\right\}^{1/2}
+      \le L_D \left\{\frac{\E\lVert e - T \rVert_2^2}{H}\right\}^{1/2}.
+    \label{eq:risk-bound}
+  \end{equation}
+  In the compact model ($W \in \R^{3\times 16}$), $\dim\ker(W) \ge 13$: code discrepancies inside $\ker(W)$ inflate matching loss without altering any forecast output.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(1) follows from $\E[(T - \E[T\mid X])^\top(\E[T\mid X] - a(X))] = 0$. For Part~(2), substituting $T = (U+\mu e)/(1+\mu)$ into $e = PT$ gives $(1+\mu)e = PU + \mu Pe = PU + \mu e$, so $e = PU$ independent of $\mu$, and $T - e = (U - e)/(1+\mu)$. Part~(3) applies the reverse triangle inequality in $L^2$ to $Y - D(h,e)$ and $Y - D(h,T)$.
+\end{proof}
+
+\begin{proposition}[Exact MSE Decomposition of an Issued Correction]
+\label{prop:mse-decomp}
+For any scalar target change $Y$, base forecast $H$ (either the frozen history branch $h_t$ or a simple benchmark $b_t$), and additive correction $C$ (either $W e_t$ or $f_t - b_t$) on a common set of dates,
+\begin{equation}
+  \mse(H) - \mse(H + C) = 2\,\overline{(Y - H)C} - \overline{C^2}.
+  \label{eq:mse-decomp}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expand $(Y - H - C)^2 = (Y - H)^2 - 2(Y - H)C + C^2$ and average over common dates (and seeds).
+\end{proof}
+
+Proposition~\ref{prop:mse-decomp} makes clear why a neural correction can correlate positively with benchmark residuals ($\overline{(Y-H)C} > 0$) and still degrade RMSE whenever its squared amplitude $\overline{C^2}$ exceeds twice that covariance---a failure mode we observe repeatedly across all fifteen futures markets.

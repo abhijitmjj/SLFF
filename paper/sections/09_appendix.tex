@@ -1,0 +1,48 @@
+\section{Exact Convex Solver Audit and Anchor-Strength Sensitivity}
+\label{app:solver}
+
+Table~\ref{tab:solver-audit} documents both the hindsight reconstruction accuracy and the exact strong-convexity optimality audit from Proposition~\ref{prop:solver} across all 63 historical compact teacher fits (three markets $\times$ seven folds $\times$ three seeds). Re-creating all 63 fits reproduced all 43,407 archived deployed predictions at step zero to numerical precision ($<3\times 10^{-14}$ native units). Across the three development markets, ten proximal-gradient steps reduce mean normalized inner energy from 1.000 to 0.291--0.296---within 0.70--0.83\% of the 100-step energy (0.289--0.294) and certified by \eqref{eq:gap-cert} to lie within 1.22--1.47\% of the exact unique minimizer $z_t^\star$.
+
+\input{tables/tab_solver_audit}
+
+\paragraph{Empirical test of Proposition~\ref{prop:alignment} ($\mu$-sweep on 2025 copper).}
+Holding the compact architecture, inputs, splits, and training rule fixed on the 2025 copper fold while varying the proximal anchor $\mu \in \{0.01, 0.1, 1.0\}$ across three seeds changes test encoder--teacher alignment $R^2_{\rm align}$ from $-0.053$ to $-0.042$ to $+0.210$. Over the exact same sweep, mean seed-level issued RMSE changes from $0.12502$ to $0.12488$ to $0.12480$ USD/lb at $q=1$, rises from $0.28663$ to $0.28754$ to $0.28831$ USD/lb at $q=5$, and moves from $0.5223$ to $0.5170$ USD/lb between endpoints at $q=22$. Strengthening $\mu$ draws the teacher toward the encoder and raises measured alignment without establishing a consistent forecast gain.
+
+\FloatBarrier
+\section{Additional Development-Market Tables and Secondary Checks}
+\label{app:tables}
+
+This appendix collects the complete native-unit model comparison across all seven compact-panel models (Table~\ref{tab:all-errors}), the exact rolling-origin split counts (Table~\ref{tab:design-splits}), the epoch-zero sensitivity for the longer-trained 128-unit recurrent pair (Table~\ref{tab:zero-recurrent}), and the post-FOMC matched-date one-session error contrast (Table~\ref{tab:calendar-errors}).
+
+\paragraph{Short-budget 128-unit recurrent check (4 epochs, zero-initialized residual head, seed 11).}
+On the 2021, 2023, and 2025 development folds (689 copper/gold and 688 WTI origins per horizon), changing from direct to teacher supervision in the 4-epoch zero-initialized 128-unit LSTM changes pooled log-price RMSE by less than 0.05\% in every cell (range $-0.0486\%$ to $+0.0066\%$). Both arms trail persistence in copper ($-0.019\%$ to $-0.075\%$) and WTI ($-0.091\%$ to $-0.694\%$) while beating persistence in gold ($+0.256\%$, $+0.907\%$, and $+3.898\%$ for teacher vs.\ $+3.94\%$ for direct at $q=1,5,22$, driven by 2025's $+6.77\%$ trend fold).
+
+\paragraph{Two-market historical restriction (copper and WTI, 2013--2023).}
+Restricting the historical compact comparison to copper (1,378 origins) and WTI (1,377 origins) through 2023 gives teacher gains vs.\ matched direct of $-0.07\%$, $-0.37\%$, and $-0.84\%$ for copper and $+0.07\%$, $+0.10\%$, and $+0.92\%$ for WTI at $q=1,5,22$. WTI 22-session has pointwise 95\% interval $[0.10, 1.72]\%$, but six-test Holm adjustment raises its $p$-value from 0.0302 to 0.1812; persistence still beats both networks in all six cells.
+
+\input{tables/tab_appendix_all_errors}
+
+\FloatBarrier
+\section{Extended Econometric Inference and Regularization Audits}
+\label{app:econometrics}
+
+This appendix provides the detailed tables behind the econometric inference and regularization sensitivity analyses discussed in Sections~\ref{sec:dev-results} and~\ref{sec:transfer}. Table~\ref{tab:ridge-audit} reports the full cell-by-cell comparison between the narrow baseline Ridge grid ($\{0.01, 0.1, 1.0\}$, hitting $1.0$ in 20/21 folds) and the expanded log-spaced grid ($\{0.01, 0.1, 1, 10, 100, 1000, 10^4\}$), showing $+1.08\%$ to $+7.00\%$ Ridge RMSE reductions across all nine development cells and eliminating all four compact-teacher wins against Ridge. Table~\ref{tab:mcs-protected} details Hansen's Model Confidence Set and Clark--West nested tests on the 2026 protected twelve-market panel. Table~\ref{tab:econ-dev-suite} collects the development-market Clark--West nested tests (against persistence and against code-zeroing), Harvey--Leybourne--Newbold finite-sample DM tests (against matched direct training), and 3-seed ensemble risk decompositions.
+
+\paragraph{Wide recurrent econometric and seed-ensemble checks.}
+In the longer-trained 128-unit recurrent development panel (2021, 2023, 2025), Clark--West tests against nested persistence are Holm-significant only in gold ($q=1,5,22$: $p_{\rm CW,Holm}=0.0306, 0.00010, 0.00005$), which reflects gold's positive secular drift (HLN-DM against training drift gives $+0.12\%$ at $q=22$, $p=0.92$); copper and WTI fail completely ($p_{\rm CW,Holm} \ge 0.91$). Averaging across the three recurrent seeds reduces WTI 22-session teacher RMSE by $+5.89\%$ (seed variance $= 11.44\%$ of MSE) and direct RMSE by $+9.27\%$ (seed variance $= 17.67\%$ of MSE), yet both 3-seed ensembles still trail persistence severely ($-9.59\%$ for teacher, $-35.85\%$ for direct).
+
+\input{tables/tab_ridge_audit}
+\input{tables/tab_econometrics_suite}
+
+\clearpage
+\section{Public Data Provenance and Reproducibility}
+\label{app:provenance}
+
+All raw inputs, split manifests, dated prediction ledgers, training scripts, and verification checksums are archived in the companion replication bundle (\texttt{replication/}). Every upstream price file is pinned by Git blob SHA-1 and raw SHA-256 hash:
+\begin{itemize}
+  \item \textbf{Development \& external futures (15 series) + \texttt{OVX}/\texttt{GVZ}:} Frozen snapshots from Zeri's Yahoo Finance commodity futures repository (commit \nolinkurl{1244cfde0d2b18ece8f7e7b8f08cb38508668b29}, closes through 23 October 2026), verified in \nolinkurl{data/prices_manifest.json} and \nolinkurl{breadth/data_external/manifest.json}.
+  \item \textbf{Macroeconomic and external factor series:} FRED \texttt{DGS2}, \texttt{DGS10}, \texttt{DEXUSEU} (frozen November 2026 extracts with per-date as-of source calendars in \nolinkurl{data/aux_asof_origins.csv}), EIA weekly crude oil stocks \texttt{WCESTUS1}, and Federal Reserve FOMC meeting calendars (\nolinkurl{data/fomc_calendar_extract.csv}).
+  \item \textbf{Contract-identified futures curves:} Frozen \texttt{pysystemtrade} multiple-price CSVs (commit \nolinkurl{bbf5cf823e16be1cca27493a94099eb8cf33f6e7}), verified in \nolinkurl{breadth/redesign_curve/data/manifest.json}.
+  \item \textbf{Frozen foundation-model checkpoint:} Amazon \texttt{Chronos-Bolt-Tiny} revision \nolinkurl{f6ff2d2ba9168d498c015bc8dd07e3b395b31b3f} (28 November 2024; \texttt{model.safetensors} SHA-256 verified in \nolinkurl{studies/foundation/README.md}).
+\end{itemize}
+All 794 unmodified raw data, manifest, forecast-ledger, and script files in the replication distribution match their archived SHA-256 digests (\texttt{SHA256SUMS.txt}); two scripts (\nolinkurl{src/evaluate.py} and \nolinkurl{breadth/redesign_curve/curve_score.py}) include documented compatibility fixes (\texttt{pandas} 3.0 Copy-on-Write array mutability and output-directory creation) covered by automated regression tests. Dated forecast ledgers allow all paired tests, econometric checks, calibration controls, and figures to be reproduced independently of neural network retraining.

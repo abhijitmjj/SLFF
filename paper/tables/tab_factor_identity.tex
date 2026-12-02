@@ -1,0 +1,17 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Latent coordinate diagnostics for the deployed compact teacher across the seven historical folds (21 fold--seed fits per market). Active coordinates have $|z_j|>10^{-3}$. $R^2_{\rm align}$ measures test agreement between deployed encoder $e_t$ and hindsight teacher $T_t$ relative to the teacher test mean. Matched-axis correlations maximize signed one-to-one axis assignment on validation data across seed pairs (336 comparisons per market) and evaluate the frozen pairing and sign out of sample.}
+\label{tab:factor-identity}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Active coordinates (of 16)} & & \multicolumn{2}{c}{Matched-axis correlation} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Market & Encoder & Teacher & $R^2_{\rm align}$ & Validation & Test \\
+\midrule
+Copper & 12.91 & 12.36 & $-0.097$ & 0.302 & 0.179 \\
+WTI    & 12.75 & 12.44 & $-0.039$ & 0.318 & 0.166 \\
+Gold   & 12.93 & 12.46 & $-0.127$ & 0.306 & 0.189 \\
+\bottomrule
+\end{tabular}
+\end{table}

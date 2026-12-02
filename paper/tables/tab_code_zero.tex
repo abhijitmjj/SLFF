@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Causal intervention on the issued latent code in the compact teacher-trained model. Historical columns report native-unit RMSE for the full issued forecast $h_t+We_t$, the same fitted weights with the code suppressed ($h_t$, i.e.\ $e_t=0$), and an independently refitted 3,907-parameter history-only network. $G_0$ is the percentage RMSE reduction of the full forecast relative to setting $e_t=0$; $G_R$ is the reduction relative to the refitted history-only network. Negative $G_0$ means suppressing the code lowers forecast error.}
+\label{tab:code-zero}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{Historical folds (2013--2025)} & \multicolumn{2}{c}{Later (2026)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-9}
+Market & $q$ & Full & Code $=0$ & Refitted & $G_0$ (\%) & $G_R$ (\%) & $G_0$ (\%) & $G_R$ (\%) \\
+\midrule
+Copper & 1  & 0.0643 & 0.0641 & 0.0643 & $-0.19$ & $+0.04$ & $-0.17$ & $-0.24$ \\
+       & 5  & 0.1436 & 0.1410 & 0.1422 & $-1.82$ & $-1.03$ & $-0.48$ & $+1.08$ \\
+       & 22 & 0.2708 & 0.2618 & 0.2646 & $-3.44$ & $-2.32$ & $-5.53$ & $-1.86$ \\
+\addlinespace[2pt]
+WTI    & 1  & 1.37   & 1.36   & 1.36   & $-0.30$ & $-0.34$ & $-0.34$ & $-0.10$ \\
+       & 5  & 2.96   & 2.93   & 2.94   & $-1.05$ & $-0.82$ & $-5.07$ & $-3.53$ \\
+       & 22 & 5.84   & 5.78   & 5.80   & $-1.10$ & $-0.69$ & $-12.99$ & $-11.09$ \\
+\addlinespace[2pt]
+Gold   & 1  & 22.86  & 22.79  & 22.85  & $-0.30$ & $-0.05$ & $-0.55$ & $+0.55$ \\
+       & 5  & 48.93  & 48.97  & 50.20  & $+0.08$ & $+2.54$ & $-2.31$ & $-2.47$ \\
+       & 22 & 105.49 & 106.17 & 105.67 & $+0.64$ & $+0.17$ & $-8.58$ & $-14.04$ \\
+\bottomrule
+\end{tabular}
+\end{table}

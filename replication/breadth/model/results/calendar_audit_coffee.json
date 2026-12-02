@@ -1,0 +1,174 @@
+{
+  "asset": "coffee",
+  "source_observations_in_2007_2025": 4777,
+  "source_first": "2007-01-03",
+  "source_last": "2025-12-31",
+  "features": [
+    "own_shock",
+    "own_short_move",
+    "own_long_move",
+    "own_vol_ratio",
+    "lagged_copper",
+    "lagged_gold",
+    "aux_dgs2_change_7d_pp",
+    "aux_dgs10_change_7d_pp",
+    "aux_usd_per_eur_return_7d_log",
+    "aux_dgs10_minus_dgs2_pp"
+  ],
+  "folds": [
+    {
+      "year": 2013,
+      "eligible": true,
+      "train": {
+        "n_origins": 1116,
+        "first_origin": "2007-06-25",
+        "last_origin": "2011-11-29",
+        "last_outcome": "2011-12-30"
+      },
+      "validation": {
+        "n_origins": 228,
+        "first_origin": "2012-01-03",
+        "last_origin": "2012-11-28",
+        "last_outcome": "2012-12-31"
+      },
+      "test": {
+        "n_origins": 230,
+        "first_origin": "2013-01-02",
+        "last_origin": "2013-11-27",
+        "last_outcome": "2013-12-31"
+      }
+    },
+    {
+      "year": 2015,
+      "eligible": true,
+      "train": {
+        "n_origins": 1488,
+        "first_origin": "2008-01-02",
+        "last_origin": "2013-11-27",
+        "last_outcome": "2013-12-31"
+      },
+      "validation": {
+        "n_origins": 229,
+        "first_origin": "2014-01-02",
+        "last_origin": "2014-11-28",
+        "last_outcome": "2014-12-31"
+      },
+      "test": {
+        "n_origins": 230,
+        "first_origin": "2015-01-02",
+        "last_origin": "2015-11-30",
+        "last_outcome": "2015-12-31"
+      }
+    },
+    {
+      "year": 2017,
+      "eligible": true,
+      "train": {
+        "n_origins": 1486,
+        "first_origin": "2010-01-04",
+        "last_origin": "2015-11-30",
+        "last_outcome": "2015-12-31"
+      },
+      "validation": {
+        "n_origins": 228,
+        "first_origin": "2016-01-04",
+        "last_origin": "2016-11-29",
+        "last_outcome": "2016-12-30"
+      },
+      "test": {
+        "n_origins": 229,
+        "first_origin": "2017-01-03",
+        "last_origin": "2017-11-28",
+        "last_outcome": "2017-12-29"
+      }
+    },
+    {
+      "year": 2019,
+      "eligible": true,
+      "train": {
+        "n_origins": 1484,
+        "first_origin": "2012-01-03",
+        "last_origin": "2017-11-28",
+        "last_outcome": "2017-12-29"
+      },
+      "validation": {
+        "n_origins": 229,
+        "first_origin": "2018-01-02",
+        "last_origin": "2018-11-27",
+        "last_outcome": "2018-12-31"
+      },
+      "test": {
+        "n_origins": 230,
+        "first_origin": "2019-01-02",
+        "last_origin": "2019-11-27",
+        "last_outcome": "2019-12-31"
+      }
+    },
+    {
+      "year": 2021,
+      "eligible": true,
+      "train": {
+        "n_origins": 1485,
+        "first_origin": "2014-01-02",
+        "last_origin": "2019-11-27",
+        "last_outcome": "2019-12-31"
+      },
+      "validation": {
+        "n_origins": 231,
+        "first_origin": "2020-01-02",
+        "last_origin": "2020-11-30",
+        "last_outcome": "2020-12-31"
+      },
+      "test": {
+        "n_origins": 230,
+        "first_origin": "2021-01-04",
+        "last_origin": "2021-11-30",
+        "last_outcome": "2021-12-31"
+      }
+    },
+    {
+      "year": 2023,
+      "eligible": true,
+      "train": {
+        "n_origins": 1487,
+        "first_origin": "2016-01-04",
+        "last_origin": "2021-11-30",
+        "last_outcome": "2021-12-31"
+      },
+      "validation": {
+        "n_origins": 229,
+        "first_origin": "2022-01-03",
+        "last_origin": "2022-11-29",
+        "last_outcome": "2022-12-30"
+      },
+      "test": {
+        "n_origins": 229,
+        "first_origin": "2023-01-03",
+        "last_origin": "2023-11-28",
+        "last_outcome": "2023-12-29"
+      }
+    },
+    {
+      "year": 2025,
+      "eligible": true,
+      "train": {
+        "n_origins": 1488,
+        "first_origin": "2018-01-02",
+        "last_origin": "2023-11-28",
+        "last_outcome": "2023-12-29"
+      },
+      "validation": {
+        "n_origins": 230,
+        "first_origin": "2024-01-02",
+        "last_origin": "2024-11-27",
+        "last_outcome": "2024-12-31"
+      },
+      "test": {
+        "n_origins": 230,
+        "first_origin": "2025-01-02",
+        "last_origin": "2025-11-28",
+        "last_outcome": "2025-12-31"
+      }
+    }
+  ]
+}

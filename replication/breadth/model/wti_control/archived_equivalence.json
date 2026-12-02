@@ -1,0 +1,14 @@
+{
+  "slff": {
+    "horizon_forecasts": 690,
+    "max_abs_change_forecast_discrepancy": 0.0
+  },
+  "direct": {
+    "horizon_forecasts": 690,
+    "max_abs_change_forecast_discrepancy": 0.0
+  },
+  "aux1": {
+    "horizon_forecasts": 690,
+    "max_abs_change_forecast_discrepancy": 0.0
+  }
+}

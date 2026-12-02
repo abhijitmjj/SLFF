@@ -1,0 +1,230 @@
+{
+  "command": [
+    "src/run_all.py",
+    "--prices",
+    "data/prices_to_2026_10.csv",
+    "--features",
+    "data/aux_asof.csv",
+    "--out",
+    "output_2026",
+    "--years",
+    "2026",
+    "--test-start",
+    "2026-02-17",
+    "--test-end",
+    "2026-10-23",
+    "--seeds",
+    "11",
+    "29",
+    "47"
+  ],
+  "assets": {
+    "copper": {
+      "prices": "data/prices_to_2026_10.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2026
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "assets": [
+        "copper"
+      ],
+      "test_start": "2026-02-17",
+      "test_end": "2026-10-23",
+      "models": [
+        "persistence",
+        "ridge",
+        "boosting",
+        "slff",
+        "direct_sparse",
+        "patch_attention"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "data/prices_to_2026_10.csv": "9015e9909ad21b67beb09173b66c81b07fcb47456fa57dd60d38833d438cdf81",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "copper-2026": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_wti",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    },
+    "wti": {
+      "prices": "data/prices_to_2026_10.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2026
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "assets": [
+        "wti"
+      ],
+      "test_start": "2026-02-17",
+      "test_end": "2026-10-23",
+      "models": [
+        "persistence",
+        "ridge",
+        "boosting",
+        "slff",
+        "direct_sparse",
+        "patch_attention"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "data/prices_to_2026_10.csv": "9015e9909ad21b67beb09173b66c81b07fcb47456fa57dd60d38833d438cdf81",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "wti-2026": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    },
+    "gold": {
+      "prices": "data/prices_to_2026_10.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2026
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11,
+        29,
+        47
+      ],
+      "assets": [
+        "gold"
+      ],
+      "test_start": "2026-02-17",
+      "test_end": "2026-10-23",
+      "models": [
+        "persistence",
+        "ridge",
+        "boosting",
+        "slff",
+        "direct_sparse",
+        "patch_attention"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "data/prices_to_2026_10.csv": "9015e9909ad21b67beb09173b66c81b07fcb47456fa57dd60d38833d438cdf81",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "gold-2026": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    }
+  }
+}

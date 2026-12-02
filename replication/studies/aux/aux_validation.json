@@ -1,0 +1,37 @@
+{
+  "method": "Refit once more in a clean output directory using the delivered CLI. All model fits, dated predictions, paired tests and direct-weight-zero checks compare exactly on this platform. Gzip archives compared after decompression.",
+  "files": {
+    "aux_comparisons.csv": {
+      "sha256_decoded": "888b1cf5ca0109b7ec678331a0fdc84dd5c9e60f427bfd546bff3f3e54c5b804",
+      "bytes": 27482
+    },
+    "aux_fits_copper.csv": {
+      "sha256_decoded": "cfc6899dcef3b3cabafbde41bbb0b9b8fcbb6110699cc51169d369322a3cc60e",
+      "bytes": 6292
+    },
+    "aux_fits_gold.csv": {
+      "sha256_decoded": "2eead7f41eb8abeeed8a80c61dd326a85c9a4686acd3371ef9558053f8f4078c",
+      "bytes": 6037
+    },
+    "aux_fits_wti.csv": {
+      "sha256_decoded": "ee1ea1749d017f33aa5a92f37f354e1d2ebaaccb970e5937ab99aed5a057a701",
+      "bytes": 5930
+    },
+    "aux_predictions_copper.csv.gz": {
+      "sha256_decoded": "4a209b4fc5d9eeefe141a969237ef6f1c851afbb2d45df91b66458a31803e5a8",
+      "bytes": 7524024
+    },
+    "aux_predictions_gold.csv.gz": {
+      "sha256_decoded": "255c76a01a89bd72134ca70df9248bf977328627c8380c8eb736cdddae6b2a3e",
+      "bytes": 6702549
+    },
+    "aux_predictions_wti.csv.gz": {
+      "sha256_decoded": "ebe2be248f80b7ac07996f71ecbfb056aecced5aaf641618a3b4456a0f965166",
+      "bytes": 7018570
+    },
+    "aux_reproduction_check.csv": {
+      "sha256_decoded": "1f2cfe270b43e62f517adf19ba2b2bdb2b385cfcb1c8a2bc6b4c62b86bdf91c0",
+      "bytes": 90
+    }
+  }
+}

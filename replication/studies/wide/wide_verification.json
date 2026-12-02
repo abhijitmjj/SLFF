@@ -1,0 +1,21 @@
+{
+  "method": "Independent fresh-process repeat of both 2025 gold networks at seed 29 using the frozen public inputs and the distributed wide_experiment.py. Raw CSV byte comparisons include all per-origin outputs, initial forecasts, drift, both trained forecasts, train/validation curves, selected epochs and parameter diagnostics. File contents contain no wall-clock timings.",
+  "public_panel_drift_qc": "Nine independently measured training log drift rates and usable-increment counts agreed with the separate study drift calculation.",
+  "files": {
+    "gold_2025_29_forecasts.csv": {
+      "row_count": 690,
+      "sha256": "4f2e7e98871c258e05dffe052bbf53fcc0dd8ea8bff1b0aa8da7010bc2e47d87",
+      "byte_identical": true
+    },
+    "gold_2025_29_curves.csv": {
+      "row_count": 26,
+      "sha256": "dd92bef20ed11872949f79a3d4742b60f4314ae1145e5f86d5035801d332ec98",
+      "byte_identical": true
+    },
+    "gold_2025_29_fits.csv": {
+      "row_count": 2,
+      "sha256": "2ecffc5d62f4c29997ec2e7b0e2dfa043e03ab9ecc43562024ba5b57694fae68",
+      "byte_identical": true
+    }
+  }
+}

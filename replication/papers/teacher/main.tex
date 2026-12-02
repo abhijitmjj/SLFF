@@ -1,0 +1,179 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,geometry,amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,xcolor,caption,placeins,hyperref}
+\geometry{left=1.00in,right=1.00in,top=.90in,bottom=.90in}
+\definecolor{navy}{HTML}{16364A}
+\hypersetup{colorlinks=true,allcolors=navy,pdftitle={Hindsight Supervision in Two Neural Models for Commodity Futures Forecasting},pdfauthor={Abhijit Gupta}}
+\urlstyle{same}\captionsetup{font=small,labelfont=bf,skip=6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.12}\renewcommand{\floatpagefraction}{.72}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rmse}{\operatorname{RMSE}}
+\newcommand{\mse}{\operatorname{MSE}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Hindsight Supervision in Two Neural Models\\[1pt] for Commodity Futures Forecasting\par}
+\vspace{.65em}{\large Abhijit Gupta, PhD}\par
+\href{mailto:abhijit.gupta_in@outlook.com}{\nolinkurl{abhijit.gupta_in@outlook.com}}\quad
+\href{https://orcid.org/0000-0002-6292-3789}{ORCID 0000-0002-6292-3789}\par
+\vspace{.35em}22 November 2026
+\end{center}
+\begin{abstract}
+A training-time teacher can use realized price changes to show a neural encoder which latent code would have reconstructed them. Does this improve the forecast issued before the change occurs? We compare teacher and direct supervision with matched inputs, initial weights and validation rules. In copper, WTI crude oil and gold, refining the compact code after outcomes are known lowers reconstruction RMSE by 67.6--74.8\%. At issue time the directly trained model has lower error in eight of the nine historical comparisons. Suppressing the teacher-trained code lowers error in seven of nine historical and all nine later comparisons. On twelve additional markets the teacher's geometric mean root-mean-square error is 0.25\% lower than under direct training (95\% block interval 0.12--0.38\%). The teacher's error is nevertheless 6.16\% above carrying the last price forward. Shrinking both compact forecasts toward a simple benchmark leaves a teacher--direct difference near zero. In a larger recurrent network, matching the direct forecast's validation RMS to the teacher's leaves no resolved teacher advantage at 22 sessions in WTI. Calibrating each network separately leaves an 8.30\% teacher gain in WTI and a 0.31\% loss across the twelve transfer markets. On the same twelve transfer markets in a later period, a frozen Chronos-Bolt-Tiny forecast also trails persistence. These results support a training-rule effect in specific settings while leaving a general forecasting advantage over simple benchmarks unproven.
+\end{abstract}
+
+\section{Introduction}
+An oil forecaster working after today's close can study every price change that followed a historical training date. One use of that information is to find a latent representation that would have reconstructed the later path, then teach a second network to predict this representation from observations available at the earlier date. Training can succeed at the reconstruction task even when little of the learned representation can be inferred in advance. The distinction matters for researchers using privileged information, for forecasters deciding which benchmark a forecasting architecture should clear, and for analysts tempted to assign an economic meaning to a coordinate of its latent state.
+
+Learning with privileged information formalizes the use of extra variables during fitting~\cite{privileged,timeseriesprivileged}. Related time-series models use a future-conditioned representation or a predictive training branch~\cite{factorvae,futureguided}. Iterative latent inference and fast encoding have a longer history in sparse coding~\cite{lista}. The contribution here is an empirical test of which part of the forecast benefits. The matched comparison changes how the encoder and decoder train. A second comparison suppresses the encoder at issue time while preserving the fitted history forecast. A third gives both models a simple, independently chosen way to reduce the size of their predicted changes. These comparisons can produce different answers within the same market and on exactly the same dates.
+
+We develop the investigation on three public commodity futures quote histories and transfer the rules to all twelve other markets in the source archive. The principal target is a future quoted close at one, five or 22 observed sessions. The principal practical reference is the latest close, supplemented by estimated drift and a validation-selected menu of simple rules. Even for oil, benchmark performance varies with horizon, target definition and sample~\cite{oilbenchmark}. We report relative loss against the model with the matched training rule and against these simple alternatives. The experiment addresses specified networks, targets and dates. Futures quote revisions, changes of delivery month, execution costs and the profitability of trading a predicted change lie outside that estimand.
+
+\section{Forecasts and training}
+\subsection{Which information reaches the forecast?}
+Write $X_t$ for 60 observed sessions of history and $Y_t\in\R^3$ for the subsequent changes at three horizons. The compact model has two independently parameterized networks. One computes a three-output forecast $h_t=B(X_t)$. The second computes a 16-dimensional code $e_t=g(X_t)$. A learned $3\times16$ matrix $W$ converts the code to forecast units. At each origin the model issues
+\begin{equation}
+   f_t=h_t+W e_t .
+   \label{eq:issued}
+\end{equation}
+The code therefore competes with a branch that can already issue all three forecasts using the same inputs. Each branch receives the mean and final value of each channel in twelve consecutive five-session patches. A 16-unit tanh hidden layer precedes its output; the code receives coordinate-wise soft thresholding at 0.06. The resulting compact network has 8,083 trainable parameters.
+
+\input{teacher_objectives}
+
+The future-conditioned code has an irreducible prediction error. For a frozen teacher $T=T(X,Y)$ with finite second moments and any history-only estimator $a(X)$,
+\begin{equation}
+ \E\|T-a(X)\|^2=\E\|T-\E[T\mid X]\|^2
+                 +\E\|\E[T\mid X]-a(X)\|^2.
+ \label{eq:conditional}
+\end{equation}
+The first term measures how much teacher variation remains after fixing the information at issue time. For the compact decoder the difference between the issued and hindsight forecasts is exactly $W(e_t-T_t)$. Since $W$ maps 16 coordinates to three outputs, its null space has dimension at least 13. A disagreement along any such direction can increase the matching loss without changing a forecast. Increasing the anchor in equation~\eqref{eq:energy} changes the teacher itself, so greater code agreement alone is ambiguous. We evaluate the actual forecast and the same fitted forecast with $e_t$ set to zero.
+
+\subsection{Recurrent implementation}
+A second matched pair allows the context and code to interact nonlinearly. Two separate two-layer LSTMs with 128 units process the input history; a decoder with 64- and 32-unit ReLU hidden layers reads the context and 16-dimensional code. Each arm has 421,075 parameters. It forecasts log-price changes divided by each horizon's training RMS log change and adds the predicted log change to the origin log price. Write $D(h,z)$ for this decoder and $Y$ for the three standardized log changes. For a single example the recurrent teacher refines $z$ against
+\begin{equation}
+  \tfrac13\|Y-D(h,z)\|_2^2 + 10^{-4}\|z\|_1 + .1\|z-e\|_2^2 .
+  \label{eq:rec-inner}
+\end{equation}
+It starts at the encoder output and takes ten proximal steps of size .01. The recurrent substitution loss is $\|Y-D(h,\bar T)\|_2^2/3+5\|e-\bar T\|_2^2$, with a detached target. Direct training minimizes $\|Y-D(h,e)\|_2^2/3$. The recurrent matching term sums the 16 squared coordinate errors, whereas the compact loss in equation~\eqref{eq:substitute} averages them. Only the compact models apply the outer activation penalty $\gamma A_t$. The recurrent optimizer averages per-example losses over the minibatch.
+
+The final decoder weights have nonzero Xavier initialization with gain 0.5. We use Adam at $10^{-3}$, batches of 128 and gradient norm limited to one. Training runs for at least 12 and at most 36 epochs, with patience eight. Each model selects its completed epoch with lowest deployed validation loss. An additional check allows the untrained initialization into this choice. The recurrent comparison covers 2021, 2023 and 2025, with three seeds per market and training rule. It addresses the possibility that a short training run or an initially zero forecast conceals useful learning.
+
+\section{Data and evaluation}
+\subsection{Daily information and rolling splits}
+Archived Yahoo Finance futures closes for copper, WTI and gold start in January 2007~\cite{prices}. The twelve transfer markets are silver, Brent, gasoline, heating oil, natural gas, corn, wheat, soybeans, cocoa, coffee, sugar and live cattle. The vendor's published prices are front-month proxies. An origin and its realization can refer to different delivery months. The records used here have no daily contract identifiers. The error therefore concerns the published quote. Measuring returns from holding one contract requires its identity at both dates.
+
+Let $P_t$ denote the focal close and $s_t^{(k)}$ the RMS of its last $k$ one-session price changes through $t$. The compact model trains on the three coordinates
+\begin{equation}
+ Y_{t,q}=(P_{t+q}-P_t)/(s_t^{(20)}\sqrt{q}),\qquad q\in\{1,5,22\}.
+ \label{eq:target}
+\end{equation}
+Inverting this transformation gives a native-unit price error. Price differences accommodate the nonpositive WTI close in the training history. The recurrent model requires positive log-price endpoints. The filter excludes four validation origins in its 2021 WTI fold and four training origins in each of its 2023 and 2025 WTI folds. All recurrent test origins remain eligible.
+
+Of ten input channels, four summarize the focal market's latest standardized change, five- and 20-session price changes and trailing 20- to 60-session RMS ratio. Two supply strictly prior-date changes in the two other development markets, or in copper and gold for a transfer market. The remaining four summarize changes in two- and ten-year U.S. Treasury yields, their term spread and the change in dollars per euro~\cite{fedrates,fedfx}. Yield observations enter seven calendar days after their observation date and exchange rates after ten; the model reads these calendars on the day before the focal observation. Public macro series are frozen current-vintage extracts. Their conservative timing addresses publication delay, while later source revisions remain possible.
+
+For each odd test year from 2013 to 2025, train on the six calendar years ending two years before that year and select checkpoints and simple rules on the intervening year. The first fold starts from the available 2007 history. The 22-session realization must fall within the corresponding training, validation or test partition. Inputs may reach back before a partition because that history is already observed. Retain each market's own observed sessions, training-only channel means and scales, and common dates across all three horizons. The resulting development panel has 1,608 copper and gold origins and 1,607 WTI origins per horizon. The later development panel trains on 2019--2024, validates on 2025 and scores 152 origins per market from 17 February through 23 September 2026, with outcomes ending 23 October. It is a retrospective evaluation.
+
+The compact networks pair seeds 11, 29 and 47 within market and fold, sharing initial weights and minibatch order. Both use AdamW, learning rate .002, weight decay .001, batches of 256 and gradient norm limited to two. Each retains its own best deployed validation forecast up to 12 epochs, with patience three. Transfer re-estimates each market's parameters using this rule. No pretrained network weights pass from one market into another.
+
+\subsection{Forecast references and sampling uncertainty}
+Persistence issues today's close at each horizon. A random walk with drift adds $q$ times the mean adjacent one-session change in the training period~\cite{drift}; for the recurrent development study the increment is a log change. A simple menu on the twelve transfer markets includes persistence, full-training drift, drift from the final 252 training increments, and a univariate ridge autoregression on the most recent 1, 5 or 22 changes. Previous-year validation chooses the ridge penalty from $\{.01,.1,1\}$ and selects the rule by horizon and market. Across the 252 validation decisions the autoregression wins 126 times, recent drift 56, persistence 42 and full-training drift 28. On test, the selected rule's aggregate RMSE is 0.62\% above persistence.
+
+Within a development market and horizon, the reported $R_m$ is the square root of the mean of squared errors over common dates, with equal weight on the three seed losses at each date. This scores the expected loss of a fitted seed, distinct from scoring a forecast averaged over seeds. Percentage gain against comparator $b$ is $100(1-R_m/R_b)$; positive values favor $m$. We preserve the dates of matching models and sample contiguous circular blocks within each test fold and segment~\cite{block}. Block length is $\max(20,q)$ in the development studies. Pointwise percentile intervals are recalculated on the RMSE ratio in each draw. For the principal development contrasts, two-sided tests use the centered absolute squared-loss difference and Holm correction across nine market--horizon combinations within a panel~\cite{holm,dm}. These intervals condition on fitted models and the observed test periods.
+
+For the transfer aggregate, a cell $c$ denotes one market, year and horizon. Define $R_{m,c}$ from the matched dates and seed losses within the cell. The gain is
+\begin{equation}
+ G_{m,b}=100\left[1-\exp\left\{C^{-1}\sum_c \log(R_{m,c}/R_{b,c})\right\}\right].
+ \label{eq:aggregate}
+\end{equation}
+Equal cell weights keep dollar price levels, units and market activity from determining the result. We use 9,999 bootstrap draws of 22-session circular blocks on each year's union of dates, synchronizing markets, horizons and methods and preserving missing-market masks. A broad advantage was defined internally before scoring the added markets as a positive lower 95\% endpoint against each of persistence, training drift and the selected simple rule. Sampling dates captures dependence over nearby observations and markets within those dates; it does not sample alternative model specifications, training histories or market universes.
+
+\section{What does the issued compact code contribute?}
+Table~\ref{tab:compact} gives the development results in comparable percentage units. In the seven historical test years the directly trained compact model has lower RMSE in eight of nine market--horizon comparisons. The largest result favoring the teacher is 22-session WTI, a 0.73\% reduction relative to direct training (95\% interval $[-0.04,1.48]\%$). None of the nine matched comparisons passes Holm adjustment. Persistence has lower error than both networks in every cell. For the same dates and frozen teacher fits, revealing all three outcomes and replacing $e_t$ by $T_t$ lowers reconstruction RMSE by 67.6--74.8\% across the nine cells (Figure~\ref{fig:hindsight-issued}). For one-session copper, RMSE falls from 0.0643 to 0.0195 USD/lb. The encoder and the refined code share their history forecast and decoder in that calculation. Only the latter can use the realized price changes. This comparison measures how much of the realized residual the decoder can reconstruct once it has seen the targets. The teacher--direct comparison in Table~\ref{tab:compact} tests what the fitted models can forecast before those targets arrive.
+
+\input{hindsight_caption}
+
+\input{development_scores}
+
+For the frozen-code comparison, set the code to zero in equation~\eqref{eq:issued} and preserve every fitted weight. For one horizon in native units write $H$ for the history-only forecast, $C$ for the issued contribution of $We_t$ and $Y$ for the actual change. The exact reduction in MSE due to issuing the code is
+\begin{equation}
+  \mse(H)-\mse(H+C)=2\overline{(Y-H)C}-\overline{C^2}.
+  \label{eq:decomp}
+\end{equation}
+Any nonzero code increases the second term's penalty. It pays for itself when it predicts the history head's remaining error. The historical RMS of the teacher-trained code contribution is 12.5--19.7\% of the RMS realized change across cells. Five-session copper illustrates a case where it points the wrong way: its cross moment with the history error is negative. Issuing the code raises error from 0.1410 to 0.1436 USD/lb, a 1.82\% increase (95\% interval 1.13--2.72\%).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{code_and_supervision.pdf}
+\caption{Incremental contributions on the seven historical test years. A compares adding the teacher-matching loss to direct training. B compares issuing the teacher-trained code with setting that code to zero in the same fit. C compares the full teacher-trained model with a separately trained history-only network. Positive values favor the model named first in each panel. Horizontal bars are pointwise 95\% paired block intervals. The horizontal scales differ.}
+\label{fig:code}
+\end{figure}
+
+Removing the code lowers the teacher-trained model's historical error in seven of nine cells (Figure~\ref{fig:code}B). A separately refitted 3,907-parameter history head answers a different question because its weights can adapt to the absence of the code (panel C). In five-session gold, RMSE is 48.93 USD/oz with the fitted code, 48.97 with the code suppressed and 50.20 when the head is trained alone. Here joint training delivered a better head than its standalone refit, while the code made little incremental contribution at issue time. Adding a matching target to direct training (panel A) produces three small historical gains after adjustment, with the largest 0.273\%. When we replace each example's matching correction by a different example's correction within the batch, only one-session WTI retains a significant advantage for correct pairing. The historical auxiliary gains do not survive multiplicity adjustment on later dates.
+
+In the 152-date later sample the teacher beats direct training in six of nine cells. At five sessions in gold its RMSE is 184.81 versus 187.78 USD/oz, a 1.59\% gain (95\% interval $[0.58,2.93]\%$); persistence scores 175.62. The centered squared-loss test gives 286 exceedances in 999,999 paired draws; adding one to the count and denominator gives nine-test Holm $p=0.0026$. A delta-method test of the RMSE ratio using serial-correlation-robust standard errors~\cite{nw} gives adjusted $p=0.091$ on identical dates and at the same bandwidth. The nulls coincide. The percentile interval recalculates a loss ratio in each draw, while the centered test works on the native squared-loss difference and the delta method linearizes the ratio. This short window comprises only 7.6 block lengths of 20 sessions. The point estimate favors the teacher over the other network, and suppressing its own code lowers error further, to 180.63. Removing the teacher-trained code lowers error in all nine later cells.
+
+A coordinate also proved difficult to track across random initializations. An origin typically has 13 of 16 encoder coordinates active at absolute magnitude above $10^{-3}$. Within market and test year we used validation correlations to sign and pair axes between two fits, then scored those same pairings out of sample. Average held-out correlations ranged from 0.166 to 0.189 by market. These checks give little support for giving an individual axis a stable economic interpretation. They leave the stability of a subspace spanning several axes open.
+
+\section{What explains the large recurrent WTI comparison?}
+The larger network lowers training loss on the same fixed subset in all 54 fits. The median reduction at the selected checkpoint is 2.73\% for direct training and 2.11\% for teacher training. Deployed validation loss improves over initialization in 18 of 27 direct fits and 17 of 27 teacher fits. The corresponding median reductions are 1.74\% and 1.00\%. Validation typically selects epoch two despite 12--24 completed epochs. The curves pool joint validation loss across three horizons (Figure~\ref{fig:curves}). Within WTI the median selected epochs for direct and teacher are 1 and 1 in 2021, 7 and 2 in 2023, and 13 and 6 in 2025. The timing of overfitting varies by fold.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\linewidth]{wide_curves.pdf}
+\caption{Optimization in the recurrent pair. Lines show medians across 27 market--year--seed fits per training rule, with interquartile shading. Each series is scaled by its initialization MSE. Validation evaluates issued forecasts. Training values during each epoch are deployed minibatch errors measured during optimization; the epoch-zero training point uses a fixed quarter of the origins with dropout disabled.}
+\label{fig:curves}
+\end{figure}
+
+Teacher training gives lower pooled error than direct training in all nine recurrent development cells. At one, five and 22 sessions for WTI the gains are 1.34\%, 5.22\% and 22.22\%, respectively, each meeting its nine-cell Holm criterion. At 22 sessions, the log-change RMSEs are 0.12750 for direct, 0.09917 for teacher, 0.08853 for training drift and 0.08516 for persistence. Thus the direct model is 49.72\% above persistence, and even the teacher is 16.45\% above it. The raw teacher gain over direct training has a pointwise 95\% interval of 13.33--29.80\% in the original 99,999-draw development comparison. Allowing validation to select epoch zero in each arm yields a teacher gain of 22.43\% (13.47--30.06\%). That change in the set of eligible checkpoints leaves the main WTI comparison largely intact.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{wide_forecast_size.pdf}
+\caption{Size of the uncalibrated recurrent forecasts. A gives RMS forecast log change relative to RMS realized log change at 22 sessions for WTI, computed over identical dates and seeds within year and then on the pooled sample. B gives teacher-to-direct RMS ratios for the twelve transfer markets after converting forecasts to native price changes. Each grey point is a market's geometric mean over its three annual ratios; diamonds average geometrically across markets. RMS includes both the mean forecast and its variation.}
+\label{fig:size}
+\end{figure}
+
+WTI forecast size and performance vary by year (Figure~\ref{fig:size}A). In 2021 both models forecast changes with RMS about 8\% of actual changes and essentially tie. In 2023 the direct forecast reaches 168\% of realized RMS, while the teacher reaches 79\%; teacher RMSE is then 35.60\% lower than direct RMSE. In 2025 the corresponding sizes are 143\% and 102\%, with a 9.01\% teacher gain. Pooled over all three years, the sizes are 119\% and 66\%. Smaller changes provide an immediate candidate explanation. The imperfect teacher--direct correlation (0.62 over the pooled origin--seed pairs) also allows them to differ in direction, timing and conditional mean.
+
+\input{wide_control}
+
+Gold illustrates the importance of choosing the right economic reference. Over the same three test years the recurrent teacher reduces 22-session gold RMSE by 4.41\% against persistence but only 0.12\% against the fixed training-period drift (95\% interval $[-2.32,2.44]\%$). The latter forecast estimates one mean daily change from the training data. The evidence for the recurrent teacher's ability to predict variations around gold's historical trend is correspondingly weak.
+
+\section{Do the results transfer to the other twelve markets?}
+The transfer design fixed the compact training rules, eligible universe, horizons and decision rule before comparing forecasts on these additional public histories. The 756 compact fits cover three rules, three seeds, seven folds and twelve markets, giving 57,825 market--origin--horizon observations before duplicating seeds. Each market was fitted separately. The twelve markets belong to several commodity sectors and share macroeconomic inputs, an archive and market shocks. They extend the test beyond the three development series without furnishing twelve independent replications.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{external_benchmarks.pdf}
+\caption{Compact teacher on twelve transfer markets. Left, aggregate gains relative to each named comparator under equation~\eqref{eq:aggregate}. Right, within-market gains against the simple forecast selected on the previous validation year. Bars are pointwise 95\% intervals from synchronized 22-session blocks. Positive values favor the compact teacher.}
+\label{fig:transfer}
+\end{figure}
+
+Against matched direct training the compact teacher reduces aggregate RMSE by 0.25\% ($[0.12,0.38]\%$; Figure~\ref{fig:transfer}). Against the selected simple rule the teacher incurs 5.50\% higher error ($[4.56,6.69]\%$), against persistence 6.16\% higher ($[5.23,7.24]\%$) and against training drift 5.68\% higher ($[4.76,6.79]\%$). It beats the selected rule in 28 of 252 cells and trails it in every market aggregate, every year aggregate and at each horizon. Its excess increases from 3.02\% to 4.46\% and 9.12\% at one, five and 22 sessions. Increasing block length to 44 or 66 sessions leaves the interval for excess over the selected rule near 4.5--6.7\%. Omitting one market at a time gives excesses between 5.36\% and 5.65\%.
+
+Equation~\eqref{eq:decomp} applies equally to a correction $C=f-b$ to a simple forecast $b$. After normalizing each cell's terms by its simple forecast's MSE, the squared corrections cost an average 17.76\% of that MSE. Their association with realized benchmark residuals recovers 5.18\%. Recovery is positive in 167 cells but pays the squared-correction cost in only 28. The resulting 12.58\% average excess in MSE has a different scale and aggregation from the 5.50\% geometric excess in RMSE.
+
+A validation control shrinks each compact forecast $f$ toward its selected simple forecast $b$. The preceding year chooses $w$ from $\{0,.1,.25,.5,.75,1\}$ in $b+w(f-b)$, using the same grid and preference for smaller weights on ties in each training arm. Validation sets the teacher's weight to zero in 139 of 252 cells. Its blended error is 0.18\% above the selected rule (interval for the excess $[-0.10,0.52]\%$). Its gain over the identically blended direct model is $-0.004\%$ ($[-0.090,0.079]\%$). The small raw teacher gain is sensitive to the competing model's ability to attenuate its own forecast.
+
+The matched larger recurrent pair supplies 216 additional fits on the three later test years. Its native-unit change forecast is $P_t[\exp(\hat r_{t,q})-1]$ for predicted log change $\hat r$. On the twelve-market aggregate the raw recurrent teacher gains $-0.36\%$ against direct training ($[-0.75,0.06]\%$ using the common bootstrap for the forecast-size controls). Its error is 2.73\% higher than the selected simple rule ($[1.54,4.10]\%$), 3.39\% higher than persistence, and 3.04\% higher than drift. Measuring the same predictions in log units still places it 3.00\% above the selected rule. Teacher RMS forecast size is lower than direct in 46 of 108 cells; the across-cell geometric mean teacher/direct size ratio is 0.976. Thus the pronounced reduction in WTI forecast size is not typical of the transfer markets (Figure~\ref{fig:size}B).
+\input{wide_external}
+
+\subsection{A later benchmark check}
+We used a retrospective 2026 window for a final check of whether modeling smaller price changes closed the gap to persistence. This test excludes the three development markets whose later results were already known. Before comparing errors on the twelve markets we used historical walk-forward scores to choose between a pooled daily-bar correction and a local online correction. The former uses daily prices, prior-session volume, lagged peer-market signals, a training candidate set of ridge and shallow boosting, and validation attenuation toward the last close. The latter updates regularized linear corrections only as earlier forecast outcomes become known. The pooled model's historical error was 0.149\% above persistence versus 0.224\% for the online model, making it the selected learned candidate. The selection rule required choosing one of these two learned forecasters. Public raw prices were already observable, including one 2026 row inspected for file format, so the comparison is an evaluation with withheld error calculations on already public outcomes.
+
+On 152 later dates and 5,472 market--origin--horizon forecasts the pooled model's error is 0.19\% \emph{higher} than persistence (95\% interval for the excess 0.009--0.331\%), and 0.55\% higher than training drift (0.18--0.87\%). Validation selected persistence exactly in 15 of 36 market--horizon cells, accounting for 2,280 of 5,472 forecasts. Across cells, the model's RMS change was only 1.39\% of realized RMS. The same model lowers error by 8.32\% versus the compact teacher, whose geometric mean RMSE was itself 9.29\% above persistence on precisely those dates. The selected correction therefore reduces a weak model's excess error while leaving a small, measurable deficit against the last close.
+\input{foundation}
+
+\section{Discussion}
+The most favorable matched comparisons occur where the directly trained network makes costly predictions. The compact teacher's modest advantage on twelve markets disappears when both compact models can shrink toward a simple rule. The larger model's striking WTI improvement is concentrated in the folds with oversized direct forecasts. Calibrating direct predictions greatly narrows that comparison, although it does not account for every difference when both fitted rules are recalibrated. The training objective can affect forecast behavior, including size, without establishing an advantage over carrying the last price forward.
+
+The intervention on the issued code adds a distinction that the training comparison alone cannot supply. In later five-session gold, the teacher improves on the directly trained network, but its own history branch forecasts better with the code suppressed and the simple price benchmark does better still. A future-conditioned latent may influence how a head learns even when issuing its estimated value adds error. Forecasting applications of privileged information can measure these effects directly by storing the frozen head, the deployed code contribution and their matched-date errors.
+
+The archive covers quoted front-month proxies, fifteen selected commodity markets, seven nonconsecutive historical test years and one later episode. The tests do not identify a causal role for a latent factor, predict a fixed delivery contract or estimate trading returns. Validation shrinkage and diagnostic comparisons were motivated in part by inspected results. The bootstrap describes date variation conditional on fitted models and source histories. Different information sets, market conditions, architectures and training budgets remain open empirical questions. For the tested networks, horizons and public inputs, a general forecasting advantage over simple benchmarks remains unproven.
+
+\paragraph{Data and reproducibility.}
+The accompanying replication materials contain frozen public price and macroeconomic inputs, source manifests and hashes, dated forecasts and realized targets, rolling-split settings, training scripts and routines for scoring and figure generation. Dated forecast ledgers allow paired errors, scale diagnostics and validation comparisons to be recomputed separately from network training.
+
+\input{references}
+\clearpage
+\appendix
+\input{solver_audit}
+\end{document}

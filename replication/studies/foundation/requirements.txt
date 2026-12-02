@@ -1,0 +1,10 @@
+# Additional to the project runtime. The archived point predictions can be scored with NumPy and pandas alone.
+chronos-forecasting==1.5.3
+torch==2.10.0
+transformers==4.50.3
+accelerate==1.6.0
+huggingface-hub==0.30.2
+safetensors==0.5.3
+tokenizers==0.21.4
+numpy==2.2.6
+pandas==2.3.2

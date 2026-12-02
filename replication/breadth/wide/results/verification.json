@@ -1,0 +1,90 @@
+{
+  "original_wti_2021_seed11": {
+    "horizon_predictions_per_fitted_model": 690,
+    "training_and_validation_epoch_records": 26,
+    "max_abs_discrepancies": {
+      "origin_price_new": 0.0,
+      "actual_log": 0.0,
+      "direct_log": 0.0,
+      "slff_log": 0.0,
+      "initial_log": 0.0,
+      "training_target_rms_new": 0.0,
+      "training_mse": 0.0,
+      "validation_mse": 0.0
+    }
+  },
+  "external": {
+    "network_fits": 216,
+    "row_count": 74322,
+    "training_epochs_run_range": [
+      12,
+      19
+    ],
+    "selected_epochs_range": [
+      1,
+      11
+    ],
+    "common_dates": [
+      {
+        "asset": "silver",
+        "matched_horizon_seed_rows": 6192,
+        "distinct_origins": 688
+      },
+      {
+        "asset": "gasoline",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      },
+      {
+        "asset": "live_cattle",
+        "matched_horizon_seed_rows": 6183,
+        "distinct_origins": 687
+      },
+      {
+        "asset": "brent",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      },
+      {
+        "asset": "cocoa",
+        "matched_horizon_seed_rows": 6192,
+        "distinct_origins": 688
+      },
+      {
+        "asset": "coffee",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      },
+      {
+        "asset": "natural_gas",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      },
+      {
+        "asset": "heating_oil",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      },
+      {
+        "asset": "wheat",
+        "matched_horizon_seed_rows": 6183,
+        "distinct_origins": 687
+      },
+      {
+        "asset": "corn",
+        "matched_horizon_seed_rows": 6183,
+        "distinct_origins": 687
+      },
+      {
+        "asset": "soybeans",
+        "matched_horizon_seed_rows": 6183,
+        "distinct_origins": 687
+      },
+      {
+        "asset": "sugar",
+        "matched_horizon_seed_rows": 6201,
+        "distinct_origins": 689
+      }
+    ]
+  }
+}

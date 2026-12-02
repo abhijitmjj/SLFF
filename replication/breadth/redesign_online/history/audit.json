@@ -1,0 +1,7 @@
+{
+  "checks": 252,
+  "method": "Direct weighted historical label rows, separate verified previous-day sector features. Each check uses one historical forecast per market, year, and horizon.",
+  "max_abs_price_change_discrepancy": 5.6274984672199935e-12,
+  "max_abs_peer_feature_discrepancy": 8.881784197001252e-16,
+  "latest_price_read": "2025-12-31"
+}

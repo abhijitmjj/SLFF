@@ -1,0 +1,88 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Full native-unit historical RMSE across all seven compact-panel models (2013--2025; identical forecast origins per row). Joint and CI denote the joint-channel and channel-independent patch attention benchmarks, respectively. Native units are USD/lb (copper), USD/bbl (WTI), and USD/oz (gold).}
+\label{tab:all-errors}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Market & $q$ & Persist. & Ridge & Boost & Joint & CI & Direct & Teacher \\
+\midrule
+Copper & 1  & 0.0628 & 0.0639 & 0.0632 & 0.0656 & 0.0641 & 0.0642 & 0.0643 \\
+       & 5  & 0.1379 & 0.1444 & 0.1414 & 0.1485 & 0.1413 & 0.1436 & 0.1436 \\
+       & 22 & 0.2449 & 0.2674 & 0.2838 & 0.2756 & 0.2572 & 0.2680 & 0.2708 \\
+\addlinespace[2pt]
+WTI    & 1  & 1.33   & 1.35   & 1.34   & 1.38   & 1.35   & 1.36   & 1.37   \\
+       & 5  & 2.81   & 2.94   & 2.89   & 2.97   & 2.88   & 2.96   & 2.96   \\
+       & 22 & 5.41   & 5.99   & 5.46   & 5.95   & 5.61   & 5.88   & 5.84   \\
+\addlinespace[2pt]
+Gold   & 1  & 22.30  & 22.87  & 22.25  & 23.27  & 22.85  & 22.83  & 22.86  \\
+       & 5  & 47.96  & 50.74  & 49.11  & 52.80  & 48.61  & 48.83  & 48.93  \\
+       & 22 & 100.72 & 104.14 & 97.01  & 107.17 & 97.23  & 105.46 & 105.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Eligible forecast origins per horizon in the development-market rolling splits. Training and validation columns show ranges across copper, WTI, and gold; test columns report distinct market dates before averaging seed losses.}
+\label{tab:design-splits}
+\begin{tabular}{lrrrrr}
+\toprule
+Test year & Training & Validation & Copper & WTI & Gold \\
+\midrule
+2013 & 1,120--1,121 & 228      & 230 & 230 & 230 \\
+2015 & 1,489        & 230      & 230 & 230 & 230 \\
+2017 & 1,488        & 228      & 229 & 229 & 229 \\
+2019 & 1,485        & 228--229 & 230 & 230 & 230 \\
+2021 & 1,485--1,486 & 231      & 230 & 230 & 230 \\
+2023 & 1,486--1,487 & 229      & 229 & 228 & 229 \\
+2025 & 1,487        & 230      & 230 & 230 & 230 \\
+\midrule
+Historical total  &              &     & 1,608 & 1,607 & 1,608 \\
+2026 later period & 1,488--1,489 & 230 & 152   & 152   & 152   \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Post hoc recurrent sensitivity allowing validation to select the untrained epoch-zero checkpoint (2021, 2023, and 2025 development folds, log-price units). Entries give percentage RMSE gains for the teacher against each reference; intervals and Holm $p$-values apply to the matched direct contrast.}
+\label{tab:zero-recurrent}
+\begin{tabular}{llrrrrrr}
+\toprule
+Market & $q$ & vs.\ Direct (\%) & 95\% CI & $p_{\rm Holm}$ & vs.\ Drift (\%) & vs.\ Persist.\ (\%) \\
+\midrule
+Copper & 1  & $+0.02$  & $[-0.32,\,0.38]$   & 1.0000 & $-0.33$  & $-0.34$  \\
+       & 5  & $+0.36$  & $[-0.98,\,1.79]$   & 1.0000 & $-1.28$  & $-1.34$  \\
+       & 22 & $+3.03$  & $[-1.96,\,8.46]$   & 0.6652 & $-1.85$  & $-2.72$  \\
+\addlinespace[2pt]
+WTI    & 1  & $+1.33$  & $[0.56,\,2.37]$    & 0.0210 & $-1.29$  & $-1.39$  \\
+       & 5  & $+5.21$  & $[2.03,\,8.62]$    & 0.0359 & $-6.19$  & $-6.79$  \\
+       & 22 & $+22.43$ & $[13.47,\,30.06]$  & 0.0013 & $-11.26$ & $-15.66$ \\
+\addlinespace[2pt]
+Gold   & 1  & $+0.68$  & $[0.07,\,1.43]$    & 0.1663 & $-0.06$  & $+0.13$  \\
+       & 5  & $+3.24$  & $[0.75,\,6.28]$    & 0.0941 & $+0.51$  & $+1.48$  \\
+       & 22 & $+2.61$  & $[-0.58,\,6.36]$   & 0.5060 & $+0.03$  & $+4.33$  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{One-session forecast errors following scheduled FOMC statements (49 eligible events per market) versus matched non-event dates in the same calendar year, month, and weekday (167 control dates for copper/gold, 166 for WTI). Excess MSE change is measured as a percentage of matched persistence MSE; negative values indicate smaller excess error over persistence after statements.}
+\label{tab:calendar-errors}
+\begin{tabular}{lrrrr}
+\toprule
+ & Post-statement & Matched controls & \multicolumn{2}{c}{Change in excess MSE (\%)} \\
+\cmidrule(lr){4-5}
+Market & Teacher / Persist. & Teacher / Persist. & Teacher & Direct \\
+\midrule
+Copper & 0.0473 / 0.0476 & 0.0521 / 0.0519 & $-2.28$  & $+0.09$  \\
+WTI    & 1.631 / 1.625   & 1.281 / 1.209   & $-11.03$ & $-10.96$ \\
+Gold   & 21.80 / 22.00   & 19.70 / 18.54   & $-15.38$ & $-16.12$ \\
+\bottomrule
+\end{tabular}
+\end{table}

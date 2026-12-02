@@ -1,0 +1,220 @@
+{
+  "method": "Independent execution from a standalone copy of the supplement, using its public data and core/auxiliary/long-recurrent dated predictions. The rescore stage runs all inference, drift and ablation scores; the figures stage regenerates tables and plots. Distributed per-seed forecast and fit records are checked for archival identity, with separate refit checks documented by each study. LaTeX numerical tables regenerated with the higher-resolution statistics last.",
+  "study_files": [
+    {
+      "path": "studies/aux/aux_comparisons.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "888b1cf5ca0109b7ec678331a0fdc84dd5c9e60f427bfd546bff3f3e54c5b804"
+    },
+    {
+      "path": "studies/aux/aux_fits_copper.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "cfc6899dcef3b3cabafbde41bbb0b9b8fcbb6110699cc51169d369322a3cc60e"
+    },
+    {
+      "path": "studies/aux/aux_fits_gold.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "2eead7f41eb8abeeed8a80c61dd326a85c9a4686acd3371ef9558053f8f4078c"
+    },
+    {
+      "path": "studies/aux/aux_fits_wti.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "ee1ea1749d017f33aa5a92f37f354e1d2ebaaccb970e5937ab99aed5a057a701"
+    },
+    {
+      "path": "studies/aux/aux_predictions_copper.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "4a209b4fc5d9eeefe141a969237ef6f1c851afbb2d45df91b66458a31803e5a8"
+    },
+    {
+      "path": "studies/aux/aux_predictions_gold.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "255c76a01a89bd72134ca70df9248bf977328627c8380c8eb736cdddae6b2a3e"
+    },
+    {
+      "path": "studies/aux/aux_predictions_wti.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "ebe2be248f80b7ac07996f71ecbfb056aecced5aaf641618a3b4456a0f965166"
+    },
+    {
+      "path": "studies/aux/aux_reproduction_check.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "1f2cfe270b43e62f517adf19ba2b2bdb2b385cfcb1c8a2bc6b4c62b86bdf91c0"
+    },
+    {
+      "path": "studies/code/code_comparisons.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "9476ee186cb1e453b731d828d712ff296bf9ad89b2e3e0f5556af320e62606f8"
+    },
+    {
+      "path": "studies/code/code_decomposition.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "d1bf9fd043be30e91cca1b73c4871a9be6181473161cfb6c6ff8a48325863646"
+    },
+    {
+      "path": "studies/code/code_fits.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "3b6ef4ac5592e04849d524bab7eb04153c7f423e23043b4c55816ceae24fefd3"
+    },
+    {
+      "path": "studies/code/code_predictions.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "a62b010ff53fae4037a4ac82e06cd77fadcce5e293a22abcdd1e882380118cdb"
+    },
+    {
+      "path": "studies/code/code_table.tex",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "6ad9b07f7f741fb0621d36616eb1c3e7b09109f31e55d42b12cc50715304c491"
+    },
+    {
+      "path": "studies/drift/drift_budget_gold_components.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "0c5dbb6631ab17996795bb7d888c7bae19656b2fe7566d4c2c220de6fde786be"
+    },
+    {
+      "path": "studies/drift/drift_decomposition.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "0e4e03556cbdf3bed177e359aa635e8a75c37d1f001ab7c0d60e474a85c0e5e6"
+    },
+    {
+      "path": "studies/drift/drift_fold_metrics.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "2bd30497fa74adf466eecb7fade9b4e035886e406c54894bddc8f636cd09a5aa"
+    },
+    {
+      "path": "studies/drift/drift_metrics.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "2d120c102794bbd78d2bac2b37c2224feec8942b460f6ccf150647c9bf22b45a"
+    },
+    {
+      "path": "studies/drift/drift_parameters.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "f256fb8b8a34e5169854fb3d8abcfd184d357afdedd39fbd7ff4df3918cbf769"
+    },
+    {
+      "path": "studies/drift/drift_predictions.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "07babdf601d8f341156cb1ab562841e5cf7f0b4e498d66cda6090d20346d2e6f"
+    },
+    {
+      "path": "studies/drift/drift_tests.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "fb33e1d70fe088fe971eb716fa1f521b5a8c08ec57efebcb48f04c2182cb1644"
+    },
+    {
+      "path": "studies/inference/gold_conditional_distribution.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "ad95a6512c34ab800703ee5ef52ad4a72f37f01b8c9fe398d4044d803971b738"
+    },
+    {
+      "path": "studies/inference/inference_audit.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "e81b899636fac308ef88a34cdb2d556593ccd6c0404bc66e2c4fd0e221bd8621"
+    },
+    {
+      "path": "studies/inference/inference_replay.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "adbb937d660d4b579abf038cf097a8ea48c08abf786e12b9aac0049d4ba12857"
+    },
+    {
+      "path": "studies/wide/all_curves.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "31d8a1318ac431524137d69049621039c0213619a9f4f8ccbfd0dd16f2f922c9"
+    },
+    {
+      "path": "studies/wide/all_fit_diagnostics.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "c049c94e88f127a7e83018a89fb43cf1298ae009199828225df5e97ac6edb213"
+    },
+    {
+      "path": "studies/wide/all_forecasts.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "47047cd1c9ea871f6eb1bbad0bc9a106fa83383e7f832e11dbf6361500bb1e55"
+    },
+    {
+      "path": "studies/wide/dispersion.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "a66b5641d84c029e7378cf0955d19a978c92bcf11c651a82c6a7a247f0be8109"
+    },
+    {
+      "path": "studies/wide/drift_decomposition.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "34fb2258f5e520af7bb0e4977486302cee529427d08c9123ed79580bb0844f91"
+    },
+    {
+      "path": "studies/wide/drift_decomposition_by_fold.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "aa6d4c14938022477fac487ccf54b717c8ecdbb14ad9f17c36fcd251f1595cfa"
+    },
+    {
+      "path": "studies/wide/epochzero/decisions.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "e060aa42f8796aa8573e30533199c911c71aec85ca6544659c8863e78991f526"
+    },
+    {
+      "path": "studies/wide/epochzero/epochzero_table.tex",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "ccb457127b490db4fef64a08daca7d7960908a0d8bd366c59a158b7ad477eb2a"
+    },
+    {
+      "path": "studies/wide/epochzero/forecasts.csv.gz",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "4c7050c04fb7b1e149444fb4e4b24732d94e8beea5877263f3fd34104a06d0e7"
+    },
+    {
+      "path": "studies/wide/epochzero/initial_replay.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "0bd76ca8381a58dc66a186b92af56a504a5efb97b445a4b1edda192befbe1a1b"
+    },
+    {
+      "path": "studies/wide/epochzero/paired.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "c2c242d4afe946b87a6f4e23177dc61e0842b32158b6e47baa4e49b96cb2a17c"
+    },
+    {
+      "path": "studies/wide/epochzero/pooled.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "11e35b9b1dde907b44f5a93157701b1411c70dfef31a01bed0383fc534f77c62"
+    },
+    {
+      "path": "studies/wide/fold_rmse.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "a066adfa68e17bd85da3b19c7a1b5e152226b00cb1059b6f46902a19fb5f885b"
+    },
+    {
+      "path": "studies/wide/paired_comparisons.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "df4073eb59f523e3860057f0713b2722e5bf6957964d319e7d965cd6df629bd2"
+    },
+    {
+      "path": "studies/wide/pooled_metrics.csv",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "2569a970f6aebbc4f3af6ce8472cd9d81a83e542025ade1e358b82d9a5279eb1"
+    },
+    {
+      "path": "studies/wide/wide_table.tex",
+      "check": "byte-identical after decompression",
+      "sha256_uncompressed": "fe24d022a4ef7f37ea43e1647dc54a219d19ba50dcd2e5d636c19f8872748681"
+    }
+  ],
+  "regenerated_paper_assets": [
+    "all_errors.tex",
+    "aux_table.tex",
+    "code_and_supervision.pdf",
+    "code_table.tex",
+    "drift_budget_gold.pdf",
+    "epochzero_table.tex",
+    "factor_identity.pdf",
+    "factors_inventory.pdf",
+    "forecast_benchmarks.tex",
+    "forecast_historical.tex",
+    "forecast_later.tex",
+    "forecast_years.pdf",
+    "hindsight_and_forecast.pdf",
+    "inference_sensitivity.pdf",
+    "market_history.pdf",
+    "origin_example.pdf",
+    "wide_curves.pdf",
+    "wide_table.tex"
+  ]
+}

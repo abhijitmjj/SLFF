@@ -1,0 +1,9 @@
+{
+  "check": "Byte-for-byte equality of manuscript assets and independent regeneration from distributed scores.",
+  "sha256": {
+    "external_benchmarks.pdf": "42c7ed990789b87a68cc60f7068bf41d1b0eaddcfbd696656ff1909d1f9bbcf5",
+    "external_benchmarks_table.tex": "6a1b9087bee9610689e3292268ae4dd0874ef9d4761c34aef5efc4f295674897",
+    "architecture_results.pdf": "1bd7c64ac08b5dc8026c05d5e947dea7dd7f06ba56e12011b8af0d2df7e6fd5f",
+    "contract_targets.pdf": "a4c1fa5cdd4e4e4af64c81c2fd455f6ee3a1b21e62d7547b10b2464abe1eb55d"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "quote_markets": 17,
+  "active_target_rows": 35579,
+  "fixed_target_rows": 34300,
+  "aggregate_scores_checked": 24,
+  "largest_absolute_difference_percentage_points": 1.7763568394002505e-15,
+  "all_targets_traced_to_role_ordered_contract_quote": true,
+  "all_path_switch_flags_reproduced": true
+}

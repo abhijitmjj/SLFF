@@ -1,0 +1,12 @@
+{
+  "independent_weight_selections": 756,
+  "checked_origins_and_horizons": 57825,
+  "intervals_and_centered_p_values": 12,
+  "resamples_per_block_length": 9999,
+  "block_lengths": [
+    22,
+    44,
+    66
+  ],
+  "max_interval_endpoint_difference_percentage_points": 1.3322676295501878e-14
+}

@@ -1,0 +1,17 @@
+{
+  "matching_assertions": "Every target date equals its observed local issue index plus the specified horizon. All 5,472 issue/target prices match the packaged local price series and both supervised comparators.",
+  "rerun": "Two independent same-configuration CPU inference processes returned identical numbers for all 5,472 point forecasts.",
+  "interval_crosscheck": "Standard shared study scorer agrees with the independent origin-resampling routine within 1e-12 on the aggregate Bolt/persistence 95% interval and point estimate.",
+  "dates": [
+    "2026-02-17",
+    "2026-09-23"
+  ],
+  "target_dates": [
+    "2026-02-18",
+    "2026-10-23"
+  ],
+  "markets": 12,
+  "origins": 152,
+  "rows": 5472,
+  "wins_in_36_cells_vs_persistence": 2
+}

@@ -1,0 +1,13 @@
+{
+  "first_date": "2007-01-02",
+  "last_date": "2025-12-31",
+  "released_past_labels": 168819,
+  "n_dated_forecasts": 57825,
+  "mode": "history",
+  "first_forecast": "2013-01-02",
+  "last_forecast": "2025-11-28",
+  "last_target": "2025-12-31",
+  "protected_outcomes_read": false,
+  "dates_sorted": true,
+  "update_convention": "Targets are first released at next union-calendar observation. Cross-market features carry the latest observation through yesterday."
+}

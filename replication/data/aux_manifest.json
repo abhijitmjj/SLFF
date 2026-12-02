@@ -1,0 +1,43 @@
+{
+  "DGS2": {
+    "observations": 5725,
+    "first_observation": "2004-01-02",
+    "last_observation": "2026-11-19",
+    "fixed_availability_lag_calendar_days": 7,
+    "sha256": "51c8fab90211010552e1789b86a5bd7f3ac3e601205584cc2a284df7ee538e86",
+    "origin": "https://fred.stlouisfed.org/data/DGS2"
+  },
+  "DGS10": {
+    "observations": 5725,
+    "first_observation": "2004-01-02",
+    "last_observation": "2026-11-19",
+    "fixed_availability_lag_calendar_days": 7,
+    "sha256": "2d1d4bcd47e36efd3a8deca7583c3a2a3c5ba753b038a490f6a7179d5dacbaf5",
+    "origin": "https://fred.stlouisfed.org/data/DGS10"
+  },
+  "DEXUSEU": {
+    "observations": 5732,
+    "first_observation": "2004-01-02",
+    "last_observation": "2026-11-13",
+    "fixed_availability_lag_calendar_days": 10,
+    "sha256": "8f072773b8b2c25eac5b0fd64ef15c0e42f4e6185fd00e1709a4108c0b3a3d7c",
+    "origin": "https://fred.stlouisfed.org/data/DEXUSEU"
+  },
+  "construction": {
+    "extract_as_of": "2026-11-21",
+    "vintage_warning": "Latest-vintage historical observations; a fixed lag controls scheduled publication but cannot remove subsequent corrections.",
+    "H15_release": "https://www.federalreserve.gov/releases/h15/about.htm",
+    "H10_release": "https://www.federalreserve.gov/releases/h10/",
+    "H10_2006_2009_daily": "https://www.federalreserve.gov/releases/h10/20060522/",
+    "calendar": "Daily including weekends, inclusive cutoff, never backward-fill. Each feature is conditional only on observation dates no later than the forecast date minus its stated lag.",
+    "transforms": [
+      "DGS2_change_7d_pp",
+      "DGS10_change_7d_pp",
+      "USD_per_EUR_return_7d_log",
+      "DGS10_minus_DGS2_pp"
+    ],
+    "change_units": "Percentage points for rate changes, log USD per EUR for FX (a positive number means dollar depreciation), percentage points for yield curve slope.",
+    "source_date_ledger": "aux_asof_origins.csv (columns record last eligible nonmissing observation date for current endpoint; subtract seven calendar days for earlier endpoints).",
+    "asof_sha256": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+  }
+}

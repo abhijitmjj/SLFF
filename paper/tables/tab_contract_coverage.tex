@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Contract-identified coverage and switch frequency across the 17 retained \texttt{pysystemtrade} markets (2021--2023 test years). A switched window contains at least one change in the archive's active \texttt{PRICE\_CONTRACT} identifier between origin and horizon. All 1,279 missing fixed-contract endpoint marks occur inside switch windows; outcomes are identical on all 27,565 unchanged-contract windows.}
+\label{tab:contract-coverage}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrr}
+\toprule
+Horizon & Active-quote & Switched & Switch & Fixed-contract \\
+(sessions) & windows & windows & share (\%) & marks present \\
+\midrule
+1  & 12,280 & 332   & 2.7  & 12,262 \\
+5  & 12,077 & 1,635 & 13.5 & 11,966 \\
+22 & 11,222 & 6,047 & 53.9 & 10,072 \\
+\midrule
+All & 35,579 & 8,014 & 22.5 & 34,300 \\
+\bottomrule
+\end{tabular}
+\end{table}

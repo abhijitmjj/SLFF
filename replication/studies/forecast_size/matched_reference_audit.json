@@ -1,0 +1,15 @@
+{
+  "protected_gain_pool_vs_persistence_pct": -0.1915514380803004,
+  "protected_gain_pool_vs_teacher_pct": 8.323472598428294,
+  "protected_teacher_rmse_over_persistence_ratio": 1.092881179925262,
+  "compact_validation_blend_teacher_vs_direct": {
+    "gain_pct": -0.00424085382204,
+    "ci_low_pct": -0.090437133261954,
+    "ci_high_pct": 0.0790840756151216
+  },
+  "wide_raw_teacher_vs_direct": {
+    "gain_pct": -0.3611573276749401,
+    "ci_low_pct": -0.756525993365968,
+    "ci_high_pct": 0.0529014093878579
+  }
+}

@@ -1,0 +1,63 @@
+\section{Recurrent Calibration Controls and External Transfer Across Twelve Markets}
+\label{sec:transfer}
+
+\subsection{Longer-Trained Recurrent Models and the WTI Amplitude Mechanism}
+Do the compact negative findings stem from linear decoding or short training budgets? We first note two secondary compact-budget recurrent checks: a 16-unit dual-LSTM pair (7 folds, seed 11) yields no Holm-significant teacher gain and increases 5-session gold RMSE by 2.70\% ($p_{\rm Holm}=0.0414$); a short 4-epoch 128-unit dual-LSTM pair with zero-initialized residual head (2021/2023/2025, seed 11) produces teacher--direct differences under 0.05\% in every cell (Appendix~\ref{app:tables}).
+
+We therefore analyze the longer-trained, three-seed, 421,075-parameter dual-LSTM pair with nonzero Xavier output initialization and 12--36 epochs of training across 2021, 2023, and 2025 (54 fits total). Training loss decreases in all 54 fits, and deployed validation loss improves over initialization in 18/27 direct fits and 17/27 teacher fits, with validation typically selecting epoch 2 despite 12--24 completed epochs (Figure~\ref{fig:wide-curves}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.76\linewidth]{wide_curves.pdf}
+\caption{Optimization dynamics in the longer-trained 128-unit recurrent pair (medians and interquartile bands across 27 market--year--seed fits per arm, scaled by initialization MSE). Validation evaluates issued forecasts; overfitting begins early in both training arms.}
+\label{fig:wide-curves}
+\end{figure}
+
+On raw test log-price RMSE, the recurrent teacher beats matched direct training in all nine development cells (Table~\ref{tab:long-recurrent}). The headline result is 22-session WTI, where the teacher achieves a +22.22\% gain over direct training (95\% interval $[13.33, 29.80]\%$; +1.34\% and +5.22\% at 1 and 5 sessions, all passing nine-cell Holm adjustment). Allowing validation to select the untrained epoch-zero checkpoint leaves the WTI 22-session gap intact at +22.43\% ($[13.47, 30.06]\%$; Table~\ref{tab:zero-recurrent} in Appendix~\ref{app:tables}). Crucially, however, direct log-RMSE is 0.12750 and teacher log-RMSE is 0.09917 against 0.08516 for persistence: \emph{direct training is 49.72\% worse than persistence, and even the teacher remains 16.45\% worse than persistence}. In 22-session gold, the teacher beats persistence by +4.41\%, yet beats training-period drift by only +0.12\% ($[-2.32, 2.44]\%$), showing that the persistence margin reflects gold's secular trend rather than dynamic timing.
+
+\input{tables/tab_long_recurrent}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{wide_forecast_size.pdf}
+\caption{Uncalibrated forecast amplitude in the 128-unit recurrent pair. \textbf{A:} Ratio of RMS forecast log change to RMS realized log change for 22-session WTI by fold and pooled. \textbf{B:} Geometric mean teacher-to-direct forecast RMS ratios across the twelve transfer markets (native price changes); grey points show individual markets and diamonds show cross-market geometric means.}
+\label{fig:wide-size}
+\end{figure}
+
+Inspecting forecast amplitudes explains the WTI anomaly (Figure~\ref{fig:wide-size}A). In 2021, both arms issue tiny changes ($\approx 8\%$ of realized RMS) and essentially tie. In 2023, direct forecasts blow up to \textbf{168\%} of realized RMS versus 79\% for the teacher (where teacher RMSE is 35.60\% lower); in 2025, sizes are 143\% versus 102\% (9.01\% teacher gain). Pooled over all three years, RMS forecast size is 119\% of realized volatility for direct versus 66\% for the teacher (with teacher--direct forecast correlation 0.62).
+
+To separate amplitude regularization from genuine directional skill, we apply two post hoc validation-only controls to the exact same archived checkpoints: (i) \emph{validation shrinkage}, scaling each arm's test predictions by $w = \min(1, \max(0, \sum y f / \sum f^2))$ estimated on the preceding validation year (shared across seeds); and (ii) \emph{amplitude matching}, scaling only the direct forecast by $\min(1, \operatorname{RMS}_{\rm val}(f_{\rm teacher})/\operatorname{RMS}_{\rm val}(f_{\rm direct}))$ without using validation targets. At 22 sessions in WTI (Figure~\ref{fig:recurrent-shrinkage}A), the raw +22.22\% gap drops to +4.58\% ($[-3.00, 11.18]\%$) against validation-calibrated direct and flips to \textbf{$-4.71\%$} ($[-11.53, 1.14]\%$) against size-matched direct. Calibrating \emph{both} arms still favors the teacher by +8.30\% ($[2.34, 14.01]\%$), though calibrated teacher error remains 11.91\% above persistence. Excessive direct-model forecast amplitude therefore explains most---though not all---of the raw WTI gap.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{recurrent_shrinkage.pdf}
+\caption{Recurrent teacher gain under forecast-size and validation-shrinkage controls (9,999 paired 22-session circular-block draws; positive favors the teacher). \textbf{A:} Pooled 22-session WTI log-change losses. \textbf{B:} Equal-weight geometric aggregate over 108 market--year--horizon cells across the twelve external transfer markets (native price changes).}
+\label{fig:recurrent-shrinkage}
+\end{figure}
+
+\subsection{External Transfer Across Twelve Additional Commodity Markets}
+To test whether any development-market effect generalizes beyond copper, WTI, and gold, we locked the training rules, universe (all 12 remaining markets in the 15-market archive), horizons, and decision criteria in \texttt{breadth/PROTOCOL.md} prior to fitting. The compact study comprises 756 fits (3 rules $\times$ 3 seeds $\times$ 7 odd years $\times$ 12 markets; 57,825 market--origin--horizon cells before seed duplication), and the recurrent transfer study adds 216 fits across 2021, 2023, and 2025.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{external_benchmarks.pdf}
+\caption{Compact teacher performance across the twelve transfer markets (756 fits, 2013--2025). \textbf{Left:} Equal-cell geometric RMSE gains under \eqref{eq:basket-agg} against matched direct training, the validation-selected simple rule, training drift, and persistence. \textbf{Right:} Per-market gains relative to the validation-selected simple rule. Bars indicate pointwise 95\% synchronized 22-session block intervals.}
+\label{fig:external-benchmarks}
+\end{figure}
+
+\paragraph{Compact transfer results (Figure~\ref{fig:external-benchmarks}).}
+Against matched direct training, the compact teacher lowers equal-cell geometric mean RMSE by a modest +0.25\% (95\% synchronized block interval $[0.12, 0.38]\%$). Against every simple benchmark, however, it fails decisively: excess RMSE is \textbf{+6.16\%} ($[5.23, 7.24]\%$) above persistence, +5.68\% ($[4.76, 6.79]\%$) above training drift, and +5.50\% ($[4.56, 6.69]\%$) above the validation-selected simple menu (which itself trails persistence by 0.62\%). The teacher beats the selected simple rule in only 28 of 252 market--year--horizon cells and trails in every market aggregate, every year aggregate, and every horizon (+3.02\%, +4.46\%, and +9.12\% excess at $q=1, 5, 22$). Leave-one-market-out excesses remain tightly clustered in 5.36--5.65\%, and 44- or 66-session blocks leave intervals near 4.5--6.7\%. Applying Proposition~\ref{prop:mse-decomp} to the correction $C = f - b$ normalized by simple-benchmark MSE shows that squared corrections cost an average \textbf{17.76\%} of benchmark MSE, while their covariance with realized residuals recovers only \textbf{5.18\%} (positive in 167/252 cells, but offsetting $\overline{C^2}$ in only 28).
+
+Allowing validation to shrink each compact forecast $f$ toward its selected simple rule $b$ via $b + w(f - b)$ over $w \in \{0, 0.1, 0.25, 0.5, 0.75, 1\}$ sets the teacher's weight to zero in \textbf{139 of 252} cells. The blended teacher still trails the selected rule by 0.18\% ($[-0.10, 0.52]\%$), and its advantage over the identically blended direct model collapses completely to \textbf{$-0.004\%$} ($[-0.090, 0.079]\%$).
+
+\paragraph{Recurrent transfer results (Figure~\ref{fig:wide-size}B and Figure~\ref{fig:recurrent-shrinkage}B).}
+Across the 216 recurrent transfer fits (converted to native changes via $P_t[\exp(\hat{r}_{t,q})-1]$), the raw teacher \emph{trails} direct training by $-0.36\%$ ($[-0.75, 0.06]\%$) and incurs +3.39\% excess error over persistence (+2.73\% over the selected simple rule; +3.00\% in log units). Teacher forecast amplitude is smaller than direct in only 46 of 108 cells (geometric mean ratio 0.976; Figure~\ref{fig:wide-size}B), confirming that WTI's dramatic amplitude shrinkage is atypical. Applying the identical validation calibration controls yields teacher gains of $-0.61\%$ ($[-0.99, -0.22]\%$) vs.\ size-matched direct, $-1.51\%$ ($[-1.96, -1.08]\%$) vs.\ calibrated direct, and \textbf{$-0.31\%$} ($[-0.57, -0.05]\%$) when both arms are calibrated (where calibrated teacher and direct remain 2.16\% and 1.85\% above persistence, with validation slopes zeroed in 19/108 and 26/108 cells). Thus neither the raw nor the calibrated WTI recurrent advantage transfers to the broader twelve-market basket.
+
+\subsection{Protected 2026 Redesign and Frozen Foundation-Model Benchmark}
+To check whether a teacher-free, strongly regularized architecture anchored at persistence closes the gap to persistence on previously withheld 2026 outcomes across the twelve external markets (152 origins per market, 5,472 forecasts total), we conducted a SHA-256-locked historical champion selection between two zero-anchored candidates: a pooled cross-market OHLCV correction (choosing ridge or shallow HistGBM with analytical validation shrinkage) and a delay-aware online ridge model. On 2013--2025 history, the pooled model achieved +0.149\% excess error over persistence versus +0.224\% for the online model and was locked as the selected candidate before computing 2026 test errors.
+
+On the 5,472 protected 2026 forecasts, the pooled model beats the refitted compact teacher by +8.32\% (the compact teacher trails persistence by +9.29\% on the same dates), yet still incurs \textbf{+0.19\%} excess RMSE over persistence (95\% interval $[0.009, 0.331]\%$) and +0.55\% over training drift ($[0.18, 0.87]\%$). Validation selected exact persistence in 15 of 36 market--horizon cells (2,280 forecasts), and the pooled model's RMS correction was just 1.39\% of realized RMS.
+
+Finally, on the exact same 5,472 outcomes, we scored a frozen public time-series foundation model---\texttt{Chronos-Bolt-Tiny} (8,652,672 parameters, 28 November 2024 checkpoint, strictly predating 2026 targets) \citep{ansari2024chronos,amazon2024chronosbolt}---using 512 prior closes and its native 0.5-quantile prediction without local retraining. \texttt{Chronos-Bolt-Tiny} trails persistence by \textbf{+8.22\%} ($[6.33, 10.38]\%$; excesses of 10.59\%, 7.77\%, and 6.33\% at $q = 1, 5, 22$), beats persistence in only 2 of 36 cells, ties the compact teacher (+0.98\%, $[-3.42, 5.22]\%$), and trails the attenuated pooled model by +8.01\% ($[6.13, 10.24]\%$). While this single zero-shot checkpoint uses a different univariate context and quantile loss than our fitted networks, it underscores how demanding the persistence benchmark remains even for modern pretrained forecasters on daily commodity futures.
+
+Applying Hansen's Model Confidence Set and Clark--West nested tests to the 152-date protected 2026 twelve-market panel (Table~\ref{tab:mcs-protected} in Appendix~\ref{app:econometrics}) crystallizes this separation: \texttt{drift\_train} (normalized MSE 0.9933, MCS $p=1.000$), \texttt{persistence} (1.0000, $p=0.2894$), \texttt{pooled} (1.0040, $p=0.2894$), and \texttt{simple\_selected} (1.0121, $p=0.2894$) form both $\widehat{\mathcal{M}}_{90\%}$ and $\widehat{\mathcal{M}}_{95\%}$, whereas the compact teacher (1.2358), compact direct (1.2542), and \texttt{Chronos-Bolt-Tiny} (1.1797) are all eliminated at $p=0.0070$. Under Clark--West against nested persistence, only \texttt{drift\_train} is significant ($\text{CW}=+2.50, p=0.0063$); the compact teacher ($p=0.374$), pooled redesign ($p=0.954$), and \texttt{Chronos-Bolt-Tiny} ($p=0.986$) all fail. Likewise, 3-seed ensembling reduces twelve-market compact teacher excess error over persistence only from $+6.16\%$ to $+4.62\%$ (and wide recurrent excess from $+3.39\%$ to $+2.56\%$), leaving every qualitative conclusion unchanged.

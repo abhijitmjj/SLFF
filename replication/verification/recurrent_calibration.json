@@ -1,0 +1,22 @@
+[
+  {
+    "panel": "development",
+    "validation_coefficients": 81,
+    "gains_and_intervals": 108,
+    "largest_gain_or_interval_difference_pct": 1.1850243009092765e-13,
+    "largest_weight_difference": 3.3306690738754696e-16,
+    "test_rows": 18594,
+    "validation_rows": 18594,
+    "paired_block_draws": 9999
+  },
+  {
+    "panel": "transfer",
+    "validation_coefficients": 324,
+    "gains_and_intervals": 12,
+    "largest_gain_or_interval_difference_pct": 9.18709552877317e-14,
+    "largest_weight_difference": 7.771561172376096e-16,
+    "test_rows": 74322,
+    "validation_rows": 74520,
+    "paired_block_draws": 9999
+  }
+]

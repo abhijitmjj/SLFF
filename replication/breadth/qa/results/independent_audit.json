@@ -1,0 +1,24 @@
+{
+  "markets": 12,
+  "groups": 252,
+  "cells_by_market": {
+    "brent": 21,
+    "cocoa": 21,
+    "coffee": 21,
+    "corn": 21,
+    "gasoline": 21,
+    "heating_oil": 21,
+    "live_cattle": 21,
+    "natural_gas": 21,
+    "silver": 21,
+    "soybeans": 21,
+    "sugar": 21,
+    "wheat": 21
+  },
+  "calibrated_fits": 756,
+  "checked_train_val_test_horizon_rows": 476076,
+  "checked_neural_test_seed_horizon_rows": 173475,
+  "checked_validation_selected_rules": 252,
+  "aggregate_comparisons_matched": 15,
+  "largest_aggregate_deviation_percentage_points": 7.993605777301127e-15
+}

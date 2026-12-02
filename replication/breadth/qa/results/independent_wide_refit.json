@@ -1,0 +1,13 @@
+{
+  "asset": "silver",
+  "fold": 2021,
+  "seed": 11,
+  "origins": 230,
+  "curves_reproduced": 2,
+  "native_prediction_max_abs_difference": {
+    "direct": 2.220446049250313e-16,
+    "slff": 2.220446049250313e-16
+  },
+  "train_count": 1485,
+  "validation_count": 231
+}

@@ -1,0 +1,28 @@
+{
+  "market": "wheat",
+  "fold": 2019,
+  "seed": 29,
+  "origins": 230,
+  "horizons": [
+    1,
+    5,
+    22
+  ],
+  "training_origins": 1485,
+  "validation_origins": 229,
+  "features": 10,
+  "max_forecast_residual_native_units": {
+    "slff": 3.552713678800501e-15,
+    "direct": 7.105427357601002e-15,
+    "aux1": 3.552713678800501e-15
+  },
+  "perturbation_cutoff": "2019-06-30",
+  "perturbed_future_price_factor": 1.07,
+  "unchanged_prior_feature_windows": 3023,
+  "tested_unperturbed_training_features": true,
+  "release_lag_minimum_days": {
+    "DGS2": 7,
+    "DGS10": 7,
+    "DEXUSEU": 10
+  }
+}

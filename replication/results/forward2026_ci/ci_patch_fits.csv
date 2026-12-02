@@ -1,0 +1,4 @@
+year,asset,shared_training_channels,asset_train_n,asset_validation_n,asset_test_n,epochs_run,selected_epoch,shared_validation_mse,parameters
+2026,copper,3,1489,230,182,11,8,1.526209831237793,3091
+2026,wti,3,1488,230,182,11,8,1.526209831237793,3091
+2026,gold,3,1489,230,182,11,8,1.526209831237793,3091

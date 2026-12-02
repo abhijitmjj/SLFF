@@ -1,0 +1,13 @@
+{
+  "first_date": "2007-01-02",
+  "last_date": "2026-10-23",
+  "released_past_labels": 176163,
+  "n_dated_forecasts": 5472,
+  "mode": "protected",
+  "first_forecast": "2026-02-17",
+  "last_forecast": "2026-09-23",
+  "last_target": "2026-10-23",
+  "protected_outcomes_read": true,
+  "dates_sorted": true,
+  "update_convention": "Targets are first released at next union-calendar observation. Cross-market features carry the latest observation through yesterday."
+}

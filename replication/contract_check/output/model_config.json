@@ -1,0 +1,409 @@
+{
+  "command": [
+    "src/run_all.py",
+    "--prices",
+    "contract_check/prices.csv",
+    "--features",
+    "data/aux_asof.csv",
+    "--out",
+    "contract_check/output",
+    "--years",
+    "2013",
+    "2015",
+    "2017",
+    "2019",
+    "2021",
+    "2023",
+    "--models",
+    "slff",
+    "direct_sparse",
+    "persistence",
+    "--seeds",
+    "11",
+    "--jobs",
+    "2"
+  ],
+  "assets": {
+    "copper": {
+      "prices": "contract_check/prices.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11
+      ],
+      "assets": [
+        "copper"
+      ],
+      "models": [
+        "slff",
+        "direct_sparse",
+        "persistence"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "contract_check/prices.csv": "c05d19211814cdbe312fb543d9c1131a0ffe30dfa08fca546e41f5284b881343",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "copper-2013": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "copper-2015": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "copper-2017": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "copper-2019": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "copper-2021": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "copper-2023": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_gold",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    },
+    "gold": {
+      "prices": "contract_check/prices.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11
+      ],
+      "assets": [
+        "gold"
+      ],
+      "models": [
+        "slff",
+        "direct_sparse",
+        "persistence"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "contract_check/prices.csv": "c05d19211814cdbe312fb543d9c1131a0ffe30dfa08fca546e41f5284b881343",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "gold-2013": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "gold-2015": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "gold-2017": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "gold-2019": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "gold-2021": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "gold-2023": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_winter_wti",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    },
+    "winter_wti": {
+      "prices": "contract_check/prices.csv",
+      "features": "data/aux_asof.csv",
+      "years": [
+        2013,
+        2015,
+        2017,
+        2019,
+        2021,
+        2023
+      ],
+      "horizons": [
+        1,
+        5,
+        22
+      ],
+      "seeds": [
+        11
+      ],
+      "assets": [
+        "winter_wti"
+      ],
+      "models": [
+        "slff",
+        "direct_sparse",
+        "persistence"
+      ],
+      "window": 60,
+      "patch": 5,
+      "vol_window": 20,
+      "latent": 16,
+      "width": 16,
+      "steps": 10,
+      "epochs": 12,
+      "patience": 3,
+      "batch": 256,
+      "train_years": 6,
+      "min_train": 250,
+      "min_val": 32,
+      "min_test": 32,
+      "threads": 1,
+      "lam": 0.04,
+      "mu": 0.1,
+      "beta": 1.0,
+      "encoder_l1": 0.005,
+      "lr": 0.002,
+      "torch": "2.10.0",
+      "numpy": "2.2.6",
+      "input_sha256": {
+        "contract_check/prices.csv": "c05d19211814cdbe312fb543d9c1131a0ffe30dfa08fca546e41f5284b881343",
+        "data/aux_asof.csv": "d6760e50bdebc6a080b21c7faae4a2577de88fe75ba4fb5e7202657cebe11c02"
+      },
+      "feature_names": {
+        "winter_wti-2013": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "winter_wti-2015": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "winter_wti-2017": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "winter_wti-2019": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "winter_wti-2021": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ],
+        "winter_wti-2023": [
+          "own_shock",
+          "own_short_move",
+          "own_long_move",
+          "own_vol_ratio",
+          "lagged_copper",
+          "lagged_gold",
+          "aux_dgs2_change_7d_pp",
+          "aux_dgs10_change_7d_pp",
+          "aux_usd_per_eur_return_7d_log",
+          "aux_dgs10_minus_dgs2_pp"
+        ]
+      }
+    }
+  }
+}

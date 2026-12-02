@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+\centering
+\small
+\caption{Sensitivity of the historical development-market ranking to the choice of benchmark architecture (nine market--horizon cells, 2013--2025). A win denotes lower pooled native-unit RMSE for the compact teacher. Adjusted counts apply nine-cell Holm correction at $p<0.05$ within each comparator family. Note the complete reversal between joint-channel patch attention (9/9 wins) and channel-independent patches (0/9 wins).}
+\label{tab:benchmarks-reversal}
+\begin{tabular}{lrrrr}
+\toprule
+Reference model & Gain range (\%) & Wins/9 & Adj.\ wins & Adj.\ losses \\
+\midrule
+Persistence & $[-10.58,\,-2.01]$ & 0 & 0 & 5 \\
+Ridge (initial grid) & $[-1.29,\,+3.57]$ & 4 & 0 & 1 \\
+Histogram gradient boosting & $[-8.75,\,+4.59]$ & 2 & 0 & 3 \\
+Joint-channel patch attention & $[+0.29,\,+7.33]$ & 9 & 1 & 0 \\
+Channel-independent patches (PatchTST-style) & $[-8.49,\,-0.04]$ & 0 & 0 & 1 \\
+Matched direct supervision & $[-1.04,\,+0.73]$ & 1 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

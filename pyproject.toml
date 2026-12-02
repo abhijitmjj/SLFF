@@ -1,0 +1,27 @@
+[project]
+name = "slff"
+version = "0.2.0"
+description = "Hindsight Supervision in Commodity Futures Forecasting: audit, econometrics, baseline verification, and SNR transition analysis"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.2.6",
+    "pandas>=2.3.2",
+    "scipy>=1.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+replication = [
+    "joblib>=1.4.0",
+    "scikit-learn>=1.7.0",
+    "threadpoolctl>=3.6.0",
+    "torch>=2.10.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

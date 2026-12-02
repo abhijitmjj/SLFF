@@ -1,0 +1,11 @@
+{
+  "frozen_historical_winner": "pool",
+  "protected_calendars_recreated": 12,
+  "protected_simple_rules_checked": 36,
+  "common_observed_dates": 152,
+  "protected_horizon_origins": 5472,
+  "incumbent_seed_rows": 16416,
+  "champion_exact_no_change_outputs": 2280,
+  "bootstrap_intervals_checked": 18,
+  "percentile_ci_max_difference_percentage_points": 2.1316282072803006e-14
+}

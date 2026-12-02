@@ -1,0 +1,113 @@
+{
+  "protected_rescore": {
+    "count": 6,
+    "identical": true,
+    "sha256_uncompressed": {
+      "protected_cell_errors.csv": "c512e4333e5ba4c5633bbb3cfe28ac120540376d7788efcff7792bdd0d3dfc6b",
+      "protected_comparisons.csv": "e7f9f44d644727f79b96491f2d54e900258ceb7cca7b2f1247f85af6bc59d82a",
+      "protected_correction_size.csv": "67f1660fe0f605b1756007f8ce2e74bc351040930609b9290c58dc92b2217303",
+      "protected_decision.json": "bb886c1a661f368489358468eed3b741827a13accac1d1acbf39975535fd2032",
+      "protected_leave_one_market.csv": "2e5006d5c8ecedb7af4aac3cc8e5373e15b85eeb9296a4d0edc198e6e896b004",
+      "protected_overlap.csv": "67bf8f07f538302b7bdb7aa9e5461f3a5ff16b8b618c85ccbb15d0919f9fec02"
+    }
+  },
+  "curve_refit_and_controls": {
+    "count": 19,
+    "identical": true,
+    "sha256_uncompressed": {
+      "aggregate.csv": "2996cdcd7bd52af356c9458a3b960a00d90a8e21af9e948d2760109871620bcd",
+      "cell_mse.csv": "ca8b0d8400f306352a02cee26e2efc1ad48b6321a6465701d966330d21bc4934",
+      "coefficients.json": "ca885f4100b062e1ef307b780f765efe179f06dfe833de71b7453c805d676208",
+      "common_support_scores.csv": "ba9700f746f97c7a0296970f7c7beb6ee2b7f33b536ad24453c71516e137452e",
+      "coverage.csv": "d997d652340cab662f8bf487f0b8f0ac3e2210adf9cdedf530fed474482df735",
+      "dated.csv.gz": "a17b0bb70c6e2a992d3c09c53637f9f0cbd65a23a5af514543e7d522a0b47220",
+      "dated_roll_controls.csv.gz": "7b4e25121fb7fc26c29a2a0b4b95d8088b7baf4e457947fae22f7e5092f038b0",
+      "rerun_check.json": "806aa937f07af958bb2866b20cb0ceddb3be826bfc2330491c5cb93392541e16",
+      "roll_attribution.csv": "190542db2d9f44db3fd242d469cf60e4c504e2dbc1a073314ac0de9f5a45a9d4",
+      "roll_attribution.json": "5d76df01e431f58fa875bab80ce763c9a69a70af34d9a78693adeb4271eed094",
+      "roll_control_coefficients.json": "bd31973af15431693a4f7b975f9d58b9eeee6993efb815dda6bb0df4a02b25c2",
+      "roll_control_scopes.csv": "ecae3e89e1fe9a6a935c7369e48a24f8af9004dfabcb8708dc559664c8d141c0",
+      "roll_control_scores.csv": "bf604a53905a5fafaa5e2a238d09ca9c13ebe0f95d81c5cbc643171dfd3cd57e",
+      "roll_control_selection.csv": "33ded8c9236569c7e75b50315bb71cb6a9f2e0d950eaa5db797eb80d932d15b8",
+      "roll_probability_audit.csv": "dcbbb121e3a6c8103dbf3c20ede26d5dc9c60f6712147082888cb77d60768fc3",
+      "roll_scopes.csv": "f6562f4872ba93625d45b3d53fbdac3c0743ef84fa2bfc08fff2b87addf255a2",
+      "simple_choice.csv": "43c733fc6ffd1daa8720e1fdd49ab11ee7dbcc91743eac37949febf332b1792f",
+      "sources.csv": "50c49b1111f63b8b303f4e6aceb282b55f89ee0ee246554d7516bab9c246afd0",
+      "validation_grid.csv": "a7f83f33dfec47dcef65d12b9a0de1f8bed670771d991a5289ec4a7f7ef673b4"
+    }
+  },
+  "forecast_size": {
+    "count": 12,
+    "identical": true,
+    "sha256_uncompressed": {
+      "development_by_market_horizon.csv": "b8f42ec96508a15ebd900176e963e6b89254f03508a77f0e611a3018843713ec",
+      "external_log_by_market_horizon.csv": "1cd58c845005e3086749edafbf1471f8d62a2e9bfadf010d4c5a4a9b7709eaf2",
+      "external_log_cells.csv": "7f35dab2e9b6488e198bcf3bd593933319a5916f5c250b6de96f0493a08ee8c8",
+      "external_log_summary.csv": "a2bda63f3016fe919d13201388d1dcbc9173610e03195c8a715693ba8ff5c70c",
+      "external_native_by_market_horizon.csv": "2ad387a50534d1832f0d2c8deca13356e5faf1e73f958c0a151c2aba91db506c",
+      "external_native_cells.csv": "a6b163b6219f07d3a01814b23df432ba1d3a1aa5c081c177c73448e6f37d0fc5",
+      "external_native_summary.csv": "c1dd83d700bb3b3d38bcfab2c510bc8515ba4e124fc4fe69585e6fcefa18cb97",
+      "matched_reference_audit.json": "1c8653717fdf656c131587dba4ec5e8ca68565bdad7f14ae52283b8d4c196a9e",
+      "wide_forecast_size.pdf": "af4dd1e2419b759ad7d9a294264ecd69d5edb3598875463b6a55bb00dfbe972e",
+      "wti22_by_seed.csv": "b23c701a2367dbf789dd88370d1a7a4e4d31ce6f2688ba31254389e33b4a48e3",
+      "wti22_by_year.csv": "091de4cef80379525f879e0e482508cc73644fd3eaf2a79d674c60fe7d78f8d7",
+      "wti22_by_year_seed.csv": "302c193a7cadcab780c9276db3fd876fad2f51659b2871d0994abd38d99078fa"
+    }
+  },
+  "roll_figures": {
+    "count": 3,
+    "identical": true,
+    "sha256_uncompressed": {
+      "canola_roll.pdf": "ca315106caa622563ef3b23d3fea7e3e134a8bb38bcf53d30736701fb41a423b",
+      "roll_controls.pdf": "bec8783224325bf7aab516cd4c88091f9806a56ac2de2dc86fb71808fbc3f34d",
+      "target_results.pdf": "496b37f2dc241769bdacf1f6e190295cba0c1a5bdf9ee52b4d6a9cffc4459b6e"
+    }
+  },
+  "pretrained_rescore": {
+    "count": 2,
+    "identical": true,
+    "sha256_uncompressed": {
+      "summary.csv": "df7d27afebd88997a50aa9b5bec98048e19d8b36beaa0f5d8dbae59e33b42c30",
+      "cells.csv": "025c9e124f75e95d9191a299646903a891de282263e4e5b12f6d9aaba0a396aa"
+    }
+  },
+  "curve_source_target_audit": {
+    "quote_markets": 17,
+    "active_target_rows": 35579,
+    "fixed_target_rows": 34300,
+    "aggregate_scores_checked": 24,
+    "largest_absolute_difference_percentage_points": 1.7763568394002505e-15,
+    "all_targets_traced_to_role_ordered_contract_quote": true,
+    "all_path_switch_flags_reproduced": true
+  },
+  "protected_scoring_audit": {
+    "frozen_historical_winner": "pool",
+    "protected_calendars_recreated": 12,
+    "protected_simple_rules_checked": 36,
+    "common_observed_dates": 152,
+    "protected_horizon_origins": 5472,
+    "incumbent_seed_rows": 16416,
+    "champion_exact_no_change_outputs": 2280,
+    "bootstrap_intervals_checked": 18,
+    "percentile_ci_max_difference_percentage_points": 2.1316282072803006e-14
+  },
+  "posthoc_contract_audit": {
+    "count": 2,
+    "identical": true,
+    "sha256_uncompressed": {
+      "contract_id_audit.csv": "41d9b394c9839ae98a4ed90bec880fcb02124648e396d59e1c17db5a8344952b",
+      "target_gain_contrast.csv": "8053c98f8c755d135fa1b1a60cecae3f39254ffb30e079bf3723b8e27fe62aa8"
+    }
+  },
+  "recurrent_rescore_and_figure": {
+    "count": 4,
+    "identical": true,
+    "sha256_uncompressed": {
+      "validation_weights.csv": "49bc0ba387ef096faf9775f797a216e52d5e03d10c4072c1026de7b141e8c7a9",
+      "paired_gains.csv": "0037f3a62ff60f64fd855480bbc5ea3b0a6937020022a66dd78bb9552b8141d8",
+      "cell_summary.csv": "a76fb513f3e3c50176e2824fc0ad17d43ca3ddc6a80e1961f41c7a48cdfd4111",
+      "recurrent_shrinkage.pdf": "370c1290c14213fddfa1c3fd83c51385e0106ad066f86cf8aa141685ed6f37d3"
+    },
+    "archive_parity_note": "The one 2.65e-23 unrounded development teacher difference became zero after round-tripping the dated CSV. All rescored coefficients, gains, limits and figure bytes were identical."
+  }
+}

@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering
+\caption{Compact teacher versus matched direct supervision and persistence on the three development markets. Historical columns pool seven odd test years (2013--2025; 1,608 copper/gold and 1,607 WTI origins per horizon). Later columns cover 152 origins per market (17 February--23 September 2026). Gains are $100(1 - \rmse_{\rm teacher}/\rmse_{\rm ref})$; positive values favor the teacher. Native units are USD/lb (copper), USD/bbl (WTI), and USD/oz (gold). Historical intervals and Holm-adjusted $p$-values use 4,999 paired circular-block bootstrap draws; 2026 high-resolution inference uses 999,999 draws.}
+\label{tab:development-compact}
+\begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+ & & \multicolumn{5}{c}{Historical (2013--2025)} & \multicolumn{3}{c}{Later (2026)} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-10}
+Market & $q$ & Persist. & Direct & Teach. & vs.\ Dir.\ (\%) & vs.\ Pers.\ (\%) & vs.\ Dir.\ (\%) & 95\% CI & vs.\ Pers.\ (\%) \\
+\midrule
+Copper & 1  & 0.0628 & 0.0642 & 0.0643 & $-0.11$ & $-2.35$ & $-0.21$ & $[-1.14,\,0.72]$ & $-2.20$ \\
+       & 5  & 0.1379 & 0.1436 & 0.1436 & $-0.02$ & $-4.14$ & $+0.63$ & $[-0.99,\,2.67]$ & $-7.75$ \\
+       & 22 & 0.2449 & 0.2680 & 0.2708 & $-1.04$ & $-10.58$ & $-0.04$ & $[-3.67,\,4.42]$ & $-30.08$ \\
+\addlinespace[2pt]
+WTI    & 1  & 1.33   & 1.36   & 1.37   & $-0.07$ & $-2.69$ & $-0.47$ & $[-0.95,\,-0.03]$ & $-4.42$ \\
+       & 5  & 2.81   & 2.96   & 2.96   & $-0.12$ & $-5.32$ & $+0.11$ & $[-1.03,\,1.00]$ & $-13.73$ \\
+       & 22 & 5.41   & 5.88   & 5.84   & $+0.73$ & $-7.98$ & $+0.29$ & $[-0.68,\,1.48]$ & $-48.71$ \\
+\addlinespace[2pt]
+Gold   & 1  & 22.30  & 22.83  & 22.86  & $-0.13$ & $-2.53$ & $+0.40$ & $[-0.11,\,1.07]$ & $-3.82$ \\
+       & 5  & 47.96  & 48.83  & 48.93  & $-0.21$ & $-2.01$ & $+1.59$ & $[0.58,\,2.93]$  & $-5.23$ \\
+       & 22 & 100.72 & 105.46 & 105.49 & $-0.03$ & $-4.73$ & $+1.93$ & $[-0.31,\,3.42]$ & $-15.48$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}
