@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-title: "When Does Hindsight Supervision Help Commodity Futures Forecasting?"
-message: "If you use this code, data, or manuscript, please cite it as below."
+title: "When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise Transitions"
+message: "If you use this code, data, or manuscript, please cite this repository as below."
 type: software
+version: "0.2.0"
 authors:
   - family-names: Gupta
     given-names: Abhijit
@@ -9,10 +10,23 @@ authors:
     email: abhijit.gupta_in@outlook.com
 repository-code: "https://github.com/abhijitmjj/SLFF"
 license: MIT
-date-released: "2026-11-22"
+date-released: "2026-12-03"
 keywords:
   - hindsight supervision
   - learning with privileged information
   - sparse latent factors
   - commodity futures forecasting
   - model confidence set
+  - forecast evaluation
+references:
+  - type: article
+    title: "Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts"
+    authors:
+      - family-names: Gupta
+        given-names: Abhijit
+        orcid: "https://orcid.org/0000-0002-6292-3789"
+    journal: "arXiv preprint arXiv:2612.04031"
+    year: 2026
+    month: 12
+    doi: "10.48550/arXiv.2612.04031"
+    url: "https://arxiv.org/abs/2612.04031"

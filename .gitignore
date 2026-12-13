@@ -88,3 +88,8 @@ AGENTS.md
 *.out
 *.synctex.gz
 *.toc
+
+
+# Private journal submission bundles and local arXiv archive
+submission/
+paper/arxiv_submission.tar.gz
