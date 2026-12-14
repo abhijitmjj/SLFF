@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise Transitions"
-message: "If you use this code, data, or manuscript, please cite this repository as below."
+message: "If you use this code, data, or manuscript, please cite the arXiv preprint below."
 type: software
 version: "0.2.0"
 authors:
@@ -9,8 +9,9 @@ authors:
     orcid: "https://orcid.org/0000-0002-6292-3789"
     email: abhijit.gupta_in@outlook.com
 repository-code: "https://github.com/abhijitmjj/SLFF"
+url: "https://arxiv.org/abs/2612.14486"
 license: MIT
-date-released: "2026-12-03"
+date-released: "2026-12-09"
 keywords:
   - hindsight supervision
   - learning with privileged information
@@ -18,9 +19,29 @@ keywords:
   - commodity futures forecasting
   - model confidence set
   - forecast evaluation
+preferred-citation:
+  type: article
+  title: "When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise Transitions"
+  authors:
+    - family-names: Gupta
+      given-names: Abhijit
+      orcid: "https://orcid.org/0000-0002-6292-3789"
+      email: abhijit.gupta_in@outlook.com
+  journal: "arXiv preprint arXiv:2612.14486"
+  year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.14486"
+  url: "https://arxiv.org/abs/2612.14486"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2612.14486"
+      description: "arXiv DOI"
+    - type: url
+      value: "https://arxiv.org/abs/2612.14486"
+      description: "arXiv landing page (cs.CE; cross-listed in cs.LG, econ.EM, q-fin.ST, stat.AP)"
 references:
   - type: article
-    title: "Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts"
+    title: "Contract Rolls Change the Persistence Benchmark for Commodity Futures Forecasts: Target Conventions, Model Rankings, and Economic Value"
     authors:
       - family-names: Gupta
         given-names: Abhijit
